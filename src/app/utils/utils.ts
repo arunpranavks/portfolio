@@ -12,6 +12,7 @@ type Team = {
 type Metadata = {
   title: string;
   publishedAt: string;
+  updatedAt?: string;
   summary: string;
   image?: string;
   images: string[];
@@ -42,6 +43,7 @@ function readMDXFile(filePath: string) {
   const metadata: Metadata = {
     title: data.title || "",
     publishedAt: data.publishedAt,
+    updatedAt: data.updatedAt,
     summary: data.summary || "",
     image: data.image || "",
     images: data.images || [],

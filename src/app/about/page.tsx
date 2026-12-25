@@ -37,13 +37,18 @@ export default function About() {
     {
       title: about.work.title,
       display: about.work.display,
-      items: about.work.experiences.map((experience) => experience.company),
+      items: about.work.experiences.map((experience) => `${experience.company} ${experience.role}`),
     },
     {
       title: about.studies.title,
       display: about.studies.display,
       items: about.studies.institutions.map((institution) => institution.name),
     },
+    ...[about.certifications, about.exploring].map(({ title, display, items }) => ({
+      title,
+      display,
+      items: items.map((item) => item.title),
+    })),
     {
       title: about.technical.title,
       display: about.technical.display,
@@ -53,7 +58,7 @@ export default function About() {
   return (
     <Column maxWidth="m">
       <Schema
-        as="webPage"
+        as="profilePage"
         baseURL={baseURL}
         title={about.title}
         description={about.description}
@@ -65,34 +70,6 @@ export default function About() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Schema
-  as="organization" // use "organization" if your component doesn't support "Person"
-  title="Arunpranav KS"
-  description="DevSecOps Engineer & Security Analyst specializing in AWS, Kubernetes, and cloud security automation."
-  baseURL={baseURL}
-  path="/about"
-  image={`${baseURL}/images/arunsuit.jpg`}
-  author={{
-    name: "Arunpranav KS",
-    url: baseURL,
-    image: `${baseURL}/images/arunsuit.jpg`,
-  }}
-/>
-
-      <Schema
-  as="website"
-  title="Arunpranav KS"
-  description="DevSecOps Engineer & Security Analyst specializing in AWS, Kubernetes, and cloud security automation."
-  baseURL={baseURL}
-  path="/about"
-  image={`${baseURL}${person.avatar}`}
-  author={{
-    name: person.name,
-    url: baseURL,
-    image: `${baseURL}${person.avatar}`,
-  }}
-/>
-
       {about.tableOfContent.display && (
         <Column
           left="0"
@@ -120,7 +97,7 @@ export default function About() {
             <Avatar src={person.avatar} size="xl" />
             <Flex gap="8" vertical="center">
               <Icon onBackground="accent-weak" name="globe" />
-              {person.location}
+              {person.city}
             </Flex>
             {person.languages.length > 0 && (
               <Flex wrap gap="8">
@@ -208,7 +185,7 @@ export default function About() {
                 {about.work.experiences.map((experience, index) => (
                   <Column key={`${experience.company}-${experience.role}-${index}`} fillWidth>
                     <Flex fillWidth wrap gap="4" horizontal="space-between" vertical="end" marginBottom="4">
-                      <Text id={experience.company} variant="heading-strong-l">
+                      <Text id={`${experience.company} ${experience.role}`} variant="heading-strong-l">
                         {experience.company}
                       </Text>
                       <Text variant="heading-default-xs" onBackground="neutral-weak">
@@ -280,6 +257,28 @@ export default function About() {
               </Column>
             </>
           )}
+
+          {[about.certifications, about.exploring]
+            .filter((section) => section.display)
+            .map((section) => (
+              <React.Fragment key={section.title}>
+                <Heading as="h2" id={section.title} variant="display-strong-s" marginBottom="m">
+                  {section.title}
+                </Heading>
+                <Column fillWidth gap="l" marginBottom="40">
+                  {section.items.map((item) => (
+                    <Column key={item.title} fillWidth gap="4">
+                      <Text id={item.title} variant="heading-strong-l">
+                        {item.title}
+                      </Text>
+                      <Text variant="body-default-m" onBackground="neutral-weak">
+                        {item.description}
+                      </Text>
+                    </Column>
+                  ))}
+                </Column>
+              </React.Fragment>
+            ))}
 
           {about.technical.display && (
             <>

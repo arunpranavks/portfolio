@@ -32,7 +32,7 @@ export const Footer = () => {
             — Stay Connected {}
             <SmartLink
               className="touch-link"
-              href="https://www.linkedin.com/in/arunpranav-ks/"
+              href="https://www.linkedin.com/in/arunpranavks/"
             >
               LinkedIn
             </SmartLink>

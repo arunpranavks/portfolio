@@ -22,7 +22,7 @@ export default function Home() {
   return (
     <Column maxWidth="m" gap="xl" horizontal="center">
       <Schema
-        as="webPage"
+        as="website"
         baseURL={baseURL}
         path={home.path}
         title={home.title}
@@ -76,7 +76,10 @@ export default function Home() {
           </Flex>
         </Column>
       </Column>
-      <Projects />
+      <Projects range={[1, 2]} />
+      <Button href="/work" variant="secondary" size="l" arrowIcon>
+        See all projects
+      </Button>
       {routes["/blog"] && (
         <Flex fillWidth gap="24" mobileDirection="column">
           <Flex flex={1} paddingLeft="l" paddingTop="24">

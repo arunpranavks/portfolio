@@ -8,15 +8,23 @@ import "@/components/signature.css";
 import "@/app/touch.scss";
 
 import { Footer, Header, RouteGuard } from "@/components";
-import { baseURL, effects, style, font, home } from "@/app/resources";
+import { about, baseURL, effects, style, font, home, person, social } from "@/app/resources";
 
 import { Background, Column, Flex, ThemeProvider, ToastProvider } from "@/once-ui/components";
 import { opacity, SpacingToken } from "@/once-ui/types";
 import { Meta } from "@/once-ui/modules";
 
 export async function generateMetadata() {
+  // Each page sets its own canonical URL, so the site-wide defaults must not include one
+  const { alternates, ...defaults } = Meta.generate({
+    title: home.title,
+    description: home.description,
+    baseURL,
+    path: home.path,
+    image: home.image,
+  });
   return {
-    ...Meta.generate({ title: home.title, description: home.description, baseURL, path: home.path, image: home.image }),
+    ...defaults,
     metadataBase: new URL(baseURL),
     verification: { google: "_poozRdGX4_mfdi1Z9rYWlfNKVu3TFnHlcYL3pDfON8" },
   };
@@ -27,17 +35,20 @@ const nameFont = Playfair_Display({ subsets: ["latin"], weight: "700", variable:
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Arunpranav KS",
+  "@id": `${baseURL}/#person`,
+  name: person.name,
   alternateName: ["Arunpranav", "arunpranavks"],
-  jobTitle: "DevSecOps Engineer",
+  jobTitle: person.role,
+  worksFor: { "@type": "Organization", name: person.employer },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Bannari Amman Institute of Technology" },
+  hasCredential: about.certifications.items.map((item) => ({
+    "@type": "EducationalOccupationalCredential",
+    name: item.title,
+  })),
+  address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
   url: baseURL,
-  image: `${baseURL}/images/arunsuit.jpg`,
-  alumniOf: "Bannari Amman Institute of Technology",
-  sameAs: [
-    "https://www.linkedin.com/in/arunpranav-ks",
-    "https://github.com/arunpranav0803",
-    "https://x.com/arunpranav0803",
-  ],
+  image: `${baseURL}${person.avatar}`,
+  sameAs: social.map((item) => item.link).filter((link) => link.startsWith("http")),
 };
 
 interface RootLayoutProps {

@@ -36,7 +36,7 @@ export default function Play() {
         <Heading as="h1" variant="display-strong-s">
           {play.heading}
         </Heading>
-        <Text onBackground="neutral-weak">{play.description}</Text>
+        <Text onBackground="neutral-weak">{play.intro}</Text>
       </Column>
       <SpotMisconfig />
       <Quiz />

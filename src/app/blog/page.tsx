@@ -31,8 +31,8 @@ export default function Blog() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Heading marginBottom="l" variant="display-strong-s">
-        {blog.title}
+      <Heading as="h1" marginBottom="l" variant="display-strong-s">
+        {blog.heading}
       </Heading>
       <Column
 				fillWidth flex={1}>

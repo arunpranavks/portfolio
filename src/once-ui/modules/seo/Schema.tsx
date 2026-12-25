@@ -1,9 +1,7 @@
 import React from "react";
-import Script from "next/script";
-import { social } from "@/app/resources/content";
 
 export interface SchemaProps {
-  as: "website" | "article" | "blog" | "blogPosting" | "techArticle" | "webPage" | "organization";
+  as: "website" | "article" | "blog" | "blogPosting" | "techArticle" | "webPage" | "profilePage" | "organization";
   title: string;
   description: string;
   baseURL: string;
@@ -24,6 +22,7 @@ const schemaTypeMap = {
   blogPosting: "BlogPosting",
   techArticle: "TechArticle",
   webPage: "WebPage",
+  profilePage: "ProfilePage",
   organization: "Organization",
 };
 
@@ -56,8 +55,6 @@ export function Schema({
     "@type": schemaType,
     url,
   };
-  
-  schema.sameAs = social.map((s) => s.link).filter((l) => l.startsWith("http"))
 
   if (as === "website") {
     schema.name = title;
@@ -81,6 +78,8 @@ export function Schema({
   if (author) {
     schema.author = {
       "@type": "Person",
+      // Same ID as the full Person entry in layout.tsx
+      "@id": `${normalizedBaseURL}/#person`,
       name: author.name,
       ...(author.url && { url: author.url }),
       ...(author.image && {
@@ -92,12 +91,19 @@ export function Schema({
     };
   }
 
+  if (as === "profilePage") {
+    schema.mainEntity = { "@id": `${normalizedBaseURL}/#person` };
+  }
+  if (as === "blogPosting" || as === "article") {
+    schema.mainEntityOfPage = url;
+  }
+
+  // Plain script tag, so the data is in the server's HTML
   return (
-    <Script
-      id={`schema-${as}-${path}`}
+    <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(schema),
+        __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
       }}
     />
   );

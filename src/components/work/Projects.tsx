@@ -13,7 +13,8 @@ export function Projects({ range }: ProjectsProps) {
     // Case studies come before cards that only link elsewhere
     const caseStudyFirst = Number(!!b.content.trim()) - Number(!!a.content.trim());
     if (caseStudyFirst) return caseStudyFirst;
-    return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
+    // Undated projects go last
+    return (Date.parse(b.metadata.publishedAt) || 0) - (Date.parse(a.metadata.publishedAt) || 0);
   });
 
   const displayedProjects = range

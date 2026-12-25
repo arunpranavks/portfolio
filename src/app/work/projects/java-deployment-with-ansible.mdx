@@ -1,0 +1,34 @@
+---
+title: "Automated Java Web App Deployment with Ansible"
+summary: "Arunpranav KS used Ansible to configure Linux servers and deploy a Java web application to Apache Tomcat."
+team:
+  - name: "Arunpranav KS"
+    role: "DevSecOps Engineer"
+    avatar: "/images/arun.JPG"
+    linkedIn: "https://www.linkedin.com/in/arunpranavks/"
+---
+
+## Problem
+
+Deploying a Java web application by hand means repeating the same build, copy and configuration steps on every release.
+
+## What I did
+
+- Wrote Ansible tasks to configure the Linux server and deploy the application.
+- Built the application package (WAR) with Maven.
+- Deployed the package to Apache Tomcat on AWS.
+
+## How it flows
+
+1. Code is stored in Git and GitHub.
+2. Maven builds the WAR file.
+3. Ansible configures the server.
+4. Ansible deploys the WAR file to Tomcat.
+
+## Result
+
+The repeated manual steps became one automated process.
+
+## Technologies used
+
+- AWS, Linux, Git, GitHub, Maven, Ansible and Apache Tomcat

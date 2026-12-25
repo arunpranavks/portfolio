@@ -4,10 +4,12 @@ const person = {
   get name() {
     return `${this.firstName} ${this.lastName}`;
   },
-  role: "DevSecOps | Security Analyst",
+  role: "DevSecOps Engineer",
+  employer: "Cytrusst Intelligence Private Limited",
+  city: "Bengaluru, India",
   avatar: "/images/arunsuit.jpg",
   email: "arunpranav0803@gmail.com",
-  location: "Asia/Kolkata", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
+  location: "Asia/Kolkata", // IANA time zone, used for the clock
   languages: ["English", "Tamil"], // optional: Leave the array empty if you don't want to display languages
 };
 
@@ -29,7 +31,7 @@ const social = [
   {
     name: "LinkedIn",
     icon: "linkedin",
-    link: "https://www.linkedin.com/in/arunpranav-ks",
+    link: "https://www.linkedin.com/in/arunpranavks/",
   },
   {
     name: "X",
@@ -48,7 +50,7 @@ const home = {
   image: "/images/arun.JPG",
   label: "Home",
   title: `${person.name} | DevSecOps Engineer`,
-  description: `${person.name} is a DevSecOps engineer working on AWS security, Kubernetes and CI/CD. Projects, experience and blog.`,
+  description: `${person.name} is a DevSecOps Engineer in Bengaluru who works on AWS security, CI/CD pipelines and Docker deployments. See projects, experience and blog posts.`,
   headline: <><span className="signature">Arunpranav KS</span><br />I build secure AWS infrastructure and CI/CD pipelines.</>,
 featured:{
   href:"",
@@ -59,8 +61,8 @@ featured:{
 const about = {
   path: "/about",
   label: "About",
-  title: `About – ${person.name}`,
-  description: `Meet ${person.name}, ${person.role} from ${person.location}`,
+  title: `About ${person.name} | Experience, education and skills`,
+  description: `${person.name} is a ${person.role} at ${person.employer}. Read about work in AWS security, CI/CD, access management and security monitoring.`,
   tableOfContent: {
     display: true,
     subItems: false,
@@ -80,9 +82,10 @@ const about = {
     title: "Introduction",
     description: (
       <>
-        I’m a DevSecOps engineer who secures and automates AWS infrastructure with Docker,
-        Kubernetes (EKS) and CI/CD pipelines. I also handle endpoint security, incident root cause
-        analysis and cloud security posture findings.
+        I’m a DevSecOps Engineer at Cytrusst Intelligence Private Limited in Bengaluru. I started in
+        security operations and now work on AWS infrastructure, CI/CD pipelines, access management
+        and security monitoring. I’m most interested in secure software delivery, AWS security
+        architecture and API security.
       </>
     ),
   },
@@ -91,34 +94,46 @@ const about = {
     title: "Work Experience",
     experiences: [
   {
-    company: "CYTRUSST INTELLIGENCE PRIVATE LTD",
-    timeframe: "Dec 2024 - Present",
-    role: "Security Analyst & DevSecOps",
+    company: "Cytrusst Intelligence Private Limited",
+    timeframe: "June 2025 - Present",
+    role: "DevSecOps Engineer",
     achievements: [
       <>
-        <strong>Secure AWS infrastructure:</strong> designed and deployed Linux servers in hardened VPCs
-        with strict security groups and CloudTrail audit logging.
+        <strong>AWS infrastructure and security:</strong> manage servers, VPC networking, IAM permissions
+        and security groups, fix cloud security posture findings and review cloud costs.
       </>,
       <>
-        <strong>Kubernetes in production:</strong> ran workloads on Amazon EKS with persistent storage and
-        autoscaling, and used ArgoCD for GitOps deployments.
+        <strong>CI/CD and containers:</strong> build and troubleshoot Jenkins pipelines and deploy
+        applications with Docker.
       </>,
       <>
-        <strong>CI/CD:</strong> built and maintained Jenkins pipelines that automate build, test and
-        deployment, and managed repositories and pull requests.
+        <strong>Reverse proxies:</strong> set up and troubleshoot NGINX and Envoy, including routing and
+        SSL/TLS.
       </>,
       <>
-        <strong>Cloud security posture:</strong> led the identification and remediation of CSPM findings
-        in the AWS environment.
+        <strong>Access management:</strong> centralize infrastructure access with role-based permissions
+        and MFA.
       </>,
       <>
-        <strong>Detection and response:</strong> managed endpoint protection and central log monitoring,
-        and carried out root cause analysis of security incidents.
+        <strong>Security operations:</strong> work on endpoint security, security monitoring and log
+        analysis.
       </>,
       <>
-        <strong>Secure web delivery:</strong> configured NGINX as a reverse proxy and load balancer, and
-        managed its SSL/TLS certificates.
+        <strong>SBOMs and documentation:</strong> work with SPDX and CycloneDX software inventories, and
+        write root cause analyses and technical documentation.
       </>,
+    ],
+    images: [],
+  },
+  {
+    company: "Cytrusst Intelligence Private Limited",
+    timeframe: "December 2024 - June 2025",
+    role: "Security Analyst Intern",
+    achievements: [
+      <>Monitored security events and supported incident investigations.</>,
+      <>Supported endpoint protection, hardening and security policies.</>,
+      <>Assisted with vulnerability remediation and patch management.</>,
+      <>Worked on Linux servers, NGINX reverse proxies and SSL/TLS configuration.</>,
     ],
     images: [],
   },
@@ -152,7 +167,7 @@ const about = {
       name: "Bannari Amman Institute of Technology, Erode",
       description: (
         <>
-          <strong>B.E. Computer Science & Engineering</strong> (2020 – 2024)  
+          <strong>B.E. Computer Science and Engineering</strong> (2020 – 2024)  
           | CGPA: 7.6 
         </>
       ),
@@ -174,17 +189,46 @@ const about = {
 
   ],
 },
+  exploring: {
+    display: true,
+    title: "Exploring",
+    items: [
+      {
+        title: "Kubernetes and Amazon EKS",
+        description: "Learning about persistent storage, autoscaling and ingress.",
+      },
+      {
+        title: "ITSM platforms",
+        description: "Evaluating how they handle incident, change and problem management.",
+      },
+      {
+        title: "GRC and DPDP",
+        description:
+          "Exposure to governance, compliance and data protection products through their infrastructure.",
+      },
+    ],
+  },
+  certifications: {
+    display: true,
+    title: "Certifications",
+    items: [
+      {
+        title: "Oracle Cloud Infrastructure Foundations Associate",
+        description: "Issued September 2025, valid through September 2027",
+      },
+    ],
+  },
   technical: {
   display: true,
   title: "Technical Skills",
   skills: [
     {
       title: "Cloud (AWS)",
-      tags: ["EC2", "VPC", "IAM", "Security Groups", "S3", "RDS", "EBS", "ELB", "Auto Scaling", "CloudTrail", "CloudWatch", "Lambda", "EventBridge"],
+      tags: ["EC2", "VPC", "IAM", "ECR", "Route 53", "CloudFront", "Security Groups", "S3", "RDS", "EBS", "ELB", "Auto Scaling", "CloudTrail", "CloudWatch", "Lambda", "EventBridge"],
     },
     {
       title: "Containers",
-      tags: ["Docker", "Docker Compose", "Docker Swarm", "Kubernetes", "Amazon EKS", "ArgoCD"],
+      tags: ["Docker", "Docker Compose", "Docker Swarm"],
     },
     {
       title: "CI/CD and automation",
@@ -192,15 +236,23 @@ const about = {
     },
     {
       title: "Security",
-      tags: ["EDR", "Data loss prevention", "Patch management", "Log monitoring (SIEM)", "Cloud posture (CSPM)", "Root cause analysis"],
+      tags: ["EDR", "Data loss prevention", "Patch management", "Log monitoring (SIEM)", "Cloud posture (CSPM)", "Role-based access control", "MFA", "SBOM (SPDX, CycloneDX)", "Root cause analysis"],
     },
     {
       title: "Web servers and Linux",
-      tags: ["Linux", "NGINX", "Apache", "Tomcat", "SSL/TLS"],
+      tags: ["Linux", "NGINX", "Envoy", "Apache", "Tomcat", "SSL/TLS"],
     },
     {
       title: "Development",
       tags: ["Java", "Servlets", "Hibernate", "JDBC", "SQL", "PostgreSQL", "HTML5", "CSS", "JavaScript", "React", "Tailwind CSS", "Bootstrap"],
+    },
+    {
+      title: "Monitoring",
+      tags: ["Prometheus", "Grafana", "Alertmanager", "Blackbox Exporter"],
+    },
+    {
+      title: "Exploring",
+      tags: ["Kubernetes", "Amazon EKS", "Argo CD"],
     },
     {
       title: "Workflow",
@@ -214,8 +266,9 @@ const about = {
 const blog = {
   path: "/blog",
   label: "Blog",
-  title: "DevSecOps lessons from my career",
-  description: `Posts by ${person.name} about learning and working in DevSecOps`,
+  heading: "DevSecOps lessons from my career",
+  title: `DevSecOps blog by ${person.name}`,
+  description: `${person.name} writes about moving from college to DevSecOps and the everyday work of securing and running cloud systems.`,
   // Create new blog posts by adding a new .mdx file to app/blog/posts
   // All posts will be listed on the /blog route
 };
@@ -224,8 +277,8 @@ const work = {
   path: "/work",
   label: "Work",
   heading: "Projects",
-  title: `Projects – ${person.name}`,
-  description: `DevSecOps and monitoring projects by ${person.name}`,
+  title: `DevSecOps projects by ${person.name}`,
+  description: `Projects by ${person.name}: a secure CI/CD pipeline, API monitoring with Prometheus and Grafana, and automated Java deployments.`,
   // Create new project pages by adding a new .mdx file to app/blog/posts
   // All projects will be listed on the /home and /work routes
 };
@@ -234,8 +287,8 @@ const gallery = {
   path: "/gallery",
   label: "Gallery",
   heading: "Gallery",
-  title: `Photo gallery – ${person.name}`,
-  description: `A photo collection by ${person.name}`,
+  title: `Photo gallery | ${person.name}`,
+  description: `Photos of ${person.name} at an awards event and outdoors, and of performances.`,
   // Images by https://lorant.one
   // These are placeholder images, replace with your own
   images: [
@@ -312,8 +365,9 @@ const play = {
   path: "/play",
   label: "Play",
   heading: "Play",
-  title: `DevSecOps games – ${person.name}`,
-  description: "Three short DevSecOps games. No sign-up, and nothing you do here is stored.",
+  title: `DevSecOps games and quiz | ${person.name}`,
+  intro: "Three short DevSecOps games. No sign-up, and nothing you do here is stored.",
+  description: `Play three short DevSecOps games by ${person.name}: spot a cloud misconfiguration, take a quiz and put a pipeline in order.`,
 };
 
 export { person, social, contact, home, about, blog, work, gallery, play };

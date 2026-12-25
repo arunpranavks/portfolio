@@ -30,10 +30,13 @@ export async function generateMetadata({
   if (!post) return {};
 
   return Meta.generate({
-    title: post.metadata.title,
+    title: `${post.metadata.title} | ${person.name}`,
     description: post.metadata.summary,
+    type: "article",
+    publishedTime: post.metadata.publishedAt,
+    author: { name: person.name, url: `${baseURL}${about.path}` },
     baseURL: baseURL,
-    image: post.metadata.image ? `${baseURL}${post.metadata.image}` : `${baseURL}/og?title=${post.metadata.title}`,
+    image: post.metadata.image ? `${baseURL}${post.metadata.image}` : `${baseURL}/og?title=${encodeURIComponent(post.metadata.title)}`,
     path: `${work.path}/${post.slug}`,
   });
 }
@@ -58,14 +61,14 @@ export default async function Project({
   return (
     <Column as="section" maxWidth="m" horizontal="center" gap="l">
       <Schema
-        as="blogPosting"
+        as="article"
         baseURL={baseURL}
         path={`${work.path}/${post.slug}`}
         title={post.metadata.title}
         description={post.metadata.summary}
         datePublished={post.metadata.publishedAt}
-        dateModified={post.metadata.publishedAt}
-        image={`${baseURL}/og?title=${encodeURIComponent(post.metadata.title)}`}
+        dateModified={post.metadata.updatedAt ?? post.metadata.publishedAt}
+        image={post.metadata.images[0] || `${baseURL}/og?title=${encodeURIComponent(post.metadata.title)}`}
         author={{
           name: person.name,
           url: `${baseURL}${about.path}`,
@@ -92,6 +95,7 @@ export default async function Project({
           {post.metadata.team && <AvatarGroup reverse avatars={avatars} size="m" />}
           <Text variant="body-default-s" onBackground="neutral-weak">
             {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
+              {post.metadata.updatedAt && ` (updated ${formatDate(post.metadata.updatedAt)})`}
           </Text>
         </Flex>
         <CustomMDX source={post.content} />
