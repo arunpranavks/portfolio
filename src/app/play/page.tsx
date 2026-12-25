@@ -1,10 +1,8 @@
-import { Column, Heading, Text } from "@/once-ui/components";
+import { Column } from "@/once-ui/components";
 import { baseURL } from "@/app/resources";
 import { about, person, play } from "@/app/resources/content";
 import { Meta, Schema } from "@/once-ui/modules";
-import { BuildPipeline } from "@/components/play/BuildPipeline";
-import { Quiz } from "@/components/play/Quiz";
-import { SpotMisconfig } from "@/components/play/SpotMisconfig";
+import { Arcade } from "@/components/play/Arcade";
 
 export async function generateMetadata() {
   return Meta.generate({
@@ -18,7 +16,7 @@ export async function generateMetadata() {
 
 export default function Play() {
   return (
-    <Column maxWidth="s" gap="32">
+    <Column maxWidth="m">
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -32,15 +30,7 @@ export default function Play() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Column gap="8">
-        <Heading as="h1" variant="display-strong-s">
-          {play.heading}
-        </Heading>
-        <Text onBackground="neutral-weak">{play.intro}</Text>
-      </Column>
-      <SpotMisconfig />
-      <Quiz />
-      <BuildPipeline />
+      <Arcade title={play.heading} intro={play.intro} />
     </Column>
   );
 }
