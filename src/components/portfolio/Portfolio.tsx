@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { FiArrowUpRight } from "react-icons/fi";
-import { PiBriefcaseFill, PiCloudFill, PiCodeBold, PiHardDrivesFill, PiPulseBold, PiRocketLaunchFill, PiShieldCheckFill } from "react-icons/pi";
+import { PiArrowRightBold, PiBriefcaseFill, PiCloudFill, PiCodeBold, PiHardDrivesFill, PiPulseBold, PiRocketLaunchFill, PiShieldCheckFill } from "react-icons/pi";
 import { person, whatsapp } from "@/app/resources/content";
 import { FaWhatsapp } from "react-icons/fa6";
 import data from "@/app/resources/portfolio.json";
@@ -17,6 +17,7 @@ export function ProjectCollection({ compact = false }: { compact?: boolean }) {
       {i === 0 && <p>A centralized platform concept for development and production API environments. Traffic protection and rate-limiting integrations are planned.</p>}
       <ul>{project.points.map(point => <li key={point}>{point}</li>)}</ul>
       <div className={s.tags}>{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
+      <Link className={`${s.caseStudy} vivid-pill to-white`} href={`/work/${project.caseStudy}`} aria-label={`Read case study: ${project.title}`}>Read case study <PiArrowRightBold aria-hidden="true" /></Link>
     </>;
     return <article key={project.number} className={`${s.project} vivid vivid-lift vivid-reveal`}>
       <Image className={s.cover} src={project.image} alt={compact ? `${project.title} | Project by ${person.name}` : ""} width={1600} height={900} sizes="(max-width: 760px) 100vw, 560px" />

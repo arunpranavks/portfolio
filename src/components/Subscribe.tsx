@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import { FormEvent, useState } from "react";
-import { FiMail } from "react-icons/fi";
 import { Arrows } from "./Arrows";
 import styles from "./Subscribe.module.scss";
 
@@ -38,7 +37,6 @@ export function Subscribe() {
   return (
     <section className={styles.box} aria-labelledby="subscribe-title">
       <Arrows />
-      <span className={styles.icon} aria-hidden="true"><FiMail /></span>
       <div>
         <h2 id="subscribe-title">A daily note in your inbox</h2>
         <p>A short wish or quote each morning. Unsubscribe any time.</p>
@@ -49,7 +47,7 @@ export function Subscribe() {
           aria-invalid={state === "error"} autoComplete="email" maxLength={254} required />
         {/* Hidden from people. Bots fill it in and are ignored */}
         <input className={styles.trap} type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-        <button disabled={state === "busy"}>{state === "busy" ? "Sending…" : "Subscribe"}</button>
+        <button className="to-white" disabled={state === "busy"}>{state === "busy" ? "Sending…" : "Subscribe"}</button>
       </form>
       <p id="subscribe-message" role="status" className={styles.message}>{message}</p>
     </section>

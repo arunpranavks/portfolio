@@ -46,7 +46,7 @@ export default function Action({ action, token, title, doneTitle, text, button, 
       <h1>{state === "done" ? doneTitle : title}</h1>
       {!over && <p>{text}</p>}
       <p role="status" className={styles.result}>{message}</p>
-      {over ? <div className={styles.links}><Link href="/">Go to the home page</Link><Link href="/blog" className={styles.second}>Read the blog</Link></div> : <button onClick={go} disabled={state === "busy"}>{state === "busy" ? "Please wait…" : button}</button>}
+      {over ? <div className={styles.links}><Link href="/" className="to-white">Go to the home page</Link><Link href="/blog" className={`${styles.second} to-color`}>Read the blog</Link></div> : <button className="to-white" onClick={go} disabled={state === "busy"}>{state === "busy" ? "Please wait…" : button}</button>}
     </div>
   );
 }

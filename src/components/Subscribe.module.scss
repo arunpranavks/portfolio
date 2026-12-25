@@ -1,41 +1,34 @@
-/* Wine band with folded arrows, like the emails. Name, email and button share one white bar */
+/* Glossy wine band with folded arrows, like the emails */
 .box {
   position: relative; isolation: isolate; overflow: hidden;
-  display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 540px); align-items: center; gap: 12px 18px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 600px); align-items: center; gap: 12px 32px;
   width: 100%; max-width: 1040px; margin: 24px 0 20px; padding: 34px 32px; border-radius: 28px; color: #FFF;
-  background: linear-gradient(105deg, #4A0C16, #6E1520 60%, #7E1A26); box-shadow: inset 0 1px 1px #FFFFFF33, 0 24px 50px -22px #35101699;
+  background: linear-gradient(180deg, #FFFFFF2E, #FFFFFF0A 34%, transparent 50%), linear-gradient(105deg, #4A0C16, #6E1520 60%, #7E1A26); box-shadow: inset 0 1px 1px #FFFFFF59, 0 24px 50px -22px #35101699;
 
   > svg { position: absolute; z-index: -1; top: 0; right: 0; width: auto; height: 100%; opacity: .55; }
   h2 { margin: 0; font-size: 22px; line-height: 1.25; letter-spacing: -.03em; color: #FFF; }
   p { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: #FFE1DA; }
-  form { display: flex; align-items: center; padding: 6px; border-radius: 40px; background: #FFF; box-shadow: 0 12px 30px -8px #1A060A80; }
+  form { display: flex; align-items: center; gap: 10px; }
   input, button { min-height: 48px; font-size: 16px; border: 0; border-radius: 40px; }
-  input { flex: 1; min-width: 0; padding: 0 18px; color: var(--palette-text); background: none; }
-  .name { flex: 0 1 150px; }
-  /* A thin line between the two fields */
-  input[type='email'] { background: linear-gradient(var(--palette-border), var(--palette-border)) 0 50% / 1px 24px no-repeat; }
+  input { flex: 1; min-width: 0; padding: 0 18px; color: var(--palette-text); background: #FFF; box-shadow: inset 0 1px 3px #3510161F, 0 8px 20px -8px #1A060A80; }
+  .name { flex: 0 1 170px; }
   input::placeholder { color: var(--palette-secondary); opacity: 1; }
-  input:focus-visible { outline: 2px solid var(--palette-accent); outline-offset: -2px; }
-  input[aria-invalid='true'] { box-shadow: inset 0 0 0 2px var(--palette-accent); }
-  button { flex-shrink: 0; padding: 0 26px; color: #FFF; font-weight: 600; background: var(--vivid-action); box-shadow: inset 0 1px 1px #FFFFFF50, 0 6px 16px #A52E3640; cursor: pointer; transition: transform .2s; }
-  button:hover:not(:disabled) { transform: translateY(-1px); }
-  button:focus-visible { outline: 2px solid var(--palette-accent); outline-offset: 2px; }
+  input:focus-visible { outline: 3px solid #FFB29D; outline-offset: 2px; }
+  input[aria-invalid='true'] { box-shadow: inset 0 0 0 3px #E25454; }
+  button { flex-shrink: 0; padding: 0 26px; color: #FFF; font-weight: 600; background: var(--vivid-action); box-shadow: inset 0 0 0 1px #FFFFFF40, inset 0 1px 1px #FFFFFF99, 0 8px 20px -6px #1A060A99; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #FFB29D; outline-offset: 2px; }
   button:disabled { opacity: .7; cursor: wait; }
   .trap { position: absolute; left: -9999px; width: 1px; min-height: 0; height: 1px; padding: 0; opacity: 0; }
   .message { grid-column: 1 / -1; margin: 0; color: #FFF; &:empty { display: none; } }
 }
-.icon { display: grid; place-items: center; width: 52px; height: 52px; font-size: 24px; border: 1px solid #FFFFFF40; border-radius: 16px; background: #FFFFFF1F; }
-@media (max-width: 960px) { .box { grid-template-columns: auto minmax(0, 1fr); gap: 18px; padding: 28px; form { grid-column: 1 / -1; } } }
+@media (max-width: 960px) { .box { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 28px; } }
 @media (max-width: 560px) {
   .box {
     padding: 24px 20px;
     > svg { height: 150px; opacity: .16; } /* The text runs over them here */
-    form { display: grid; gap: 4px; padding: 8px; border-radius: 28px; }
-    input[type='email'] { background-size: calc(100% - 36px) 1px; background-position: 50% 0; }
+    form { display: grid; }
   }
 }
-@media (prefers-reduced-motion: reduce) { .box button { transition: none; } }
-
 /* Confirm and unsubscribe pages, with the same header as the emails */
 .action {
   display: grid; justify-items: center; gap: 14px; width: 100%; max-width: 520px; height: fit-content; margin: 6vh auto; padding: 0 32px 40px;
@@ -50,12 +43,12 @@
   button { margin-top: 10px; color: #FFF; }
   button:disabled { opacity: .7; cursor: wait; }
   /* The site colours all links */
-  a, a:hover { color: #FFF !important; }
-  .second { background: none; box-shadow: inset 0 0 0 1px var(--palette-border); &, &:hover { color: var(--palette-accent) !important; } }
+  a:not(:hover, :focus-visible) { color: #FFF !important; }
+  .second { background: none; box-shadow: inset 0 0 0 1px var(--palette-border); &:not(:hover, :focus-visible) { color: var(--palette-accent) !important; } }
 }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
 .band {
-  position: relative; justify-self: stretch; height: 132px; margin: 0 -32px; background: linear-gradient(105deg, #4A0C16, #6E1520 60%, #7E1A26);
+  position: relative; justify-self: stretch; height: 132px; margin: 0 -32px; background: linear-gradient(180deg, #FFFFFF2E, #FFFFFF0A 34%, transparent 50%), linear-gradient(105deg, #4A0C16, #6E1520 60%, #7E1A26);
   svg { position: absolute; top: 0; right: 0; width: auto; height: 100%; }
 }
 .badge {

@@ -1,0 +1,56 @@
+---
+title: "API Monitoring & Observability Centre: A Platform Case Study"
+publishedAt: "2026-12-25"
+summary: "The design of one central place to watch API traffic, response times and errors across several domains. The platform is still in development."
+images:
+  - "/images/covers/case-api-monitoring.jpg"
+team:
+  - name: "ARUNPRANAV KS"
+    role: "DevSecOps Engineer"
+    avatar: "/images/arunpranav-ks-devsecops-engineer.jpeg"
+    linkedIn: "https://www.linkedin.com/in/arunpranavks/"
+---
+
+## Overview
+
+When an API slows down or starts failing, the answer is often spread over several servers and log files. This platform brings that information into one place, for development and production environments.
+
+**Status:** in development. Traffic protection and rate limiting are planned and not built yet.
+
+## What it covers
+
+- Registering and monitoring several domains.
+- API traffic and request analytics.
+- Response time and HTTP status monitoring.
+- Detecting unusual traffic and repeated requests.
+- Application health dashboards and alerts.
+
+## How the parts fit together
+
+1. **NGINX and Envoy** sit in front of the APIs, where every request can be seen.
+2. **The ClickStack ecosystem** stores the request data and makes it searchable.
+3. **Django and PostgreSQL** hold the application side, such as the registered domains.
+4. **React** shows the dashboards.
+5. **Docker Compose on AWS EC2** runs the services together.
+
+## Questions it should answer
+
+- Which API is slow, and since when?
+- Are the errors coming from the client (4xx) or from the server (5xx)?
+- Is one client sending the same request again and again?
+- Did the behaviour change after a deployment?
+
+## Key decisions
+
+- **Watch at the proxy first.** It gives the same data for every API without changing each application.
+- **Look at slow requests, not only the average.** An average can look healthy while some users wait.
+- **Leave sensitive data out.** Tokens, passwords and personal data do not belong in request logs.
+- **Observe before blocking.** Rate limits need real traffic patterns first, or they stop genuine users.
+
+## What comes next
+
+Traffic protection and rate-limiting integrations.
+
+## Technologies used
+
+AWS EC2, Docker Compose, Django, React, PostgreSQL, NGINX, Envoy and the ClickStack ecosystem.

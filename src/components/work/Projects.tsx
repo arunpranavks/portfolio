@@ -1,5 +1,6 @@
 import { getPosts } from "@/app/utils/utils";
 import { ProjectCard } from "@/components";
+import data from "@/app/resources/portfolio.json";
 import styles from "./Projects.module.scss";
 
 interface ProjectsProps {
@@ -7,7 +8,9 @@ interface ProjectsProps {
 }
 
 export function Projects({ range }: ProjectsProps) {
-  let allProjects = getPosts(["src", "app", "work", "projects"]);
+  // The featured projects above this list already link to their case studies
+  const featured = data.projects.map((project) => project.caseStudy);
+  const allProjects = getPosts(["src", "app", "work", "projects"]).filter((post) => !featured.includes(post.slug));
 
   const sortedProjects = allProjects.sort((a, b) => {
     // Case studies come before cards that only link elsewhere

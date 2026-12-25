@@ -1,0 +1,77 @@
+---
+title: "Enterprise Application Deployments: An Operations Case Study"
+publishedAt: "2026-12-25"
+summary: "A repeatable way to put an application into production: prepare the server, set up NGINX and TLS, deploy, check, and be ready to go back."
+images:
+  - "/images/covers/project-enterprise-deployments.jpg"
+team:
+  - name: "ARUNPRANAV KS"
+    role: "DevSecOps Engineer"
+    avatar: "/images/arunpranav-ks-devsecops-engineer.jpeg"
+    linkedIn: "https://www.linkedin.com/in/arunpranavks/"
+---
+
+## Overview
+
+Deploying an application is more than copying files to a server. It also needs a secure host, a working proxy, valid certificates, a database that can be restored and a way back if something fails. This case study describes that work, from Linux administration to container and Kubernetes operations.
+
+## 1. Prepare the server
+
+- Apply updates and remove services that are not needed.
+- Give each person their own account, with only the access they need.
+- Open only the ports the application uses.
+- Check disk space, memory and time settings before the deployment, not after.
+
+## 2. Set up NGINX and TLS
+
+NGINX receives the traffic, handles HTTPS and passes requests to the application:
+
+```nginx
+server {
+  listen 443 ssl;
+  server_name app.example.com;
+
+  ssl_certificate     /etc/nginx/tls/app.crt;
+  ssl_certificate_key /etc/nginx/tls/app.key;
+  ssl_protocols       TLSv1.2 TLSv1.3;
+
+  location / {
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}
+```
+
+Always test the configuration before loading it:
+
+```bash
+nginx -t && systemctl reload nginx
+```
+
+## 3. Deploy
+
+- Use a fixed image version, never `latest`, so everyone knows what is running.
+- Keep passwords and keys outside the image.
+- Back up the database before any change to its structure.
+- Keep the previous version ready.
+
+## 4. Check
+
+Confirm that the application answers over HTTPS, reaches its database and writes clean logs. Then watch it for a while before calling the work complete.
+
+## When something fails
+
+Work from the outside in: DNS, certificate, proxy, application, database. A 502 error, for example, usually means NGINX is fine but cannot reach the application behind it.
+
+## Challenges and learnings
+
+- A backup is only proven once it has been restored.
+- Certificates expire quietly, so their dates need monitoring.
+- Written steps make the next deployment faster and safer.
+
+*Examples are generic. Names, settings and rules from real environments are left out on purpose.*
+
+## Technologies used
+
+Linux, AWS, Docker, Kubernetes, NGINX and PostgreSQL.

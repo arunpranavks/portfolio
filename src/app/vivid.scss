@@ -9,7 +9,9 @@
  */
 :root {
   --from: #C73E44; --to: #5E1620;
-  --vivid-action: linear-gradient(120deg, #CC4147, #8A222B);
+  /* Light from above on every coloured surface. It fades out before the text, so white stays readable */
+  --gloss: linear-gradient(180deg, #FFFFFF5C, #FFFFFF14 34%, transparent 50%);
+  --vivid-action: var(--gloss), linear-gradient(120deg, #C93D44, #A52E36 50%, #7A1C25);
   /* Banner: deep wine with two lighter glows */
   --vivid-banner: linear-gradient(120deg, #351016, #7E212A);
   --vivid-banner-glow: radial-gradient(circle at 80% 22%, #E2545499, transparent 42%), radial-gradient(circle at 55% 100%, #A52E36B3, transparent 45%);
@@ -76,7 +78,7 @@ a.vivid-pill { min-height: 44px; padding: 0 18px; font-size: 14px; box-shadow: i
   &::after { content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; opacity: 0; pointer-events: none; }
 }
 .to-white::after { background: linear-gradient(180deg, #FFF 45%, #FFE5DE); box-shadow: inset 0 0 0 1px #FFB29D, inset 0 -3px 6px #FF806A59, 0 12px 26px #A52E3659; }
-.to-color::after { background: linear-gradient(180deg, #FFFFFF40, transparent 50%), var(--vivid-action); box-shadow: inset 0 1px 1px #FFFFFF99, 0 12px 26px #A52E3666; }
+.to-color::after { background: var(--vivid-action); box-shadow: inset 0 1px 1px #FFFFFF99, 0 12px 26px #A52E3666; }
 @mixin swapped {
   &::after { opacity: 1; }
   &.to-white, &.to-white svg { color: #8A222B !important; }
@@ -97,7 +99,7 @@ a.vivid-pill { min-height: 44px; padding: 0 18px; font-size: 14px; box-shadow: i
 /* White-first editorial palette with restrained coral gradients. */
 :root[data-theme='light'] {
   --glow-a: #FFB29D1F; --glow-b: #E2545408;
-  --surface-gradient: linear-gradient(135deg,#FFFFFF 48%,#FFF8F6 80%,#FFF0EB);
+  --surface-gradient: linear-gradient(135deg,#FFFFFF 30%,#FFF6F3 68%,#FFE4DC);
   --banner-gradient: linear-gradient(115deg,#FFFFFF 20%,#FFF8F7 68%,#FFE5DE80);
   --surface-shine: #FFFFFFD9;
   --pill-background: #A52E3609;
