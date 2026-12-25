@@ -15,10 +15,6 @@ export const ScrollToTop = ({
 }: ScrollToTopProps) => {
   const [isVisible, setIsVisible] = useState(false);
 
-  const handleScroll = () => {
-    setIsVisible(window.scrollY > offset);
-  };
-
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -27,9 +23,10 @@ export const ScrollToTop = ({
   };
 
   useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsVisible(window.scrollY > offset);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [offset]);
 
   return (
     <Flex

@@ -21,7 +21,7 @@ export default function Portfolio() {
   return <main className={s.portfolio}>
     <section className={s.hero} aria-labelledby="hero-title">
       <div className={s.heroCopy}><div className={s.eyebrow}><span /> DEVSECOPS ENGINEER · BENGALURU, INDIA</div>
-        <p className={s.name}>ARUNPRANAV KS</p>
+        <p className={s.name}><span className="signature">ARUNPRANAV KS</span></p>
         <h1 id="hero-title">Engineering the cloud.<br /><span>Securing what’s next.</span></h1>
         <p className={s.intro}>Secure infrastructure. Seamless delivery. Built for the real world.</p>
         <p className={s.description}>I bring cloud engineering, automation, and security together to build reliable systems at Cytrusst Intelligence.</p>

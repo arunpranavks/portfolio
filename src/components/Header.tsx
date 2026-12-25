@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { BrandMark } from "./BrandMark";
 import { FaWhatsapp } from "react-icons/fa6";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -52,7 +51,6 @@ export const Header = () => {
   return <header className={styles.header}>
     <a className={styles.skip} href="#main-content">Skip to content</a>
     <div className={styles.inner}>
-      <Link href="/" className={styles.brand} aria-label="ARUNPRANAV KS home"><BrandMark /><span>ARUNPRANAV <b>KS</b></span></Link>
       <nav className={styles.nav} aria-label="Main navigation">{items.filter(([href]) => routes[href]).map(([href,label,icon]) => <Link key={href} href={href} className={(href === "/" ? pathname === "/" : pathname.startsWith(href)) ? styles.active : ""} aria-current={(href === "/" ? pathname === "/" : pathname.startsWith(href)) ? "page" : undefined}><span className={styles.navIcon} aria-hidden="true"><Icon name={icon} size="s" /></span><span className={styles.navLabel}>{label}</span></Link>)}</nav>
       <div className={styles.utilities}>{display.themeSwitcher && <ThemeToggle />}<a className={styles.contact} href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Message me on WhatsApp" title="Message me on WhatsApp"><FaWhatsapp aria-hidden="true" /></a></div>
     </div>

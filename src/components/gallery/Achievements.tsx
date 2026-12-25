@@ -10,7 +10,8 @@ export default async function Achievements() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 16, marginTop: 16 }}>
         {photos.map((p) => (
           <figure key={p.url} style={{ margin: 0 }}>
-            <img src={p.url} alt={p.title} loading="lazy" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: 12 }} />
+            {/* eslint-disable-next-line @next/next/no-img-element -- photo from Blob storage, already lazy */}
+            <img src={p.url} alt={p.title} loading="lazy" decoding="async" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: 12 }} />
             <figcaption>{p.title}</figcaption>
           </figure>
         ))}

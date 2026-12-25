@@ -77,6 +77,7 @@ export default function Arena() {
           </form>
           {photos.map((p) => (
             <div key={p.url} style={{ display: "flex", gap: 12, alignItems: "center" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- small admin preview from Blob storage */}
               <img src={p.url} alt="" width={72} height={72} style={{ objectFit: "cover", borderRadius: 8 }} />
               <span style={{ flex: 1 }}>{p.title}</span>
               <button style={box} disabled={busy} onClick={() => confirm(`Delete "${p.title}"?`) &&
