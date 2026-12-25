@@ -5,6 +5,7 @@
   h1, h2, p { margin: 0; }
   h1 { font-size: 28px; }
   h2 { font-size: 18px; }
+  h3 { margin: 0; font-size: 16px; }
 
   button, input, .top a, .linkButton, .stories a {
     min-width: 44px; min-height: 44px; padding: 0 14px; font-size: 16px; color: inherit;
@@ -26,10 +27,13 @@
 
 .linkButton { justify-self: start; }
 .stories {
-  display: grid; margin: 0; padding: 0; list-style: none;
+  display: grid; margin: 10px 0 0; padding: 0; list-style: none;
   li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--palette-border); }
   span { min-width: 0; line-height: 1.4; }
-  button, a { flex-shrink: 0; }
+  small { display: block; font-size: 14px; color: var(--palette-secondary); }
+  div { display: flex; flex-shrink: 0; gap: 8px; }
+  button, a { min-width: 108px; &[aria-label^="View"] { min-width: 0; } }
+  @media (max-width: 640px) { li { flex-wrap: wrap; } span { flex: 1 1 100%; } }
 }
 
 .list { display: grid; gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
