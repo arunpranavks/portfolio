@@ -1,7 +1,7 @@
 {
   "projects": [
     {
-      "number": "01",
+      "number": "01", "image": "/images/covers/case-api-monitoring.jpg",
       "title": "API Monitoring & Observability Centre",
       "points": [
         "Multi-domain registration and monitoring.",
@@ -23,7 +23,7 @@
       ]
     },
     {
-      "number": "02",
+      "number": "02", "image": "/images/covers/project-aws-kubernetes.jpg",
       "title": "AWS Cloud & Kubernetes Infrastructure",
       "points": [
         "AWS infrastructure administration.",
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "number": "03",
+      "number": "03", "image": "/images/covers/project-cicd-gitops.jpg",
       "title": "CI/CD & GitOps Automation",
       "points": [
         "Jenkins pipeline management.",
@@ -59,7 +59,7 @@
       ]
     },
     {
-      "number": "04",
+      "number": "04", "image": "/images/covers/project-security-monitoring.jpg",
       "title": "Centralized Security Monitoring",
       "points": [
         "SIEM monitoring.",
@@ -76,7 +76,7 @@
       ]
     },
     {
-      "number": "05",
+      "number": "05", "image": "/images/covers/project-observability.jpg",
       "title": "Infrastructure Observability",
       "points": [
         "Prometheus metrics collection.",
@@ -93,7 +93,7 @@
       ]
     },
     {
-      "number": "06",
+      "number": "06", "image": "/images/covers/project-enterprise-deployments.jpg",
       "title": "Enterprise Application Deployments",
       "points": [
         "Linux server administration.",

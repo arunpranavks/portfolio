@@ -3,13 +3,14 @@
   h2 { margin: 18px 0 10px; font-size: 22px; line-height: 1.25; letter-spacing: -.03em; font-weight: 650; text-wrap: balance; }
   p { margin: 0 0 24px; font-size: 16px; line-height: 1.6; }
 }
-.body { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: 28px; }
+.body { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: 24px 28px 28px; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.media { min-width: 0; padding: 14px 14px 0; }
+.media { min-width: 0; padding: 12px 12px 0; }
+.media > img { display: block; width: 100%; height: auto; border-radius: 18px; }
 .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
 
-/* Cards with pictures take a full row, picture on the left */
+/* A last card without a neighbour takes the full row, picture on the left */
 @media (min-width: 769px) {
-  .card[data-wide='true'] { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; }
-  .media { padding: 20px 0 20px 20px; }
+  .card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; }
+  .card:last-child:nth-child(odd) .media { padding: 20px 0 20px 20px; }
 }

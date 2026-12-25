@@ -124,3 +124,7 @@
 
 /* The road map runs under the text on wide screens, so the text stays at the top */
 @media (min-width: 1024px) { .hero { align-items: start; padding-bottom: 20px; } .heroCopy { margin-top: clamp(0px, 8vw - 64px, 52px); max-height: 100%; } }
+
+/* Cover picture fills the top of the card, inside its rounded edge */
+.projects .cover { display: block; width: calc(100% + 48px); max-width: none; height: auto; margin: -24px -24px 24px; border-radius: 20px; }
+@media (max-width: 760px) { .projects .cover { width: calc(100% + 28px); margin: -14px -14px 20px; border-radius: 16px; } }

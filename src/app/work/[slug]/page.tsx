@@ -36,7 +36,7 @@ export async function generateMetadata({
     publishedTime: post.metadata.publishedAt,
     author: { name: person.name, url: `${baseURL}${about.path}` },
     baseURL: baseURL,
-    image: post.metadata.image ? `${baseURL}${post.metadata.image}` : `${baseURL}/og?title=${encodeURIComponent(post.metadata.title)}`,
+    image: post.metadata.images[0] ? `${baseURL}${post.metadata.images[0]}` : `${baseURL}/og?title=${encodeURIComponent(post.metadata.title)}`,
     path: `${work.path}/${post.slug}`,
   });
 }

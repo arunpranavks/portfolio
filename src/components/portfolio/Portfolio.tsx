@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { FiArrowUpRight, FiArrowRight } from "react-icons/fi";
-import { PiBriefcaseFill, PiChartLineUpFill, PiCloudFill, PiCodeBold, PiGitBranchBold, PiHardDrivesFill, PiPulseBold, PiRocketLaunchFill, PiShieldCheckFill, PiSirenFill, PiStackFill } from "react-icons/pi";
+import { PiBriefcaseFill, PiCloudFill, PiCodeBold, PiHardDrivesFill, PiPulseBold, PiRocketLaunchFill, PiShieldCheckFill } from "react-icons/pi";
 import { person, whatsapp } from "@/app/resources/content";
 import { FaWhatsapp } from "react-icons/fa6";
 import data from "@/app/resources/portfolio.json";
@@ -9,18 +9,15 @@ import { HeroScene } from "./HeroScene";
 import { Skills, StackLogos } from "./Skills";
 import s from "./Portfolio.module.scss";
 
-/** Background icon of each project, in order */
-const icons = [PiPulseBold, PiCloudFill, PiGitBranchBold, PiSirenFill, PiChartLineUpFill, PiStackFill];
-
 export function ProjectCollection() {
-  return <div className={s.projects}>{data.projects.map((project, i) => { const Art = icons[i % icons.length]; return <article key={project.number} className={`${s.project} vivid vivid-lift vivid-reveal`}>
-    <Art className="vivid-art" aria-hidden="true" />
+  return <div className={s.projects}>{data.projects.map((project, i) => <article key={project.number} className={`${s.project} vivid vivid-lift vivid-reveal`}>
+    <Image className={s.cover} src={project.image} alt="" width={1600} height={900} sizes="(max-width: 760px) 100vw, 560px" />
     <StackLogos stack={project.stack} />
     <h3>{project.title}</h3>
     {i === 0 && <p>A centralized platform concept for development and production API environments. Traffic protection and rate-limiting integrations are planned.</p>}
     <ul>{project.points.map(point => <li key={point}>{point}</li>)}</ul>
     <div className={s.tags}>{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
-  </article>; })}</div>;
+  </article>)}</div>;
 }
 export default function Portfolio() {
   return <main className={s.portfolio}>

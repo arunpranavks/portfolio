@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { PiArrowRightBold, PiArrowUpRightBold, PiCloudCheckFill, PiGitBranchBold, PiPulseBold, PiRocketLaunchFill, PiShieldCheckFill, PiStackFill } from "react-icons/pi";
 import { AvatarGroup, Carousel } from "@/once-ui/components";
@@ -40,17 +41,18 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 }) => {
   const Icon = icons[index % icons.length];
   return (
-    <article data-wide={images.length > 0} className={`${styles.card} vivid vivid-reveal`}>
-      <Icon className="vivid-art" aria-hidden="true" />
-      {images.length > 0 && (
-        <div className={styles.media}>
+    <article className={`${styles.card} vivid vivid-reveal`}>
+      <div className={styles.media}>
+        {images.length > 1 ? (
           <Carousel
             revealedByDefault
-            sizes="(max-width: 960px) 100vw, 480px"
+            sizes="(max-width: 768px) 100vw, 480px"
             images={images.map((image) => ({ src: image, alt: title }))}
           />
-        </div>
-      )}
+        ) : (
+          images[0] && <Image src={images[0]} alt="" width={1600} height={900} sizes="(max-width: 768px) 100vw, 480px" />
+        )}
+      </div>
       <div className={styles.body}>
         <div className={styles.top}>
           <span className="vivid-tile" aria-hidden="true"><Icon /></span>

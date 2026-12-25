@@ -1,7 +1,6 @@
 "use client";
 
 import { Column, Flex, Heading, SmartImage, SmartLink, Text } from '@/once-ui/components';
-import { PiArticleFill } from 'react-icons/pi';
 import styles from './Posts.module.scss';
 import { formatDate } from '@/app/utils/formatDate';
 
@@ -39,7 +38,6 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
                         aspectRatio="16 / 9"
                     />
                 )}
-                <PiArticleFill className="vivid-art" aria-hidden="true" />
                 <Column
                     position="relative"
                     fillWidth gap="4"
