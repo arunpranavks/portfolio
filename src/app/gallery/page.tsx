@@ -5,14 +5,14 @@ import { gallery, person } from "@/app/resources/content";
 import { Meta, Schema } from "@/once-ui/modules";
 import { defaultItems, listItems } from "@/lib/gallery";
 
-export const revalidate = 60;
+export const revalidate = 3600; // Changes made in /arena show at once
 
 export async function generateMetadata() {
   return Meta.generate({
     title: gallery.title,
     description: gallery.description,
     baseURL: baseURL,
-    image: `${baseURL}/og?v=3&title=${encodeURIComponent(gallery.title)}`,
+    image: `${baseURL}/og?v=4&title=${encodeURIComponent(gallery.title)}`,
     path: gallery.path,
   });
 }
@@ -28,7 +28,7 @@ export default async function Gallery() {
         title={gallery.title}
         description={gallery.description}
         path={gallery.path}
-        image={`${baseURL}/og?v=3&title=${encodeURIComponent(gallery.title)}`}
+        image={`${baseURL}/og?v=4&title=${encodeURIComponent(gallery.title)}`}
         author={{
           name: person.name,
           url: `${baseURL}${gallery.path}`,

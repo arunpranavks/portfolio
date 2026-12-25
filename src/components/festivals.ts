@@ -329,3 +329,12 @@ export const calendarNames: [RegExp, Key][] = [
   [/hazarat ali|hazrat ali/i, "hazratali"],
   [/christmas eve/i, "christmaseve"],
 ];
+
+/** The wish for a date, or undefined on a day that only has a quote. `calendar` is the key from /api/today. */
+export function wishFor(date: string, calendar?: unknown): Wish | undefined {
+  const day = date.slice(5);
+  const known = moving[date] ?? fixed[day];
+  if (known) return wishes[known];
+  const key = isKey(calendar) ? calendar : (weekdayGreeting(date) ?? observances[day]);
+  return key ? wishes[key] : days[day];
+}

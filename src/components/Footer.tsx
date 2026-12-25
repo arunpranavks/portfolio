@@ -1,18 +1,19 @@
-import { Flex, IconButton, SmartLink, Text } from "@/once-ui/components";
+import { Flex, IconButton, Text } from "@/once-ui/components";
 import { person, social } from "@/app/resources/content";
 import styles from "./Footer.module.scss";
+import { Subscribe } from "./Subscribe";
+import { Year } from "./Year";
 
 export const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
   return (
     <Flex
       as="footer"
       fillWidth
       padding="8"
+      direction="column"
       horizontal="center"
-      mobileDirection="column"
     >
+      <Subscribe />
       <Flex
         className={styles.mobile}
         maxWidth="m"
@@ -22,19 +23,9 @@ export const Footer = () => {
         horizontal="space-between"
         vertical="center" 
       >
-        <Text variant="body-default-s" onBackground="neutral-strong">
-          <Text onBackground="neutral-weak">© {currentYear} </Text>
-          <Text paddingX="4"><span className="signature">ARUNPRANAV KS</span></Text>
-          <Text onBackground="neutral-weak">
-            {/* Usage of this template requires attribution. Please don't remove the link to Once UI. */}
-            — Stay Connected {}
-            <SmartLink
-              className="touch-link"
-              href="https://www.linkedin.com/in/arunpranavks/"
-            >
-              LinkedIn
-            </SmartLink>
-          </Text>
+        {/* Usage of this template requires attribution to Once UI (see LICENSE). */}
+        <Text variant="body-default-s" onBackground="neutral-weak">
+          © <Year built={new Date().getFullYear()} /> <span className="signature">ARUNPRANAV KS</span>. All rights reserved.
         </Text>
         <Flex gap="8" wrap horizontal="center">
           {social.map(

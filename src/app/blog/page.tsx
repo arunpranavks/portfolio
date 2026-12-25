@@ -10,7 +10,7 @@ export async function generateMetadata() {
     title: blog.title,
     description: blog.description,
     baseURL: baseURL,
-    image: `${baseURL}/og?v=3&title=${encodeURIComponent(blog.title)}`,
+    image: `${baseURL}/og?v=4&title=${encodeURIComponent(blog.title)}`,
     path: blog.path,
   });
 }
@@ -24,7 +24,7 @@ export default function Blog() {
         title={blog.title}
         description={blog.description}
         path={blog.path}
-        image={`${baseURL}/og?v=3&title=${encodeURIComponent(blog.title)}`}
+        image={`${baseURL}/og?v=4&title=${encodeURIComponent(blog.title)}`}
         author={{
           name: person.name,
           url: `${baseURL}/blog`,

@@ -29,9 +29,9 @@ export default async function sitemap() {
     ...(post.metadata.images?.length ? { images: post.metadata.images.map(absolute) } : {}),
   }));
 
-  // The admin page is reachable but must not be advertised to search engines
+  // The admin and subscription pages are reachable but must not be advertised to search engines
   const activeRoutes = Object.keys(routesConfig).filter(
-    (route) => route !== "/arena" && routesConfig[route as keyof typeof routesConfig],
+    (route) => !/^\/(arena|subscribe)/.test(route) && routesConfig[route as keyof typeof routesConfig],
   );
 
   const routes = activeRoutes.map((route) => ({

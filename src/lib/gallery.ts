@@ -42,8 +42,9 @@ function fromBlob({ url, pathname }: { url: string; pathname: string }): Gallery
 
 /** Every photo in display order, hidden and deleted default ones included. Throws when storage cannot be read. */
 export async function listItems(): Promise<GalleryItem[]> {
-  const { blobs } = await list();
-  const newestFirst = blobs.sort((a, b) => b.pathname.localeCompare(a.pathname));
+  // Only its own folders: the same storage also holds other things
+  const pages = await Promise.all([PHOTOS, SETTINGS].map((prefix) => list({ prefix })));
+  const newestFirst = pages.flatMap((page) => page.blobs).sort((a, b) => b.pathname.localeCompare(a.pathname));
   const uploads = newestFirst.filter((b) => b.pathname.startsWith(PHOTOS)).map(fromBlob);
 
   let settings: Setting[] = [];

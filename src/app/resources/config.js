@@ -9,6 +9,8 @@ const routes = {
   "/gallery": true,
   "/play": true,
   "/arena": true,
+  "/subscribe/confirm": true,
+  "/subscribe/leave": true,
 };
 
 // Enable password protection on selected routes

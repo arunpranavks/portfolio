@@ -1,0 +1,27 @@
+.box {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: center; gap: 8px 32px;
+  width: 100%; max-width: 960px; margin: 24px 0 16px; padding: 24px 28px; color: var(--palette-text);
+
+  h2 { margin: 0; font-size: 20px; line-height: 1.3; }
+  p { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--palette-secondary); }
+  form { display: flex; gap: 8px; }
+  input, button { min-height: 48px; padding: 0 18px; font-size: 16px; border-radius: 40px; }
+  input { flex: 1; min-width: 0; color: inherit; background: var(--palette-card); border: 1px solid var(--palette-secondary); }
+  input::placeholder { color: var(--palette-secondary); opacity: 1; }
+  input[aria-invalid='true'] { border-color: var(--palette-accent); border-width: 2px; }
+  button { flex-shrink: 0; color: #FFF; font-weight: 600; border: 0; background: var(--vivid-action); cursor: pointer; }
+  button:disabled { opacity: .7; cursor: wait; }
+  .trap { position: absolute; left: -9999px; width: 1px; min-height: 0; height: 1px; padding: 0; opacity: 0; }
+  .message { grid-column: 1 / -1; margin: 0; color: var(--palette-text); &:empty { display: none; } }
+}
+@media (max-width: 768px) { .box { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 22px; } }
+@media (max-width: 420px) { .box form { flex-direction: column; } .box input { flex: none; } }
+
+/* Confirm and unsubscribe pages */
+.action {
+  display: grid; justify-items: start; gap: 16px; width: 100%; max-width: 520px; margin: 8vh auto; padding: 32px 28px; color: var(--palette-text);
+  h1 { margin: 0; font-size: 28px; line-height: 1.25; }
+  p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--palette-secondary); }
+  .result { color: var(--palette-text); &:empty { display: none; } }
+  button, a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; font-size: 16px; font-weight: 600; color: #FFF; border: 0; border-radius: 40px; background: var(--vivid-action); text-decoration: none; cursor: pointer; }
+}

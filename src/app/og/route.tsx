@@ -30,16 +30,12 @@ export async function GET(request: Request) {
       <div style={{ position: "absolute", top: 0, left: 0, width: 1200, height: 630, display: "flex", backgroundImage: "linear-gradient(115deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.02) 34%, rgba(255,255,255,0) 35%, rgba(255,255,255,0) 62%, rgba(255,255,255,0.09) 63%, rgba(255,255,255,0) 82%)" }} />
       <div style={{ position: "absolute", top: 0, left: 0, width: 1200, height: 3, display: "flex", backgroundImage: "linear-gradient(90deg, rgba(255,229,222,0), rgba(255,229,222,0.9), rgba(255,229,222,0))" }} />
 
-      <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 660, height: "100%" }}>
-        <svg width="130" height="78" viewBox="0 0 100 60">
-          <path d="M18 3h64l15 27-15 27H18L3 30z" fill="rgba(255,255,255,0.14)" stroke="rgba(255,229,222,0.75)" strokeWidth="2" strokeLinejoin="round" />
-          <path d="M19 43V27l9-9 9 9v16M19 34h18M46 10v40M61 10 48 30l13 20M83 20H73l-5 5v1l4 4h7l4 4v2l-5 5H67" fill="none" stroke="#FFF" strokeWidth="6" />
-        </svg>
+      <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", width: 660, height: "100%" }}>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: title.length > 44 ? 54 : title.length > 26 ? 62 : 72, fontWeight: 700, lineHeight: 1.08, letterSpacing: "-0.035em" }}>{title}</div>
           <div style={{ display: "flex", marginTop: 22, fontSize: 34, lineHeight: 1.3, color: "#FFC9BA" }}>{subtitle}</div>
         </div>
-        <div style={{ display: "flex", fontSize: 26, color: "#FFE5DE" }}>{baseURL.replace("https://", "")}</div>
+        <div style={{ display: "flex", marginTop: 44, fontSize: 26, color: "#FFE5DE" }}>{baseURL.replace("https://", "")}</div>
       </div>
 
       <div style={{ position: "absolute", right: 64, top: 85, display: "flex", padding: 14, borderRadius: 52, border: "2px solid rgba(255,229,222,0.55)", backgroundImage: "linear-gradient(145deg, rgba(255,255,255,0.38), rgba(255,255,255,0.06))", boxShadow: "0 30px 70px rgba(20,6,10,0.55)" }}>

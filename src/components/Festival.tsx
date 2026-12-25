@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { FiX } from "react-icons/fi";
-import { days, fixed, isKey, moving, observances, weekdayGreeting, wishes, type Wish } from "./festivals";
+import { fixed, isKey, moving, wishFor, wishes, type Wish } from "./festivals";
 import styles from "./Festival.module.scss";
 
 export function Festival() {
@@ -10,7 +10,7 @@ export function Festival() {
   const [wish, setWish] = useState<Wish | null>(null);
 
   useEffect(() => {
-    if (location.pathname === "/arena") return; // Not over the admin panel
+    if (/^\/(arena|subscribe)/.test(location.pathname)) return; // Not over the admin panel or a confirmation
     let cancelled = false;
     const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
     // Preview with ?festival=kalam, ?festival=quote, ?festival=d09-15 or ?festival=d2028-10-17
@@ -24,14 +24,12 @@ export function Festival() {
     };
 
     const greetingFor = async (date: string): Promise<Wish> => {
-      const day = date.slice(5);
-      const known = moving[date] ?? fixed[day];
-      if (known) return wishes[known];
-      const { key: calendar }: { key?: unknown } = await fetch(`/api/today?date=${date}`)
+      // The calendar is only needed when the date is not in our own lists
+      const known = moving[date] ?? fixed[date.slice(5)];
+      const { key }: { key?: unknown } = known ? {} : await fetch(`/api/today?date=${date}`)
         .then((res) => (res.ok ? res.json() : {}))
         .catch(() => ({}));
-      const key = isKey(calendar) ? calendar : (weekdayGreeting(date) ?? observances[day]);
-      return key ? wishes[key] : (days[day] ?? quoteFor(date));
+      return wishFor(date, key) ?? quoteFor(date);
     };
 
     const run = async () => {

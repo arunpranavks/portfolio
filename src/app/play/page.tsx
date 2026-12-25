@@ -9,7 +9,7 @@ export async function generateMetadata() {
     title: play.title,
     description: play.description,
     baseURL,
-    image: `${baseURL}/og?v=3&title=${encodeURIComponent(play.title)}`,
+    image: `${baseURL}/og?v=4&title=${encodeURIComponent(play.title)}`,
     path: play.path,
   });
 }
@@ -23,7 +23,7 @@ export default function Play() {
         path={play.path}
         title={play.title}
         description={play.description}
-        image={`${baseURL}/og?v=3&title=${encodeURIComponent(play.title)}`}
+        image={`${baseURL}/og?v=4&title=${encodeURIComponent(play.title)}`}
         author={{
           name: person.name,
           url: `${baseURL}${about.path}`,

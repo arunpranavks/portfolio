@@ -102,7 +102,7 @@ const home = {
   image: "/images/arunpranav-ks-devsecops-engineer.jpeg",
   label: "Home",
   title: `${person.name} | DevSecOps Engineer`,
-  description: `Portfolio of ${person.name} (arunpranavks), a DevSecOps Engineer working on AWS security, CI/CD pipelines and Kubernetes. See projects, experience and blog posts.`,
+  description: "DevSecOps work across AWS security, CI/CD pipelines and Kubernetes. See my projects, experience and blog.",
   headline: <><span className="signature">ARUNPRANAV KS</span><br />I build secure AWS infrastructure and CI/CD pipelines.</>,
 featured:{
   href:"",
@@ -114,7 +114,7 @@ const about = {
   path: "/about",
   label: "About",
   title: `About ${person.name} | Experience, education and skills`,
-  description: `${person.name} is a ${person.role} at ${person.employer}. Read about work in AWS security, CI/CD, access management and security monitoring.`,
+  description: "Experience in AWS security, CI/CD, access management and security monitoring, with education, certifications and skills.",
   tableOfContent: {
     display: true,
     subItems: false,
@@ -298,7 +298,7 @@ const blog = {
   label: "Blog",
   heading: "DevSecOps lessons from my career",
   title: `DevSecOps blog by ${person.name}`,
-  description: `${person.name} writes about moving from college to DevSecOps and the everyday work of securing and running cloud systems.`,
+  description: "Notes on moving from college to DevSecOps, and the everyday work of securing and running cloud systems.",
   // Create new blog posts by adding a new .mdx file to app/blog/posts
   // All posts will be listed on the /blog route
 };
@@ -308,7 +308,7 @@ const work = {
   label: "Work",
   heading: "Projects",
   title: `DevSecOps projects by ${person.name}`,
-  description: `Projects by ${person.name}: a secure CI/CD pipeline, API monitoring with Prometheus and Grafana, and automated Java deployments.`,
+  description: "A secure CI/CD pipeline, API monitoring with Prometheus and Grafana, automated Java deployments and more.",
   // Create new project pages by adding a new .mdx file to app/blog/posts
   // All projects will be listed on the /home and /work routes
 };
@@ -318,7 +318,7 @@ const gallery = {
   label: "Gallery",
   heading: "Gallery",
   title: `Photo gallery | ${person.name}`,
-  description: `Photos of ${person.name} at an awards event and outdoors, and of performances.`,
+  description: "Photos from an awards event, outdoors and live performances.",
   // Default photos. Their order, names and visibility can be changed at /arena
   images: [
     {
@@ -374,7 +374,7 @@ const play = {
   heading: "Play",
   title: `DevSecOps games and quiz | ${person.name}`,
   intro: "Three short DevSecOps games. No sign-up, and nothing you do here is stored.",
-  description: `Play three short DevSecOps games by ${person.name}: spot a cloud misconfiguration, take a quiz and put a pipeline in order.`,
+  description: "Three short games: spot a cloud misconfiguration, take a quiz and put a pipeline in order.",
 };
 
 export { person, whatsapp, social, contact, home, about, blog, work, gallery, play };

@@ -34,7 +34,7 @@ export function generateMetadata({
     ? isFullUrl(image)
       ? image
       : `${normalizedBaseURL}${image.startsWith("/") ? image : `/${image}`}`
-    : `${normalizedBaseURL}/og?v=3&title=${encodeURIComponent(title)}`;
+    : `${normalizedBaseURL}/og?v=4&title=${encodeURIComponent(title)}`;
 
   const url = `${normalizedBaseURL}${normalizedPath}`;
 

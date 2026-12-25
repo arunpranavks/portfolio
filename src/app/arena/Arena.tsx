@@ -4,6 +4,7 @@ import { FormEvent, PointerEvent, useEffect, useRef, useState } from "react";
 import { FiArrowDown, FiArrowUp, FiEye, FiEyeOff, FiMenu, FiTrash2 } from "react-icons/fi";
 import type { GalleryItem } from "@/lib/gallery";
 import styles from "./Arena.module.scss";
+import DailyEmail from "./DailyEmail";
 
 const API = "/api/arena/photos";
 
@@ -252,6 +253,8 @@ export default function Arena() {
         <label>Achievement name<input name="title" maxLength={80} required /></label>
         <button className={styles.primary} disabled={locked}>{busy ? "Working…" : "Upload"}</button>
       </form>
+
+      <DailyEmail />
 
       <section>
         <h2>Gallery photos ({shown.length})</h2>
