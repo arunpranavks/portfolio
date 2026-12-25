@@ -1,0 +1,51 @@
+---
+title: "Building a Secure CI/CD Pipeline: A DevSecOps Case Study"
+publishedAt: "2024-05-10"
+summary: "How security checks were built into every stage of a CI/CD pipeline, from pull request to production monitoring."
+images:
+  - "/images/covers/case-secure-cicd.jpg"
+team:
+  - name: "ARUNPRANAV KS"
+    role: "DevSecOps Engineer"
+    avatar: "/images/arunpranav-ks-devsecops-engineer.jpg"
+    linkedIn: "https://www.linkedin.com/in/arunpranavks/"
+---
+
+## Overview
+
+In modern software development, speed is king—but without security, speed can be dangerous. This case study explores how our engineering team applied DevSecOps principles to build a secure, automated CI/CD pipeline.
+
+## Key Features
+
+- Static Code Analysis (SAST): Integrated automated scanners into the pipeline to catch insecure coding patterns early and provide developers with instant feedback during pull requests.
+
+- Dependency and Container Scanning: Implemented automated scans to flag vulnerable libraries and insecure container images before deployment.
+
+- Secrets Management: Added tools to detect and block hardcoded secrets in repositories, reducing the risk of accidental credential leaks.
+
+- Policy-as-Code: Enforced compliance rules (e.g., encryption, IAM best practices) directly in the pipeline using tools like Open Policy Agent.
+
+- Continuous Monitoring: Linked the pipeline to observability tools (Prometheus, Grafana, Alertmanager) for real-time visibility into deployments and runtime security issues.
+
+
+## Technologies Used
+
+- SonarQube / Semgrep: For static application security testing (SAST).
+
+- Trivy / OWASP Dependency-Check: For container and dependency scanning.
+
+- HashiCorp Vault / GitHub Advanced Security: For secrets detection and management.
+
+- Terraform + OPA (Open Policy Agent): For Infrastructure-as-Code compliance.
+
+- **GitHub Actions / Jenkins**: For automating the CI/CD pipeline.
+
+## Challenges and Learnings
+
+One of the biggest challenges was balancing developer speed with security requirements. Initial adoption met resistance because scans slowed down builds. We overcame this by tuning scan thresholds, running fast checks on pull requests, and shifting heavier scans to nightly builds. Another challenge was aligning multiple teams (dev, ops, security) on common tooling and workflows, which required training and clear documentation.
+
+## Outcome
+
+- Security checks run automatically on every change instead of relying on manual review alone.
+- Developers get security feedback in the pull request, before code reaches staging.
+- Policy-as-code and automated reports give auditors a clear record of what was checked.

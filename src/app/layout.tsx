@@ -8,7 +8,7 @@ import "@/app/touch.scss";
 import "@/app/vivid.scss";
 
 import { Footer, Header, RouteGuard } from "@/components";
-import { about, baseURL, effects, style, font, home, person, social } from "@/app/resources";
+import { about, baseURL, effects, style, font, gallery, home, person, social } from "@/app/resources";
 
 import { Background, Column, Flex, ThemeProvider, ToastProvider } from "@/once-ui/components";
 import { opacity, SpacingToken } from "@/once-ui/types";
@@ -21,11 +21,11 @@ export async function generateMetadata() {
     description: home.description,
     baseURL,
     path: home.path,
-    image: home.image,
   });
   return {
     ...defaults,
     metadataBase: new URL(baseURL),
+    applicationName: person.name,
     verification: { google: "_poozRdGX4_mfdi1Z9rYWlfNKVu3TFnHlcYL3pDfON8" },
   };
 }
@@ -36,7 +36,9 @@ const personSchema = {
   "@type": "Person",
   "@id": `${baseURL}/#person`,
   name: person.name,
-  alternateName: ["Arunpranav", "arunpranavks"],
+  alternateName: ["Arunpranav", "Arunpranav KS", "arunpranavks"],
+  givenName: "Arunpranav",
+  description: home.description,
   jobTitle: person.role,
   worksFor: { "@type": "Organization", name: person.employer },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Bannari Amman Institute of Technology" },
@@ -46,7 +48,7 @@ const personSchema = {
   })),
   address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
   url: baseURL,
-  image: `${baseURL}${person.avatar}`,
+  image: [person.avatar, home.image, ...gallery.images.filter((i) => i.alt.includes(person.name)).map((i) => i.src)].map((src) => `${baseURL}${src}`),
   sameAs: social.map((item) => item.link).filter((link) => link.startsWith("http")),
 };
 
@@ -143,7 +145,6 @@ export default async function RootLayout({ children }: RootLayoutProps) {
                 color: effects.lines.color,
               }}
             />
-            <Flex fillWidth minHeight="16" hide="s"></Flex>
             <Header />
             <Flex
               zIndex={0}

@@ -1,4 +1,5 @@
 import { Metadata as NextMetadata } from "next";
+import { person } from "@/app/resources/content";
 
 export interface MetaProps {
   title: string;
@@ -33,7 +34,7 @@ export function generateMetadata({
     ? isFullUrl(image)
       ? image
       : `${normalizedBaseURL}${image.startsWith("/") ? image : `/${image}`}`
-    : `${normalizedBaseURL}/og?title=${encodeURIComponent(title)}`;
+    : `${normalizedBaseURL}/og?v=2&title=${encodeURIComponent(title)}`;
 
   const url = `${normalizedBaseURL}${normalizedPath}`;
 
@@ -47,10 +48,13 @@ export function generateMetadata({
       type,
       ...(publishedTime && type === "article" ? { publishedTime } : {}),
       url,
+      siteName: person.name,
+      locale: "en_IN",
       images: [
         {
           url: ogImage,
           alt: title,
+          ...(ogImage.includes("/og?") ? { width: 1200, height: 630 } : {}),
         },
       ],
     },

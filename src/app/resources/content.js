@@ -9,7 +9,7 @@ const person = {
   role: "DevSecOps Engineer",
   employer: "Cytrusst Intelligence Private Limited",
   city: "Bengaluru, India",
-  avatar: "/images/arunsuit.jpg",
+  avatar: "/images/arunpranav-ks.jpg",
   email: "arunpranav0803@gmail.com",
   location: "Asia/Kolkata", // IANA time zone, used for the clock
   languages: ["English", "Tamil"], // optional: Leave the array empty if you don't want to display languages
@@ -99,10 +99,10 @@ const social = [
 
 const home = {
   path: "/",
-  image: "/images/arun.JPG",
+  image: "/images/arunpranav-ks-devsecops-engineer.jpg",
   label: "Home",
   title: `${person.name} | DevSecOps Engineer`,
-  description: `${person.name} is a DevSecOps Engineer in Bengaluru who works on AWS security, CI/CD pipelines and Docker deployments. See projects, experience and blog posts.`,
+  description: `Portfolio of ${person.name} (arunpranavks), a DevSecOps Engineer working on AWS security, CI/CD pipelines and Kubernetes. See projects, experience and blog posts.`,
   headline: <><span className="signature">ARUNPRANAV KS</span><br />I build secure AWS infrastructure and CI/CD pipelines.</>,
 featured:{
   href:"",
@@ -323,8 +323,7 @@ const gallery = {
   heading: "Gallery",
   title: `Photo gallery | ${person.name}`,
   description: `Photos of ${person.name} at an awards event and outdoors, and of performances.`,
-  // Images by https://lorant.one
-  // These are placeholder images, replace with your own
+  // Default photos. Their order, names and visibility can be changed at /arena
   images: [
     // {
     //   src: "/images/gallery/horizontal-1.jpg",
@@ -337,33 +336,37 @@ const gallery = {
     //   orientation: "horizontal",
     // },
     {
-      src: "/images/gallery/1755711924796.jpg",
+      src: "/images/gallery/arunpranav-ks-award-on-stage.jpg",
       alt: "ARUNPRANAV KS receiving a trophy on stage at an awards event",
       caption: "Receiving an award on stage",
-      orientation: "horizontal",
+      width: 2048,
+      height: 1366,
     },
     // {
-    //   src: "/images/gallery/full.JPG",
+    //   src: "/images/gallery/arunpranav-ks-portrait.jpg",
     //   alt: "image",
     //   orientation: "vertical",
     // },
     {
-      src: "/images/gallery/full.JPG",
+      src: "/images/gallery/arunpranav-ks-portrait.jpg",
       alt: "Portrait of ARUNPRANAV KS in a dark suit",
       caption: "Portrait",
-      orientation: "vertical",
+      width: 1179,
+      height: 2096,
     },
     {
-      src: "/images/gallery/1755711886703.jpg",
+      src: "/images/gallery/traditional-drummers-arunpranav-ks.jpg",
       alt: "Traditional drummers performing outdoors",
       caption: "Traditional drummers",
-      orientation: "horizontal",
+      width: 1179,
+      height: 779,
     },
     {
-      src: "/images/gallery/1755711922135.jpg",
+      src: "/images/gallery/awards-event-group-photo-arunpranav-ks.jpg",
       alt: "Large group photo on stage at an awards event",
       caption: "Group photo at the awards event",
-      orientation: "horizontal",
+      width: 2048,
+      height: 1004,
     },
     // {
     //   src: "/images/gallery/IMG_1265.JPG",
@@ -379,16 +382,18 @@ const gallery = {
 
 
     {
-      src: "/images/gallery/IMG_1723.JPG",
+      src: "/images/gallery/arunpranav-ks-outdoors.jpg",
       alt: "ARUNPRANAV KS smiling outdoors with trees behind",
       caption: "Outdoors",
-      orientation: "vertical",
+      width: 1500,
+      height: 1998,
     },
     {
-      src: "/images/gallery/1755711905843.jpg",
+      src: "/images/gallery/led-dance-performance-arunpranav-ks.jpg",
       alt: "Three dancers in light-up costumes performing in the dark",
       caption: "LED dance performance",
-      orientation: "horizontal",
+      width: 2048,
+      height: 1353,
     },
 
 

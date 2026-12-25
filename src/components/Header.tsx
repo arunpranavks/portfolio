@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import styles from "@/components/Header.module.scss";
 
 import { routes, display } from "@/app/resources";
+import { Logo } from "./Logo";
 import { whatsapp, about, blog, work, gallery, play } from "@/app/resources/content";
 import { ThemeToggle } from "./ThemeToggle";
 import { Icon } from "@/once-ui/components";
@@ -51,6 +52,7 @@ export const Header = () => {
   return <header className={styles.header}>
     <a className={styles.skip} href="#main-content">Skip to content</a>
     <div className={styles.inner}>
+      <Link href="/" className={styles.logo} aria-label="ARUNPRANAV KS, home"><Logo /></Link>
       <nav className={styles.nav} aria-label="Main navigation">{items.filter(([href]) => routes[href]).map(([href,label,icon]) => <Link key={href} href={href} className={(href === "/" ? pathname === "/" : pathname.startsWith(href)) ? styles.active : ""} aria-current={(href === "/" ? pathname === "/" : pathname.startsWith(href)) ? "page" : undefined}><span className={styles.navIcon} aria-hidden="true"><Icon name={icon} size="s" /></span><span className={styles.navLabel}>{label}</span></Link>)}</nav>
       <div className={styles.utilities}>{display.themeSwitcher && <ThemeToggle />}<a className={`${styles.contact} to-color`} href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Message me on WhatsApp" title="Message me on WhatsApp"><FaWhatsapp aria-hidden="true" /></a></div>
     </div>

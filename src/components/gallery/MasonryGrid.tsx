@@ -1,33 +1,22 @@
 "use client";
 
 import Masonry from "react-masonry-css";
-import { SmartImage } from "@/once-ui/components";
+import type { GalleryItem } from "@/lib/gallery";
 import styles from "./Gallery.module.scss";
-import { gallery } from "@/app/resources/content";
 
-export default function MasonryGrid() {
-  const breakpointColumnsObj = {
-    default: 2,
-    720: 1,
-  };
-
+export default function MasonryGrid({ items }: { items: GalleryItem[] }) {
   return (
     <Masonry
-      breakpointCols={breakpointColumnsObj}
+      breakpointCols={{ default: 3, 1000: 2, 600: 1 }}
       className={styles.masonryGrid}
       columnClassName={styles.masonryGridColumn}
     >
-      {gallery.images.map((image, index) => (
-        <figure key={image.src} className={`${styles.gridItem} vivid vivid-lift vivid-reveal`}>
-          <SmartImage
-            priority={index < 2}
-            sizes="(max-width: 560px) 100vw, 50vw"
-            radius="m"
-            aspectRatio={image.orientation === "horizontal" ? "16 / 9" : "3 / 4"}
-            src={image.src}
-            alt={image.alt}
-          />
-          <figcaption>{image.caption}</figcaption>
+      {items.map((item, index) => (
+        <figure key={item.id} className={`${styles.gridItem} vivid vivid-lift vivid-reveal`}>
+          {/* The whole photo at its own shape, never cropped */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- images are served as they are */}
+          <img src={item.src} alt={item.alt} width={item.width} height={item.height} loading={index < 2 ? "eager" : "lazy"} decoding="async" />
+          <figcaption>{item.title}</figcaption>
         </figure>
       ))}
     </Masonry>

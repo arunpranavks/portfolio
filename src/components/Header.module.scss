@@ -1,17 +1,22 @@
 .header { position: sticky; top: 0; z-index: 10; width: 100%; padding: 12px 30px; border-bottom: 1px solid var(--neutral-alpha-weak); background: color-mix(in srgb,var(--page-background) 85%, transparent); backdrop-filter: blur(24px) saturate(140%); }
 .inner { max-width: 1200px; width: 100%; margin: auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; }
-.nav { grid-column: 2; display: flex; align-items: center; gap: 7px; }
-.nav a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 13px; font-size: 12px; text-decoration: none; color: var(--palette-secondary); border-radius: 50px; transition: background .2s; }
-.nav a:hover { color: var(--palette-text); background: var(--neutral-alpha-weak); }
-.nav a.active,.nav a.active:hover { color: #FFF; background: var(--vivid-action); box-shadow: inset 0 1px 1px #FFFFFF8C,0 6px 14px #A52E364D; }
-.utilities { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 14px; }
+.logo { grid-column: 1; justify-self: start; display: inline-flex; border-radius: 12px; svg { display: block; width: auto; height: 46px; } }
+.nav { grid-column: 2; display: flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid var(--palette-border); border-radius: 50px; background: var(--palette-card); }
+.header .nav a:not(.active) { color: var(--palette-text); }
+.header .nav a:not(.active):hover { color: var(--palette-accent); }
+.nav a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 18px; font-size: 15px; font-weight: 500; text-decoration: none; color: var(--palette-text); border-radius: 50px; transition: background .2s; }
+.nav a:hover { color: var(--palette-accent); background: var(--neutral-alpha-weak); }
+.nav a.active,.nav a.active:hover { color: #FFF; background: var(--vivid-action); box-shadow: inset 0 1px 1px #FFFFFF59; }
+.utilities { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 10px; }
+/* The theme button matches the WhatsApp button beside it */
+.utilities button { width: 44px; height: 44px; border: 1px solid var(--palette-border); border-radius: 40px; background: var(--palette-card); }
 .contact { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex-shrink: 0; font-size: 24px; color: #25D366; border: 1px solid var(--palette-border); border-radius: 40px; text-decoration: none; background: var(--coral-gloss),var(--palette-card); box-shadow: inset 0 1px 0 var(--coral-highlight); }
 .skip { position: absolute; top: -100px; left: 20px; padding: 12px; background: var(--palette-card); color: var(--palette-text); }
 .skip:focus { top: 10px; z-index: 20; }
 :global([data-theme='light']) .contact { color: #128C4B; }
 .contact:hover { border-color: currentColor; }
 .header a:focus-visible { outline: 2px solid var(--palette-accent); outline-offset: 3px; }
-@media (max-width: 900px) { .nav { gap: 0; } .nav a { padding: 0 11px; } }
+@media (max-width: 900px) { .nav { gap: 0; } .nav a { padding: 0 12px; } }
 @media (max-width: 600px) { .header { padding: 8px 14px; } .inner { gap: 10px; flex-wrap: wrap; } .utilities { margin-left: auto; } }
 @media (prefers-reduced-motion: reduce) { .nav a { transition: none; } }
 

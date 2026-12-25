@@ -1,4 +1,5 @@
 import React from "react";
+import { person } from "@/app/resources/content";
 
 export interface SchemaProps {
   as: "website" | "article" | "blog" | "blogPosting" | "techArticle" | "webPage" | "profilePage" | "organization";
@@ -44,7 +45,7 @@ export function Schema({
     ? /^https?:\/\//.test(image)
       ? image
       : `${normalizedBaseURL}${image.startsWith("/") ? image : `/${image}`}`
-    : `${normalizedBaseURL}/og?title=${encodeURIComponent(title)}`;
+    : `${normalizedBaseURL}/og?v=2&title=${encodeURIComponent(title)}`;
 
   const url = `${normalizedBaseURL}${normalizedPath}`;
 
@@ -57,7 +58,10 @@ export function Schema({
   };
 
   if (as === "website") {
-    schema.name = title;
+    // The site name Google shows above the page title
+    schema.name = person.name;
+    schema.alternateName = ["arunpranavks", new URL(normalizedBaseURL).hostname];
+    schema.publisher = { "@id": `${normalizedBaseURL}/#person` };
     schema.description = description;
     schema.image = imageUrl;
   } else if (as === "organization") {
@@ -109,4 +113,4 @@ export function Schema({
   );
 }
 
-export default Schema;
+export default Schema;

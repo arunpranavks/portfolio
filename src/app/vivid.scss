@@ -49,7 +49,7 @@ body::before {
 .vivid-hero.vivid-hero .vivid-button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 40px; font-weight: 600; color: #FFF; text-decoration: none; background: var(--vivid-action); box-shadow: inset 0 1px 1px #FFFFFF50,0 8px 22px #35101618; }
 .vivid::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(115deg, transparent 25%,var(--surface-shine) 50%,transparent 75%); opacity: 0; }
 .vivid-tile { display: grid; place-items: center; flex-shrink: 0; width: 54px; height: 54px; border-radius: 18px; font-size: 30px; color: var(--palette-accent); background: var(--surface-gradient); border: 1px solid var(--palette-border); box-shadow: inset 0 1px 1px var(--surface-shine),0 6px 14px #3510160a; }
-.vivid-art { position: absolute; z-index: -1; right: -26px; top: -22px; width: 150px; height: 150px; opacity: .16; transform: rotate(14deg); pointer-events: none; }
+.vivid-art { position: absolute; z-index: -1; right: 20px; top: 16px; width: 76px; height: 76px; opacity: .16; transform: rotate(14deg); pointer-events: none; }
 .vivid-pill { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 6px 13px; border-radius: 40px; font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--palette-accent); background: var(--pill-background); text-decoration: none; }
 a.vivid-pill { min-height: 44px; padding: 0 18px; font-size: 14px; box-shadow: inset 0 1px 1px #FFFFFF40; }
 .vivid a:focus-visible, .vivid-hero a:focus-visible { outline: 3px solid var(--palette-accent); outline-offset: 3px; }
@@ -123,3 +123,10 @@ p { text-wrap: pretty; }
   .vivid-text,.signature { transition: background-position .35s ease; }
   .vivid-text:hover,.signature:hover { background-position: 100% 50%; }
 }
+
+/* The admin panel stands alone: no site menu or footer around it */
+body:has([data-admin]) > :is(header, footer) { display: none; }
+
+/* A new page always opens at its top, never part-way or under the top bar */
+html { scroll-behavior: auto; }
+#main-content, #main-content > * { scroll-margin-top: 100px; }

@@ -1,36 +1,67 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
-import { del, put } from "@vercel/blob";
-import { PREFIX, isAdmin, listPhotos } from "@/lib/arena";
+import { isAdmin } from "@/lib/arena";
+import { MAX_TITLE, addPhoto, defaultItems, deletePhoto, listItems, saveSettings } from "@/lib/gallery";
 
 export const dynamic = "force-dynamic";
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
+const clean = (title: unknown) => (typeof title === "string" ? title.trim().slice(0, MAX_TITLE) : "");
 
-export async function GET() {
-  if (!(await isAdmin())) return fail("Sign in first", 401);
-  return NextResponse.json(await listPhotos());
-}
+const refresh = () => ["/gallery", "/sitemap.xml"].forEach((path) => revalidatePath(path));
 
-export async function POST(request: Request) {
-  if (!(await isAdmin())) return fail("Sign in first", 401);
+// Signed-in admins only, and a readable message when storage fails
+const admin = (action: (request: Request) => Promise<Response>) => async (request: Request) => {
+  if (!(await isAdmin())) return fail("Your sign-in ended. Sign in again.", 401);
+  try {
+    return await action(request);
+  } catch (error) {
+    console.error(error);
+    return fail("Photo storage did not respond. Nothing was changed. Try again.", 502);
+  }
+};
+
+export const GET = admin(async () => {
+  try {
+    return NextResponse.json({ items: await listItems(), storage: true });
+  } catch (error) {
+    console.error(error);
+    return NextResponse.json({ items: defaultItems(), storage: false });
+  }
+});
+
+export const POST = admin(async (request) => {
   const form = await request.formData();
   const file = form.get("file");
-  const title = String(form.get("title") ?? "").trim().slice(0, 80);
-  if (!(file instanceof File) || !title) return fail("Photo and title are required", 400);
+  const title = clean(form.get("title"));
+  const [width, height] = [Number(form.get("width")), Number(form.get("height"))];
+  if (!(file instanceof File) || !title) return fail("Photo and name are required", 400);
+  if (![width, height].every((n) => Number.isInteger(n) && n > 0 && n <= 4000)) return fail("Photo size is missing", 400);
   const bytes = Buffer.from(await file.arrayBuffer());
   if (bytes.length > 4_000_000 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return fail("JPEG under 4 MB only", 400);
-  const name = `${PREFIX}${Date.now()}~${Buffer.from(title).toString("base64url")}.jpg`;
-  await put(name, bytes, { access: "public", contentType: "image/jpeg" });
-  revalidatePath("/gallery");
-  return NextResponse.json({ ok: true });
-}
+  const item = await addPhoto(bytes, title, width, height);
+  refresh();
+  return NextResponse.json({ item });
+});
 
-export async function DELETE(request: Request) {
-  if (!(await isAdmin())) return fail("Sign in first", 401);
-  const { url } = await request.json();
-  const photo = (await listPhotos()).find((p) => p.url === url);
-  if (!photo) return fail("Photo not found", 404);
-  await del(photo.url);
-  revalidatePath("/gallery");
+export const PUT = admin(async (request) => {
+  const { items } = await request.json().catch(() => ({}));
+  if (!Array.isArray(items)) return fail("Nothing to save", 400);
+  const known = new Set((await listItems()).map((item) => item.id));
+  const settings = items
+    .filter((item) => known.delete(item?.id)) // Real photos only, each one once
+    .map((item) => ({ id: item.id as string, title: clean(item.title), hidden: item.hidden === true, deleted: item.deleted === true }));
+  if (settings.some((item) => !item.title)) return fail("Every photo needs a name", 400);
+  await saveSettings(settings);
+  refresh();
   return NextResponse.json({ ok: true });
-}
+});
+
+export const DELETE = admin(async (request) => {
+  const { id } = await request.json().catch(() => ({}));
+  const items = await listItems();
+  const item = items.find((p) => p.id === id);
+  if (!item) return fail("Photo not found", 404);
+  await deletePhoto(item, items);
+  refresh();
+  return NextResponse.json({ ok: true });
+});

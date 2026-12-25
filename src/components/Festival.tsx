@@ -10,6 +10,7 @@ export function Festival() {
   const [wish, setWish] = useState<Wish | null>(null);
 
   useEffect(() => {
+    if (location.pathname === "/arena") return; // Not over the admin panel
     let cancelled = false;
     const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
     // Preview with ?festival=kalam, ?festival=quote, ?festival=d09-15 or ?festival=d2028-10-17

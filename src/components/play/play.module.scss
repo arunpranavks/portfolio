@@ -37,7 +37,7 @@
   &:hover { transform: translateY(-4px); }
   &[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--page-background), 0 0 0 6px var(--from), 0 14px 30px #0005; }
 }
-.cardArt { position: absolute; right: -26px; top: -22px; width: 140px; height: 140px; opacity: .16; transform: rotate(14deg); }
+.cardArt { position: absolute; right: 20px; top: 16px; width: 76px; height: 76px; opacity: .16; transform: rotate(14deg); }
 .cardIcon { display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 6px; border-radius: 18px; font-size: 30px; background: #FFFFFF33; box-shadow: inset 0 1px 1px #FFFFFF99, 0 6px 14px #0003; }
 .cardText { font-size: 14px; line-height: 1.5; }
 .cardScore { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding: 5px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; background: #0000004D; }

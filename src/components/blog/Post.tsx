@@ -34,7 +34,7 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
                         cursor="interactive"
                         radius="l"
                         src={post.metadata.image}
-                        alt={'Thumbnail of ' + post.metadata.title}
+                        alt={`${post.metadata.title} | Blog post by ARUNPRANAV KS`}
                         aspectRatio="16 / 9"
                     />
                 )}
@@ -61,4 +61,4 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
             </Flex>
         </SmartLink>
     );
-}
+}

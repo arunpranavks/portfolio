@@ -1,7 +1,7 @@
 .masonryGrid {
     display: flex;
     margin-left: calc(-1 * var(--static-space-16));
-    width: 100%;
+    width: calc(100% + var(--static-space-16));
 }
 
 .masonryGridColumn {
@@ -14,27 +14,16 @@
     padding: 10px;
     border-radius: 24px;
 
-    figcaption {
-        padding: 12px 8px 6px;
-        font-weight: 600;
-    }
-}
-
-.photos {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
-    gap: 16px;
-    margin-top: 16px;
-
-    .gridItem {
-        margin: 0;
-    }
-
     img {
         display: block;
         width: 100%;
-        aspect-ratio: 4 / 3;
-        object-fit: cover;
+        height: auto;
         border-radius: 16px;
+    }
+
+    figcaption {
+        overflow-wrap: anywhere;
+        padding: 12px 8px 6px;
+        font-weight: 600;
     }
 }

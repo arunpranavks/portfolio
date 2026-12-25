@@ -1,9 +1,7 @@
 import { createHash, createHmac, timingSafeEqual } from "crypto";
 import { cookies } from "next/headers";
-import { list } from "@vercel/blob";
 
 export const COOKIE = "arena_session";
-export const PREFIX = "achievements/";
 export const MAX_AGE = 60 * 60 * 2;
 
 const same = (a: string, b: string) =>
@@ -26,14 +24,4 @@ export const createSession = () => {
 export async function isAdmin() {
   const [expires, mac] = (await cookies()).get(COOKIE)?.value.split(".") ?? [];
   return !!mac && Number(expires) > Date.now() && same(mac, sign(expires));
-}
-
-export async function listPhotos() {
-  const { blobs } = await list({ prefix: PREFIX });
-  return blobs
-    .sort((a, b) => b.pathname.localeCompare(a.pathname))
-    .map(({ url, pathname }) => {
-      const encoded = pathname.slice(PREFIX.length).split(/[.]/)[0].split("~")[1] ?? "";
-      return { url, title: Buffer.from(encoded, "base64url").toString("utf8") };
-    });
 }
