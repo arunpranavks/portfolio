@@ -1,7 +1,7 @@
 ---
 title: "Building a Secure CI/CD Pipeline: A DevSecOps Case Study"
 publishedAt: "2024-05-10"
-summary: "A real-world look at how implementing DevSecOps practices in CI/CD pipelines reduced vulnerabilities, improved developer efficiency, and strengthened compliance."
+summary: "How security checks were built into every stage of a CI/CD pipeline, from pull request to production monitoring."
 images:
   - "/images/projects/project-01/devops4.png"
   - "/images/projects/project-01/devops3.png"
@@ -14,7 +14,7 @@ team:
 
 ## Overview
 
-In modern software development, speed is king—but without security, speed can be dangerous. This case study explores how our engineering team applied DevSecOps principles to build a secure, automated CI/CD pipeline. The result? Faster delivery, fewer vulnerabilities, and better alignment between developers, security teams, and operations.
+In modern software development, speed is king—but without security, speed can be dangerous. This case study explores how our engineering team applied DevSecOps principles to build a secure, automated CI/CD pipeline.
 
 ## Key Features
 
@@ -40,14 +40,13 @@ In modern software development, speed is king—but without security, speed can 
 - Terraform + OPA (Open Policy Agent): For Infrastructure-as-Code compliance.
 
 - **GitHub Actions / Jenkins**: For automating the CI/CD pipeline.
+
 ## Challenges and Learnings
 
 One of the biggest challenges was balancing developer speed with security requirements. Initial adoption met resistance because scans slowed down builds. We overcame this by tuning scan thresholds, running fast checks on pull requests, and shifting heavier scans to nightly builds. Another challenge was aligning multiple teams (dev, ops, security) on common tooling and workflows, which required training and clear documentation.
 
 ## Outcome
 
-The new DevSecOps pipeline reduced vulnerabilities reaching staging by 70%, cut down manual security review time by half, and gave developers confidence that security checks were running automatically without slowing their work. Compliance audits also became easier thanks to policy-as-code and automated reporting.
-
----
-
-This project demonstrates your ability to embed security directly into CI/CD pipelines, showcasing not just technical expertise but also a strong understanding of how DevSecOps drives both efficiency and resilience in modern software delivery.
+- Security checks run automatically on every change instead of relying on manual review alone.
+- Developers get security feedback in the pull request, before code reaches staging.
+- Policy-as-code and automated reports give auditors a clear record of what was checked.

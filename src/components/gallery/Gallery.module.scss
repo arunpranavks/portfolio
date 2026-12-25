@@ -10,5 +10,10 @@
 }
 
 .gridItem {
-    margin-bottom: var(--static-space-16);
+    margin: 0 0 var(--static-space-24);
+
+    figcaption {
+        margin-top: var(--static-space-8);
+        color: var(--neutral-on-background-weak);
+    }
 }

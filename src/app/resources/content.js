@@ -49,18 +49,11 @@ const home = {
   label: "Home",
   title: `${person.name} | DevSecOps Engineer`,
   description: `${person.name} is a DevSecOps engineer working on AWS security, Kubernetes and CI/CD. Projects, experience and blog.`,
-  headline: <><span className="signature">Arunpranav KS</span><br />Zero-trust, full-speed  securing AWS in real time.</>,
+  headline: <><span className="signature">Arunpranav KS</span><br />I build secure AWS infrastructure and CI/CD pipelines.</>,
 featured:{
   href:"",
   title:""
 },
-  subline: (
-    <>
-      Cloud-native. Security-first. DevSecOps always.<br/>
-      <br /> 
-      From commit to cloud — securing AWS at DevOps speed with automated precision.
-    </>
-  ),
 };
 
 const about = {
@@ -87,7 +80,10 @@ const about = {
     title: "Introduction",
     description: (
       <>
-     As a DevSecOps Engineer, I specialize in securing and automating AWS infrastructure using Docker, Kubernetes (EKS), and CI/CD pipelines. I manage endpoint security with SentinelOne and oversee DLP, patching, and web restrictions using ManageEngine.</>
+        I’m a DevSecOps engineer who secures and automates AWS infrastructure with Docker,
+        Kubernetes (EKS) and CI/CD pipelines. I also handle endpoint security, incident root cause
+        analysis and cloud security posture findings.
+      </>
     ),
   },
   work: {
@@ -99,58 +95,32 @@ const about = {
     timeframe: "Dec 2024 - Present",
     role: "Security Analyst & DevSecOps",
     achievements: [
-  <>
-  Designed and deployed secure AWS infrastructure leveraging <strong>Ubuntu</strong>, <strong>Amazon Linux</strong>, and <strong>RHEL</strong> servers within hardened <strong>VPCs</strong>, implementing robust <strong>security groups</strong> to safeguard network traffic and access.
-</>,
-<>
-  Enabled centralized logging and auditing by implementing <strong>AWS CloudTrail</strong>, enhancing visibility into user and resource activity for improved compliance and threat detection.
-</>,
-<>
-  Deployed and managed containerized microservices environments using <strong>Docker Compose</strong> and <strong>Docker Swarm</strong> to support scalable and resilient development and staging workflows.
-</>,
-<>
-  Managed critical production workloads on <strong>Amazon EKS</strong>, configuring <strong>persistent volumes (PV)</strong>, <strong>persistent volume claims (PVC)</strong>, and <strong>horizontal pod autoscalers (HPA)</strong> to ensure high availability and efficient resource utilization. Oversaw <strong>ArgoCD</strong> to facilitate GitOps-based Kubernetes deployments and version control of infrastructure.
-</>,
-<>
-  Administered code repositories and pull request workflows, coordinating safe merges in isolated environments. Built and maintained Jenkins pipelines to automate build, test, and deployment cycles, supporting continuous integration and delivery.
-</>,
-<>
-  Developed and optimized CI/CD pipelines to accelerate application deployment and infrastructure updates, reinforcing automation and operational efficiency across cloud platforms.
-</>,
-<>
-  Implemented endpoint security using <strong>SentinelOne</strong>, providing advanced EDR capabilities including real-time threat detection, containment, and automated remediation.
-</>,
-<>
-  Conducted thorough root cause analysis (RCA) for security incidents and threats, devising and executing remediation strategies to fortify system defenses and prevent recurrence.
-</>,
-<>
-  Utilized <strong>ManageEngine Endpoint Central</strong> to enforce data loss prevention (DLP), perform timely patch management, and restrict unauthorized web access through URL filtering on endpoints.
-</>,
-<>
-  Implemented centralized log aggregation and continuous threat monitoring with <strong>Wazuh</strong>, improving incident response times and compliance posture.
-</>,
-<>
-  Initiated and led the identification and remediation of Cloud Security Posture Management (CSPM) findings in the AWS environment, significantly enhancing cloud security and compliance standards.
-</>,
-<>
-  Generated and managed SSL/TLS certificates for <strong>NGINX</strong> servers, ensuring secure HTTPS communication and protecting web services against interception.
-</>,
-<>
-  Configured <strong>NGINX</strong> as a reverse proxy to optimize traffic routing, implement load balancing, and enhance the security posture of deployed applications.
-</>,
-<>
-  Managed employee IT assets including OS configuration, laptop provisioning, and storage optimization. Oversaw hardware procurement, software licensing, inventory control, and provided technical support to end-users. Enforced security policies such as patch management and data protection, collaborating with teams to deploy updates and new technologies efficiently.
-</>,
-<>
-  Performed root cause analysis (RCA) for security threats and incidents, formulating and implementing effective remediation plans to strengthen overall environment security.
-</>,
-<>
-  Maintained and streamlined Jira workflows for access management, change management, and incident management processes, improving coordination and operational transparency across teams.
-</>,
-
-
-],
-    images: [], // Optional: Add AWS/SentinelOne/Wazuh dashboard screenshots if available
+      <>
+        <strong>Secure AWS infrastructure:</strong> designed and deployed Linux servers in hardened VPCs
+        with strict security groups and CloudTrail audit logging.
+      </>,
+      <>
+        <strong>Kubernetes in production:</strong> ran workloads on Amazon EKS with persistent storage and
+        autoscaling, and used ArgoCD for GitOps deployments.
+      </>,
+      <>
+        <strong>CI/CD:</strong> built and maintained Jenkins pipelines that automate build, test and
+        deployment, and managed repositories and pull requests.
+      </>,
+      <>
+        <strong>Cloud security posture:</strong> led the identification and remediation of CSPM findings
+        in the AWS environment.
+      </>,
+      <>
+        <strong>Detection and response:</strong> managed endpoint protection and central log monitoring,
+        and carried out root cause analysis of security incidents.
+      </>,
+      <>
+        <strong>Secure web delivery:</strong> configured NGINX as a reverse proxy and load balancer, and
+        managed its SSL/TLS certificates.
+      </>,
+    ],
+    images: [],
   },
   {
     company: "National Small Industries Corporation Ltd (NSIC)",
@@ -209,82 +179,32 @@ const about = {
   title: "Technical Skills",
   skills: [
     {
-  title: "AWS & Cloud Services",
-  description: (
-    <>
-      Hands-on experience with <strong>AWS EC2, ELB, AMI, Security Groups, VPC, NAT Gateway, S3, RDS, IAM, Elastic IP, EBS Volumes, Auto Scaling, CloudTrail, CloudWatch</strong> for infrastructure management, security, automation, and monitoring.  
-      <br /><br />
-      Proficient in Kubernetes with practical knowledge of <strong>EKS clusters, Nodes, Pods, Persistent Volumes (PV), Persistent Volume Claims (PVC), Horizontal Pod Autoscaling (HPA), Ingress NGINX controller, LoadBalancer services, Pods, Persistent Volumes, Persistent Volume Claims, and Autoscaling</strong> for container orchestration and scalable deployments.
-    </>
-  ),
-  images: [],
-},
-
-    {
-      title: "Security & Endpoint Protection",
-      description: (
-        <>
-          Managing endpoint security with <strong>SentinelOne (EDR)</strong>, Data Loss Prevention (<strong>DLP</strong>) policies, patch management using <strong>ManageEngine</strong>, and threat detection with <strong>Wazuh</strong>.
-        </>
-      ),
-      images: [],
+      title: "Cloud (AWS)",
+      tags: ["EC2", "VPC", "IAM", "Security Groups", "S3", "RDS", "EBS", "ELB", "Auto Scaling", "CloudTrail", "CloudWatch", "Lambda", "EventBridge"],
     },
     {
-  title: "DevSecOps & Automation Tools",
-  description: (
-    <>
-      Automation and pipeline orchestration using <strong>Git, GitHub, Bitbucket, Maven, Jenkins, Docker, Kubernetes (EKS), Ansible, Terraform
-      </strong>
-      , following the complete DevOps lifecycle including version control, build, continuous integration and deployment, containerization, orchestration, configuration management, and infrastructure as code.
-    </>
-  ),
-  images: [],
-},
-
-    {
-      title: "Programming & Web Development",
-      description: (
-        <>
-          Proficient in <strong>Java (Core & Advanced), Servlets, Hibernate, JDBC, SQL, PostgreSQL</strong>, and frontend frameworks including <strong>HTML5, CSS, Bootstrap, Tailwind CSS, JavaScript, React.js</strong>.
-        </>
-      ),
-      images: [],
+      title: "Containers",
+      tags: ["Docker", "Docker Compose", "Docker Swarm", "Kubernetes", "Amazon EKS", "ArgoCD"],
     },
     {
-      title: "Linux & Scripting",
-      description: (
-        <>
-          Linux server management and automation with <strong>Shell scripting</strong>, supporting infrastructure reliability and maintenance.
-        </>
-      ),
-      images: [],
+      title: "CI/CD and automation",
+      tags: ["Jenkins", "Git", "GitHub", "Bitbucket", "Maven", "Ansible", "Terraform", "Shell scripting", "Cron"],
     },
     {
-      title: "Web Servers & Application Servers",
-      description: (
-        <>
-          Experience with <strong>NGINX (reverse proxy with SSL), Apache, Tomcat</strong> to secure and serve web applications.
-        </>
-      ),
-      images: [],
+      title: "Security",
+      tags: ["EDR", "Data loss prevention", "Patch management", "Log monitoring (SIEM)", "Cloud posture (CSPM)", "Root cause analysis"],
     },
     {
-      title: "Monitoring & Incident Management",
-      description: (
-        <>
-          Incident investigation and<strong> Root Cause Analysis (RCA)</strong>, enforcing security policies and workflow management via <strong>Jira</strong>.
-        </>
-      ),
-      images: [],
+      title: "Web servers and Linux",
+      tags: ["Linux", "NGINX", "Apache", "Tomcat", "SSL/TLS"],
     },
     {
-      title: "Task Scheduling & Event Management",
-      description: (
-        <>
-          Implemented scheduled automation tasks using <strong>Cron jobs, AWS EventBridge</strong>, and <strong>AWS Lambda</strong> for serverless event-driven workflows.
-        </>
-      ),
-      images: [],
+      title: "Development",
+      tags: ["Java", "Servlets", "Hibernate", "JDBC", "SQL", "PostgreSQL", "HTML5", "CSS", "JavaScript", "React", "Tailwind CSS", "Bootstrap"],
+    },
+    {
+      title: "Workflow",
+      tags: ["Jira"],
     },
   ],
 },
@@ -294,8 +214,8 @@ const about = {
 const blog = {
   path: "/blog",
   label: "Blog",
-  title: "Mastering DevSecOps : Lessons from My Career",
-  description: `Read what ${person.name} has been up to recently`,
+  title: "DevSecOps lessons from my career",
+  description: `Posts by ${person.name} about learning and working in DevSecOps`,
   // Create new blog posts by adding a new .mdx file to app/blog/posts
   // All posts will be listed on the /blog route
 };
@@ -303,8 +223,9 @@ const blog = {
 const work = {
   path: "/work",
   label: "Work",
+  heading: "Projects",
   title: `Projects – ${person.name}`,
-  description: `Design and dev projects by ${person.name}`,
+  description: `DevSecOps and monitoring projects by ${person.name}`,
   // Create new project pages by adding a new .mdx file to app/blog/posts
   // All projects will be listed on the /home and /work routes
 };
@@ -312,6 +233,7 @@ const work = {
 const gallery = {
   path: "/gallery",
   label: "Gallery",
+  heading: "Gallery",
   title: `Photo gallery – ${person.name}`,
   description: `A photo collection by ${person.name}`,
   // Images by https://lorant.one
@@ -330,6 +252,7 @@ const gallery = {
     {
       src: "/images/gallery/1755711924796.jpg",
       alt: "Arunpranav KS receiving a trophy on stage at an awards event",
+      caption: "Receiving an award on stage",
       orientation: "horizontal",
     },
     // {
@@ -340,16 +263,19 @@ const gallery = {
     {
       src: "/images/gallery/full.JPG",
       alt: "Portrait of Arunpranav KS in a dark suit",
+      caption: "Portrait",
       orientation: "vertical",
     },
     {
       src: "/images/gallery/1755711886703.jpg",
       alt: "Traditional drummers performing outdoors",
+      caption: "Traditional drummers",
       orientation: "horizontal",
     },
     {
       src: "/images/gallery/1755711922135.jpg",
       alt: "Large group photo on stage at an awards event",
+      caption: "Group photo at the awards event",
       orientation: "horizontal",
     },
     // {
@@ -368,11 +294,13 @@ const gallery = {
     {
       src: "/images/gallery/IMG_1723.JPG",
       alt: "Arunpranav KS smiling outdoors with trees behind",
+      caption: "Outdoors",
       orientation: "vertical",
     },
     {
       src: "/images/gallery/1755711905843.jpg",
       alt: "Three dancers in light-up costumes performing in the dark",
+      caption: "LED dance performance",
       orientation: "horizontal",
     },
     

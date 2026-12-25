@@ -1,5 +1,5 @@
 import Achievements from "@/components/gallery/Achievements";
-import { Flex } from "@/once-ui/components";
+import { Flex, Heading } from "@/once-ui/components";
 import MasonryGrid from "@/components/gallery/MasonryGrid";
 import { baseURL } from "@/app/resources";
 import { gallery, person } from "@/app/resources/content";
@@ -33,6 +33,9 @@ export default function Gallery() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
+      <Heading as="h1" variant="display-strong-s">
+        {gallery.heading}
+      </Heading>
       <Achievements />
       <MasonryGrid />
     </Flex>
