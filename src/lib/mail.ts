@@ -1,6 +1,7 @@
 import nodemailer from "nodemailer";
 import { baseURL } from "@/app/resources";
 import { person } from "@/app/resources/content";
+import { kindOf, type Wish } from "@/components/festivals";
 import { pictureFor } from "@/components/pictures";
 import { longDate } from "./mail-header";
 import { noteFor } from "./today";
@@ -74,13 +75,20 @@ export async function sendConfirmation(reader: Subscriber) {
   }
 }
 
+const kindHtml = (wish: Wish) => `<div style="margin:0 0 4px;font-size:12px;line-height:1.5;font-weight:bold;color:#A52E36;">${kindOf(wish)}</div>`;
+const detailHtml = ([, , detail]: Wish) => (detail ? `<p style="margin:6px 0 0;font-size:14px;line-height:1.6;color:#7A3B40;">${esc(detail)}</p>` : "");
+const boxHtml = (wish: Wish) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 10px;"><tr><td style="padding:14px 16px;background:#FFF6F3;border:1px solid #EAD9DC;border-radius:12px;color:#1F0A0E;">${kindHtml(wish)}<div style="font-size:17px;line-height:1.35;font-weight:bold;">${esc(wish[0])}</div><p style="margin:4px 0 0;font-size:15px;line-height:1.6;">${esc(wish[1])}</p>${detailHtml(wish)}</td></tr></table>`;
+const labelHtml = (text: string) => `<div style="margin:0 0 10px;font-size:14px;font-weight:bold;color:#A52E36;">${text}</div>`;
+
 async function dailyEmail(date: string) {
-  const { wish, quote } = await noteFor(date);
+  const { list, quote } = await noteFor(date);
+  const [wish, ...others] = list;
   const day = longDate(date)!;
   const [title, message] = wish ?? quote;
   const heading = wish ? "Quote and Wish of the Day" : "Quote of the Day";
-  const quoteHtml = `<p style="margin:0;padding-left:16px;border-left:3px solid #C73E44;font-size:18px;line-height:1.6;">${esc(quote[1])}</p>`;
-  const content = `<h1 style="margin:0${wish ? " 0 8px" : ""};font-size:22px;line-height:1.3;">${esc(title)}</h1>${wish ? `<p style="margin:0;font-size:16px;line-height:1.6;">${esc(message)}</p>` : ""}`;
+  const quoteHtml = `<p style="margin:0;padding-left:16px;border-left:3px solid #C73E44;font-size:18px;line-height:1.6;">${wish ? `<strong>${esc(quote[0])}</strong><br>` : ""}${esc(quote[1])}</p>`;
+  const content = `${wish ? kindHtml(wish) : ""}<h1 style="margin:0${wish ? " 0 8px" : ""};font-size:22px;line-height:1.3;">${esc(title)}</h1>${wish ? `<p style="margin:0;font-size:16px;line-height:1.6;">${esc(message)}</p>${detailHtml(wish)}` : ""}`;
+  const also = others.length ? `${labelHtml("Also today")}${others.map(boxHtml).join("")}<div style="height:14px;"></div>` : "";
 
   return (reader: Subscriber) => {
     const { email } = reader;
@@ -89,13 +97,13 @@ async function dailyEmail(date: string) {
     return {
       from: { name: person.name, address: sender() },
       to: { name: "", address: email },
-      subject: `${title} | Daily note from Arunpranav`,
+      subject: `${title}${others.length ? ` and ${others.length} more` : ""} | Daily note from Arunpranav`,
       // Gives the reader's email program its own Unsubscribe button
       headers: {
         "List-Unsubscribe": `<${baseURL}/api/subscribe/leave?t=${token}>`,
         "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
       },
-      text: `${heading}\n${day}\n\n${helloText(reader)}\nGreetings!\n\n${wish ? `${title}\n${message}\n\n` : ""}Quote of the day\n${quote[1]}\n\nRegards,\n${person.name}\n${baseURL}\n\nYou receive this because you subscribed at ${site}.\nUnsubscribe: ${leave}`,
+      text: `${heading}\n${day}\n\n${helloText(reader)}\nGreetings!\n\n${list.map((item) => `${kindOf(item)}: ${item.filter(Boolean).join("\n")}\n\n`).join("")}Quote of the day\n${quote.join("\n")}\n\nRegards,\n${person.name}\n${baseURL}\n\nYou receive this because you subscribed at ${site}.\nUnsubscribe: ${leave}`,
       html: page({
         header: `kind=${wish ? "wish" : "quote"}&date=${date}`,
         alt: `${heading}. ${day}`,
@@ -103,7 +111,7 @@ async function dailyEmail(date: string) {
         body: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;"><tr>
 <td valign="middle" style="color:#1F0A0E;">${hello(reader)}${content}</td>
 <td width="120" valign="middle" align="right" style="padding-left:12px;"><img src="${baseURL}/images/mail/${pictureFor(wish)}.png" width="108" height="108" alt="" style="display:block;border:0;"></td></tr></table>
-${wish ? `<div style="margin:0 0 10px;font-size:14px;font-weight:bold;color:#A52E36;">Quote of the Day</div>` : ""}${quoteHtml}${signature}`,
+${also}${wish ? labelHtml("Quote of the Day") : ""}${quoteHtml}${signature}`,
         footer: `You receive this because you subscribed at ${link(baseURL, "Arunpranav’s website")}.<br>${link(leave, "Unsubscribe")}`,
       }),
     };

@@ -4,12 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { FiX } from "react-icons/fi";
 import { headerTitles, longDate } from "@/lib/mail-header";
 import { Arrows } from "./Arrows";
-import { fixed, isKey, moving, wishFor, wishes, type Wish } from "./festivals";
+import { isKey, kindOf, wishes, wishesFor, type Wish } from "./festivals";
 import { pictureFor } from "./pictures";
 import styles from "./Festival.module.scss";
 
 /** Ordinary days have a quote only */
-type Note = { date: string; wish?: Wish; quote: Wish };
+type Note = { date: string; list: Wish[]; quote: Wish };
 
 export function Festival() {
   const ref = useRef<HTMLDialogElement>(null);
@@ -29,28 +29,26 @@ export function Festival() {
       return quotes[(Date.parse(`${date}T00:00:00Z`) / 86_400_000) % quotes.length];
     };
 
-    const wishOn = async (date: string) => {
-      // The calendar is only needed when the date is not in our own lists
-      const known = moving[date] ?? fixed[date.slice(5)];
-      const { key }: { key?: unknown } = known ? {} : await fetch(`/api/today?date=${date}`)
+    const wishesOn = async (date: string) => {
+      const { keys }: { keys?: unknown } = await fetch(`/api/today?date=${date}`)
         .then((res) => (res.ok ? res.json() : {}))
         .catch(() => ({}));
-      return wishFor(date, key);
+      return wishesFor(date, Array.isArray(keys) ? keys : []);
     };
 
-    const noteFor = async (date: string, wish?: Wish): Promise<Note> => ({ date, wish, quote: await quoteFor(date) });
+    const noteFor = async (date: string, list: Wish[] = []): Promise<Note> => ({ date, list, quote: await quoteFor(date) });
 
     const run = async () => {
       if (preview === "quote") return noteFor(today);
-      if (preview && !previewDate) return isKey(preview) ? noteFor(today, wishes[preview]) : undefined;
+      if (preview && !previewDate) return isKey(preview) ? noteFor(today, [wishes[preview]]) : undefined;
       if (previewDate) {
         const date = `${previewDate[1] ?? `${today.slice(0, 4)}-`}${previewDate[2]}`;
-        return noteFor(date, await wishOn(date));
+        return noteFor(date, await wishesOn(date));
       }
       try {
         if (localStorage.getItem("festival") === today) return;
       } catch {}
-      return noteFor(today, await wishOn(today));
+      return noteFor(today, await wishesOn(today));
     };
 
     run().then((found) => {
@@ -68,8 +66,8 @@ export function Festival() {
   useEffect(() => { if (note) ref.current?.showModal(); }, [note]);
 
   if (!note) return null;
-  const { date, wish, quote } = note;
-  const [title, message] = wish ?? quote;
+  const { date, list: [wish, ...others], quote } = note;
+  const [title, message, detail] = wish ?? quote;
   const dismiss = () => ref.current?.close();
 
   return (
@@ -93,14 +91,29 @@ export function Festival() {
       <div className={styles.content}>
         <div className={styles.main}>
           <div>
+            {wish && <span className={styles.kind}>{kindOf(wish)}</span>}
             <h2 id="fest-title">{title}</h2>
             {wish && <p id="fest-message">{message}</p>}
+            {wish && detail && <p className={styles.detail}>{detail}</p>}
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element -- small picture, shown on request */}
           <img src={`/images/mail/${pictureFor(wish)}.png`} alt="" width={240} height={240} />
         </div>
+        {others.length > 0 && <>
+          <p className={styles.label}>Also today</p>
+          <ul className={styles.others}>
+            {others.map((other) => (
+              <li key={other[0]}>
+                <span className={styles.kind}>{kindOf(other)}</span>
+                <h3>{other[0]}</h3>
+                <p>{other[1]}</p>
+                {other[2] && <p className={styles.detail}>{other[2]}</p>}
+              </li>
+            ))}
+          </ul>
+        </>}
         {wish && <p className={styles.label}>Quote of the Day</p>}
-        <p id={wish ? undefined : "fest-message"} className={styles.quote}>{quote[1]}</p>
+        <p id={wish ? undefined : "fest-message"} className={styles.quote}>{wish && <strong>{quote[0]}</strong>}{quote[1]}</p>
         <p className={styles.signature}>A personal note from <strong>ARUNPRANAV KS</strong></p>
       </div>
     </dialog>

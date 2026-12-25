@@ -1,4 +1,4 @@
-import { calendarNames, wishFor, type Wish } from "@/components/festivals";
+import { calendarNames, wishesFor, type Key, type Wish } from "@/components/festivals";
 import { quotes } from "@/components/quotes";
 
 // Google's public calendar of Indian holidays, so moving festivals need no yearly code change.
@@ -9,8 +9,8 @@ const FEED =
 
 export const indiaDate = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
 
-/** The holiday on this date (YYYY-MM-DD), or null. Never throws: the calendar is a nice extra. */
-export async function calendarKey(date: string) {
+/** The holidays on this date (YYYY-MM-DD). Never throws: the calendar is a nice extra. */
+export async function calendarKeys(date: string): Promise<Key[]> {
   try {
     const res = await fetch(FEED, { next: { revalidate: 86400 }, signal: AbortSignal.timeout(9000) });
     if (!res.ok) throw new Error(`calendar returned ${res.status}`);
@@ -19,17 +19,17 @@ export async function calendarKey(date: string) {
       .split("BEGIN:VEVENT")
       .filter((event) => event.includes(`DTSTART;VALUE=DATE:${date.replaceAll("-", "")}`))
       .map((event) => event.match(/SUMMARY:(.*)/)?.[1].trim() ?? "");
-    return calendarNames.find(([pattern]) => names.some((name) => pattern.test(name)))?.[1] ?? null;
+    return calendarNames.filter(([pattern]) => names.some((name) => pattern.test(name))).map(([, key]) => key);
   } catch (error) {
     console.error("Festival calendar:", error);
-    return null;
+    return [];
   }
 }
 
-/** Same wish and quote as the popup on the site. Ordinary days have a quote only. */
-export async function noteFor(date: string): Promise<{ wish?: Wish; quote: Wish }> {
+/** Same wishes and quote as the popup on the site. Ordinary days have a quote only. */
+export async function noteFor(date: string): Promise<{ list: Wish[]; quote: Wish }> {
   return {
-    wish: wishFor(date, await calendarKey(date)),
+    list: wishesFor(date, await calendarKeys(date)),
     quote: quotes[(Date.parse(`${date}T00:00:00Z`) / 86_400_000) % quotes.length],
   };
 }
