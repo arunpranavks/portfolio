@@ -14,7 +14,7 @@ export async function GET(request: Request) {
   const [bold, medium, portrait] = await Promise.all([
     read("src/app/og/fonts/Geist-Bold.ttf"),
     read("src/app/og/fonts/Geist-Medium.ttf"),
-    read("public/images/arunpranav-ks.jpg"),
+    read("public/images/arunpranav-ks.jpeg"),
   ]);
 
   const picture = new ImageResponse(

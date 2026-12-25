@@ -36,7 +36,7 @@ export async function generateMetadata({
     publishedTime: post.metadata.publishedAt,
     author: { name: person.name, url: `${baseURL}${about.path}` },
     baseURL: baseURL,
-    image: post.metadata.images[0] ? `${baseURL}${post.metadata.images[0]}` : `${baseURL}/og?v=2&title=${encodeURIComponent(post.metadata.title)}`,
+    image: post.metadata.images[0] ? `${baseURL}${post.metadata.images[0]}` : `${baseURL}/og?v=3&title=${encodeURIComponent(post.metadata.title)}`,
     path: `${work.path}/${post.slug}`,
   });
 }
@@ -68,7 +68,7 @@ export default async function Project({
         description={post.metadata.summary}
         datePublished={post.metadata.publishedAt}
         dateModified={post.metadata.updatedAt ?? post.metadata.publishedAt}
-        image={post.metadata.images[0] || `${baseURL}/og?v=2&title=${encodeURIComponent(post.metadata.title)}`}
+        image={post.metadata.images[0] || `${baseURL}/og?v=3&title=${encodeURIComponent(post.metadata.title)}`}
         author={{
           name: person.name,
           url: `${baseURL}${about.path}`,

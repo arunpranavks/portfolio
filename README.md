@@ -2,8 +2,6 @@
 
 View the [demo here](arunpranavks.vercel.app).
 
-![Magic Portfolio](arunpranavks.vercel.app/images/og/home.jpg)
-
 
 # **Getting started**
 

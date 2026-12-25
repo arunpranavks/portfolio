@@ -12,7 +12,7 @@ export async function generateMetadata() {
     title: gallery.title,
     description: gallery.description,
     baseURL: baseURL,
-    image: `${baseURL}/og?v=2&title=${encodeURIComponent(gallery.title)}`,
+    image: `${baseURL}/og?v=3&title=${encodeURIComponent(gallery.title)}`,
     path: gallery.path,
   });
 }
@@ -28,7 +28,7 @@ export default async function Gallery() {
         title={gallery.title}
         description={gallery.description}
         path={gallery.path}
-        image={`${baseURL}/og?v=2&title=${encodeURIComponent(gallery.title)}`}
+        image={`${baseURL}/og?v=3&title=${encodeURIComponent(gallery.title)}`}
         author={{
           name: person.name,
           url: `${baseURL}${gallery.path}`,

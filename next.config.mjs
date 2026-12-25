@@ -8,13 +8,15 @@ const withMDXConfig = withMDX({
 
 // Old addresses keep working and pass their Google ranking to the new ones
 const moved = [
+  ["/images/arunpranav-ks.jpg", "/images/arunpranav-ks.jpeg"],
+  ["/images/arunpranav-ks-devsecops-engineer.jpg", "/images/arunpranav-ks-devsecops-engineer.jpeg"],
   ["/blog/mailchimp", "/blog/from-college-to-cloud-devops-journey"],
   ["/work/automate-design-handovers-with-a-figma-to-code-pipeline", "/work/secure-cicd-pipeline-devsecops"],
   ["/work/building-once-ui-a-customizable-design-system", "/work/api-monitoring-prometheus-grafana"],
   ["/blog/pages", "/blog/from-college-to-cloud-devops-journey"],
   ["/blog/quick-start", "/blog/life-as-a-devsecops-engineer"],
-  ["/images/arunsuit.jpg", "/images/arunpranav-ks.jpg"],
-  ["/images/arun.JPG", "/images/arunpranav-ks-devsecops-engineer.jpg"],
+  ["/images/arunsuit.jpg", "/images/arunpranav-ks.jpeg"],
+  ["/images/arun.JPG", "/images/arunpranav-ks-devsecops-engineer.jpeg"],
   ["/images/gallery/1755711924796.jpg", "/images/gallery/arunpranav-ks-award-on-stage.jpg"],
   ["/images/gallery/full.JPG", "/images/gallery/arunpranav-ks-portrait.jpg"],
   ["/images/gallery/1755711886703.jpg", "/images/gallery/traditional-drummers-arunpranav-ks.jpg"],
@@ -33,7 +35,7 @@ const nextConfig = {
   },
   // Files the share image reads while running. Vercel only ships what is listed or imported
   outputFileTracingIncludes: {
-    "/og": ["./src/app/og/fonts/*", "./public/images/arunpranav-ks.jpg"],
+    "/og": ["./src/app/og/fonts/*", "./public/images/arunpranav-ks.jpeg"],
   },
   images: {
     unoptimized: true,

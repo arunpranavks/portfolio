@@ -9,7 +9,7 @@ const person = {
   role: "DevSecOps Engineer",
   employer: "Cytrusst Intelligence Private Limited",
   city: "Bengaluru, India",
-  avatar: "/images/arunpranav-ks.jpg",
+  avatar: "/images/arunpranav-ks.jpeg",
   email: "arunpranav0803@gmail.com",
   location: "Asia/Kolkata", // IANA time zone, used for the clock
   languages: ["English", "Tamil"], // optional: Leave the array empty if you don't want to display languages
@@ -99,7 +99,7 @@ const social = [
 
 const home = {
   path: "/",
-  image: "/images/arunpranav-ks-devsecops-engineer.jpg",
+  image: "/images/arunpranav-ks-devsecops-engineer.jpeg",
   label: "Home",
   title: `${person.name} | DevSecOps Engineer`,
   description: `Portfolio of ${person.name} (arunpranavks), a DevSecOps Engineer working on AWS security, CI/CD pipelines and Kubernetes. See projects, experience and blog posts.`,
@@ -321,16 +321,6 @@ const gallery = {
   description: `Photos of ${person.name} at an awards event and outdoors, and of performances.`,
   // Default photos. Their order, names and visibility can be changed at /arena
   images: [
-    // {
-    //   src: "/images/gallery/horizontal-1.jpg",
-    //   alt: "image",
-    //   orientation: "horizontal",
-    // },
-    // {
-    //   src: "/images/gallery/horizontal-2.jpg",
-    //   alt: "image",
-    //   orientation: "horizontal",
-    // },
     {
       src: "/images/gallery/arunpranav-ks-award-on-stage.jpg",
       alt: "ARUNPRANAV KS receiving a trophy on stage at an awards event",
@@ -338,11 +328,6 @@ const gallery = {
       width: 2048,
       height: 1366,
     },
-    // {
-    //   src: "/images/gallery/arunpranav-ks-portrait.jpg",
-    //   alt: "image",
-    //   orientation: "vertical",
-    // },
     {
       src: "/images/gallery/arunpranav-ks-portrait.jpg",
       alt: "Portrait of ARUNPRANAV KS in a dark suit",
@@ -364,19 +349,6 @@ const gallery = {
       width: 2048,
       height: 1004,
     },
-    // {
-    //   src: "/images/gallery/IMG_1265.JPG",
-    //   alt: "image",
-    //   orientation: "horizontal",
-    // },
-
-    // {
-    //   src: "/images/gallery/IMG_1693.JPG",
-    //   alt: "image",
-    //   orientation: "horizontal",
-    // },
-
-
     {
       src: "/images/gallery/arunpranav-ks-outdoors.jpg",
       alt: "ARUNPRANAV KS smiling outdoors with trees behind",
