@@ -1,0 +1,19 @@
+/* Phones and touch screens: every control is at least 44x44 px */
+@media (max-width: 768px), (pointer: coarse) {
+    :is(a, button, div).button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .touch-link {
+        min-height: 44px;
+        align-items: center;
+    }
+}
+
+/* Keep focused and linked content clear of the fixed bottom navigation */
+@media (max-width: 768px) {
+    html {
+        scroll-padding-bottom: 96px;
+    }
+}

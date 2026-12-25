@@ -74,11 +74,11 @@ export const Header = () => {
             horizontal="center"
             zIndex={1}
           >
-            <Flex gap="4" vertical="center" textVariant="body-default-s">
+            <Flex as="nav" aria-label="Main" className={styles.nav} vertical="center" textVariant="body-default-s">
               {routes["/"] && (
-                <ToggleButton prefixIcon="home" href="/" selected={pathname === "/"} />
+                <ToggleButton prefixIcon="home" href="/" aria-label="Home" selected={pathname === "/"} />
               )}
-              <Line background="neutral-alpha-medium" vert maxHeight="24" />
+              <Flex hide="s"><Line background="neutral-alpha-medium" vert minHeight="24" /></Flex>
               {routes["/about"] && (
                 <>
                   <ToggleButton
@@ -92,6 +92,7 @@ export const Header = () => {
                     className="s-flex-show"
                     prefixIcon="person"
                     href="/about"
+                    aria-label={about.label}
                     selected={pathname === "/about"}
                   />
                 </>
@@ -109,6 +110,7 @@ export const Header = () => {
                     className="s-flex-show"
                     prefixIcon="grid"
                     href="/work"
+                    aria-label={work.label}
                     selected={pathname.startsWith("/work")}
                   />
                 </>
@@ -126,6 +128,7 @@ export const Header = () => {
                     className="s-flex-show"
                     prefixIcon="book"
                     href="/blog"
+                    aria-label={blog.label}
                     selected={pathname.startsWith("/blog")}
                   />
                 </>
@@ -143,15 +146,17 @@ export const Header = () => {
                     className="s-flex-show"
                     prefixIcon="gallery"
                     href="/gallery"
+                    aria-label={gallery.label}
                     selected={pathname.startsWith("/gallery")}
                   />
                 </>
               )}
               {display.themeSwitcher && (
-                <>
-                  <Line background="neutral-alpha-medium" vert maxHeight="24" />
+                // On phones the switch is in the footer, so every button fits at 44 px
+                <Flex hide="s" gap="4" vertical="center">
+                  <Line background="neutral-alpha-medium" vert minHeight="24" />
                   <ThemeToggle />
-                </>
+                </Flex>
               )}
             </Flex>
           </Flex>

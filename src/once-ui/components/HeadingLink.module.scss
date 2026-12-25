@@ -22,3 +22,10 @@
     opacity: 0;
     transform: scale(0.875);
 }
+
+/* The copy button only appears on hover, so it just takes up space on touch screens */
+@media (max-width: 768px), (pointer: coarse) {
+    .control .visibility {
+        display: none;
+    }
+}

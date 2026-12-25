@@ -13,3 +13,9 @@
       filter: blur(0);
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .revealFx {
+        transition: none !important;
+    }
+}

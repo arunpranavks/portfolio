@@ -1,5 +1,7 @@
 import { Flex, IconButton, SmartLink, Text } from "@/once-ui/components";
 import { person, social } from "@/app/resources/content";
+import { ThemeToggle } from "./ThemeToggle";
+import { display } from "@/app/resources";
 import styles from "./Footer.module.scss";
 
 export const Footer = () => {
@@ -29,13 +31,14 @@ export const Footer = () => {
             {/* Usage of this template requires attribution. Please don't remove the link to Once UI. */}
             — Stay Connected {}
             <SmartLink
+              className="touch-link"
               href="https://www.linkedin.com/in/arunpranav-ks/"
             >
               LinkedIn
             </SmartLink>
           </Text>
         </Text>
-        <Flex gap="16">
+        <Flex gap="8">
           {social.map(
             (item) =>
               item.link && (
@@ -48,6 +51,11 @@ export const Footer = () => {
                   variant="ghost"
                 />
               ),
+          )}
+          {display.themeSwitcher && (
+            <Flex show="s">
+              <ThemeToggle />
+            </Flex>
           )}
         </Flex>
       </Flex>

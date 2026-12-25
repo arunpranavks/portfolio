@@ -78,11 +78,12 @@ const Carousel: React.FC<CarouselProps> = ({
   }
 
   return (
-    <Flex fillWidth gap="12" direction="column" {...rest}>
+    <Flex fillWidth direction="column" {...rest}>
       <RevealFx
         onClick={handleImageClick}
         fillWidth
         trigger={isTransitioning}
+        revealedByDefault={revealedByDefault}
         translateY="16"
         aspectRatio={aspectRatio}
         speed="fast"
@@ -107,21 +108,34 @@ const Carousel: React.FC<CarouselProps> = ({
           {indicator === "line" ? (
             <Flex gap="4" paddingX="s" fillWidth horizontal="center">
               {images.map((_, index) => (
-                <Flex
+                <button
                   key={index}
+                  type="button"
+                  aria-label={`Show image ${index + 1} of ${images.length}`}
+                  aria-current={activeIndex === index}
                   onClick={() => handleControlClick(index)}
                   style={{
-                    background:
-                      activeIndex === index
-                        ? "var(--neutral-on-background-strong)"
-                        : "var(--neutral-alpha-medium)",
-                    transition: "background 0.3s ease",
+                    flex: 1,
+                    height: "44px",
+                    padding: 0,
+                    border: 0,
+                    background: "none",
+                    cursor: "pointer",
                   }}
-                  cursor="interactive"
-                  fillWidth
-                  radius="full"
-                  height="2"
-                ></Flex>
+                >
+                  <span
+                    style={{
+                      display: "block",
+                      height: "4px",
+                      borderRadius: "2px",
+                      background:
+                        activeIndex === index
+                          ? "var(--neutral-on-background-strong)"
+                          : "var(--neutral-alpha-strong)",
+                      transition: "background 0.3s ease",
+                    }}
+                  />
+                </button>
               ))}
             </Flex>
           ) : (

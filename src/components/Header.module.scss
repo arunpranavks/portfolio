@@ -23,3 +23,13 @@
         bottom: 0;
     }
 }
+
+.nav {
+    gap: var(--static-space-4);
+}
+
+@media (--s) {
+    .nav {
+        gap: 0;
+    }
+}

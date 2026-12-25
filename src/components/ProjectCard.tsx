@@ -35,6 +35,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   return (
     <Column fillWidth gap="m">
       <Carousel
+        revealedByDefault
         sizes="(max-width: 960px) 100vw, 960px"
         images={images.map((image) => ({
           src: image,
@@ -60,27 +61,29 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           <Column flex={7} gap="16">
             {avatars?.length > 0 && <AvatarGroup avatars={avatars} size="m" reverse />}
             {description?.trim() && (
-              <Text wrap="balance" variant="body-default-s" onBackground="neutral-weak">
+              <Text wrap="balance" variant="body-default-m" onBackground="neutral-weak">
                 {description}
               </Text>
             )}
             <Flex gap="24" wrap>
               {content?.trim() && (
                 <SmartLink
+                  className="touch-link"
                   suffixIcon="arrowRight"
                   style={{ margin: "0", width: "fit-content" }}
                   href={href}
                 >
-                  <Text variant="body-default-s">Read case study</Text>
+                  <Text variant="body-default-m">Read case study</Text>
                 </SmartLink>
               )}
               {link && (
                 <SmartLink
+                  className="touch-link"
                   suffixIcon={link.startsWith("/") ? "arrowRight" : "arrowUpRightFromSquare"}
                   style={{ margin: "0", width: "fit-content" }}
                   href={link}
                 >
-                  <Text variant="body-default-s">{linkLabel}</Text>
+                  <Text variant="body-default-m">{linkLabel}</Text>
                 </SmartLink>
               )}
             </Flex>

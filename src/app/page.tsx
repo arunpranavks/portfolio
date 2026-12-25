@@ -45,12 +45,12 @@ export default function Home() {
             </Badge>
           </RevealFx>
           )}
-          <RevealFx translateY="4" fillWidth horizontal="start" paddingBottom="16">
+          <Flex fillWidth horizontal="start" paddingBottom="16">
             <Heading wrap="balance" variant="display-strong-l">
               {home.headline}
             </Heading>
-          </RevealFx>
-          <RevealFx paddingTop="12" delay={0.4} horizontal="start" paddingLeft="12">
+          </Flex>
+          <Flex paddingTop="12" horizontal="start">
             <Button
               id="about"
               data-border="rounded"
@@ -70,7 +70,7 @@ export default function Home() {
                 About me
               </Flex>
             </Button>
-          </RevealFx>
+          </Flex>
         </Column>
       </Column>
       <Projects />

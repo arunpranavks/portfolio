@@ -10,6 +10,9 @@ export function Projects({ range }: ProjectsProps) {
   let allProjects = getPosts(["src", "app", "work", "projects"]);
 
   const sortedProjects = allProjects.sort((a, b) => {
+    // Case studies come before cards that only link elsewhere
+    const caseStudyFirst = Number(!!b.content.trim()) - Number(!!a.content.trim());
+    if (caseStudyFirst) return caseStudyFirst;
     return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
   });
 

@@ -5,6 +5,7 @@ import "@/once-ui/tokens/index.scss";
 import classNames from "classnames";
 import { Playfair_Display } from "next/font/google";
 import "@/components/signature.css";
+import "@/app/touch.scss";
 
 import { Footer, Header, RouteGuard } from "@/components";
 import { baseURL, effects, style, font, home } from "@/app/resources";
