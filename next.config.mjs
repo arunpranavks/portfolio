@@ -11,6 +11,10 @@ const nextConfig = {
   //output: "export", // For static HTML export
   basePath: "", // Change to "/portfolio" if deploying under sub-path
   assetPrefix: "/", // Match basePath if using it
+  async redirects() {
+    // This post was a duplicate of /blog/pages
+    return [{ source: "/blog/mailchimp", destination: "/blog/pages", permanent: true }];
+  },
   images: {
     unoptimized: true,
   },

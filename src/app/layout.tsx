@@ -1,3 +1,4 @@
+import { Festival } from "@/components/Festival";
 import "@/once-ui/styles/index.scss";
 import "@/once-ui/tokens/index.scss";
 
@@ -123,7 +124,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
               flex={1}
             >
               <Flex horizontal="center" fillWidth minHeight="0">
-                <RouteGuard>{children}</RouteGuard>
+                <RouteGuard>{children}</RouteGuard><Festival />
               </Flex>
             </Flex>
             <Footer />

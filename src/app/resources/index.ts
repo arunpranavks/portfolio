@@ -5,14 +5,13 @@ export {
   effects,
   style,
   display,
-  mailchimp,
   baseURL,
   font,
 } from "@/app/resources/config";
 export {
   person,
   social,
-  newsletter,
+  contact,
   home,
   about,
   blog,

@@ -141,30 +141,17 @@ export default function About() {
             vertical="center"
             marginBottom="32"
           >
-            {about.calendar.display && (
-              <Flex
-                fitWidth
-                border="brand-alpha-medium"
+            {about.getInTouch.display && (
+              <Button
                 className={styles.blockAlign}
-                style={{
-                  backdropFilter: "blur(var(--static-space-1))",
-                }}
-                background="brand-alpha-weak"
-                radius="full"
-                padding="4"
-                gap="8"
-                marginBottom="m"
-                vertical="center"
+                href={about.getInTouch.link}
+                prefixIcon={about.getInTouch.icon}
+                data-border="rounded"
+                size="l"
+                style={{ marginBottom: "var(--static-space-24)" }}
               >
-                <Icon paddingLeft="12" name="calendar" onBackground="brand-weak" />
-                <Flex paddingX="8">Schedule a call</Flex>
-                <IconButton
-                  href={about.calendar.link}
-                  data-border="rounded"
-                  variant="secondary"
-                  icon="chevronRight"
-                />
-              </Flex>
+                {about.getInTouch.label}
+              </Button>
             )}
             <Heading className={styles.textAlign} variant="display-strong-xl">
               {person.name}

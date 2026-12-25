@@ -1,8 +1,8 @@
 import { Column, Heading } from "@/once-ui/components";
-import { Mailchimp } from "@/components";
+import { ContactCard } from "@/components";
 import { Posts } from "@/components/blog/Posts";
 import { baseURL } from "@/app/resources";
-import { blog, person, newsletter } from "@/app/resources/content";
+import { blog, person, contact } from "@/app/resources/content";
 import { Meta, Schema } from "@/once-ui/modules";
 
 export async function generateMetadata() {
@@ -40,7 +40,7 @@ export default function Blog() {
 				<Posts range={[2,2]} thumbnail/>
 				{/* <Posts range={[4]} columns="2"/> */}
 			</Column>
-      {newsletter.display && <Mailchimp newsletter={newsletter} />}
+      {contact.display && <ContactCard />}
     </Column>
   );
 }

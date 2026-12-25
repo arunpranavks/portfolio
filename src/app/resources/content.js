@@ -13,15 +13,11 @@ const person = {
   languages: ["English", "Tamil"], // optional: Leave the array empty if you don't want to display languages
 };
 
-const newsletter = {
+const contact = {
   display: true,
-  // title: <>Subscribe to {person.firstName}'s Newsletter</>,
-  title: <>Let’s Connect via Email</>,
-  description: (
-    <>
-      I secure the cloud. I automate the chaos.
-    </>
-  ),
+  title: "Let’s connect",
+  description: "Have a role, a project or a DevSecOps question? Send me an email.",
+  button: "Email me",
 };
 
 const social = [
@@ -81,9 +77,12 @@ const about = {
   avatar: {
     display: true,
   },
-  calendar: {
+  // For a booking page instead, set label to "Schedule a call" and link to its URL
+  getInTouch: {
     display: true,
-    link: "https://cal.com",
+    label: "Get in touch",
+    icon: "email",
+    link: `mailto:${person.email}`,
   },
   intro: {
     display: true,
@@ -383,4 +382,4 @@ const gallery = {
   ],
 };
 
-export { person, social, newsletter, home, about, blog, work, gallery };
+export { person, social, contact, home, about, blog, work, gallery };
