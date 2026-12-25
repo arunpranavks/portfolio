@@ -78,7 +78,7 @@ export function Festival() {
         .fest h2{font-family:var(--font-name),Georgia,serif;font-size:clamp(30px,6vw,48px);margin:16px 0 8px}
         .fest p{font-size:clamp(16px,2.4vw,19px);margin:0 0 16px}
         .fest .fest-shine{display:block;font-size:clamp(22px,4vw,30px);background-image:linear-gradient(100deg,#FFE9B0,#fff 50%,#FFD27A)}
-        .fest button{min-height:48px;padding:0 40px;border:0;border-radius:999px;color:#161616;font-size:16px;font-weight:600;cursor:pointer;
+        .fest button{min-height:48px;padding:0 40px;border:0;border-radius:999px;color:#161616;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;
           background:linear-gradient(180deg,#fff,#E9E4DA);box-shadow:0 8px 24px rgba(0,0,0,.3)}
         @media (max-width:600px){.fest{width:100%;max-width:100%;margin:auto 0 0;padding:28px 20px calc(24px + env(safe-area-inset-bottom));border-radius:32px 32px 0 0}.fest button{width:100%}}
         @media (prefers-reduced-motion:no-preference){.fest[open]{animation:rise .45s cubic-bezier(.2,.8,.2,1)}.flame{animation:glow 1.2s ease-in-out infinite alternate}}

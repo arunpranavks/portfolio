@@ -15,7 +15,7 @@ export async function GET(request: Request) {
   }
 
   try {
-    const res = await fetch(FEED, { next: { revalidate: 86400 }, signal: AbortSignal.timeout(5000) });
+    const res = await fetch(FEED, { next: { revalidate: 86400 }, signal: AbortSignal.timeout(9000) });
     if (!res.ok) throw new Error(`calendar returned ${res.status}`);
     const names = (await res.text())
       .replace(/\r?\n[ \t]/g, "")
