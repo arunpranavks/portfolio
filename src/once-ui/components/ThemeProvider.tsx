@@ -23,7 +23,7 @@ const initialState: ThemeProviderState = {
 const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
-  // Default to the dark violet palette; preserve saved preferences.
+  // Default to the dark coral palette; preserve saved preferences.
   const [theme, setTheme] = useState<Theme>("dark");
   const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>('dark');
   const [mounted, setMounted] = useState(false);

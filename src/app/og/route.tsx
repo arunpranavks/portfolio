@@ -21,7 +21,7 @@ export async function GET(request: Request) {
         width: "100%",
         height: "100%",
         padding: "8rem",
-        background: "#0B0716",
+        background: "#14060A",
       }}
     >
       <div
@@ -32,7 +32,7 @@ export async function GET(request: Request) {
           gap: "4rem",
           fontFamily: "Inter",
           fontStyle: "normal",
-          color: "#EDE9FE",
+          color: "#FFE5DE",
         }}
       >
         <span

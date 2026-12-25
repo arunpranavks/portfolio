@@ -1,27 +1,27 @@
 /* Site palette. Loaded last so it overrides the Once UI defaults. Change colours here only. */
 :root[data-theme="dark"] {
-    --palette-background:     #0B0716;
-    --palette-card:           #130C24;
-    --palette-raised:         #1B1233;
-    --palette-border:         #4B3A78;
-    --palette-text:           #EDE9FE;
-    --palette-secondary:      #B9AED6;
-    --palette-accent:         #A78BFA;
-    --palette-accent-hover:   #EDE9FE;
-    --palette-on-accent:      #0B0716;
+    --palette-background:     #14060A;
+    --palette-card:           #210A0F;
+    --palette-raised:         #351016;
+    --palette-border:         #7A2A32;
+    --palette-text:           #FFE5DE;
+    --palette-secondary:      #E8B5A8;
+    --palette-accent:         #FF806A;
+    --palette-accent-hover:   #FFE5DE;
+    --palette-on-accent:      #14060A;
     color-scheme: dark;
 }
 
 :root[data-theme="light"] {
-    --palette-background:     #F1ECFF;
-    --palette-card:           #FBF9FF;
-    --palette-raised:         #E2D8FD;
-    --palette-border:         #B5A5DE;
-    --palette-text:           #1A1033;
-    --palette-secondary:      #574A78;
-    --palette-accent:         #5B21B6;
-    --palette-accent-hover:   #1A1033;
-    --palette-on-accent:      #FBF9FF;
+    --palette-background:     #FFF1ED;
+    --palette-card:           #FFFAF8;
+    --palette-raised:         #FFE5DE;
+    --palette-border:         #E3A191;
+    --palette-text:           #351016;
+    --palette-secondary:      #7A3B40;
+    --palette-accent:         #A52E36;
+    --palette-accent-hover:   #351016;
+    --palette-on-accent:      #FFFAF8;
     color-scheme: light;
 }
 
@@ -62,19 +62,19 @@
     outline-offset: 2px;
 }
 
-/* Midnight Violet: source palette and shared finish tokens. */
+/* Sunset Coral: source palette and shared finish tokens. */
 :root {
-    --violet-950: #1A1033;
-    --violet-800: #4C1D95;
-    --violet-600: #5B21B6;
-    --violet-500: #7C3AED;
-    --violet-300: #A78BFA;
-    --violet-100: #EDE9FE;
-    --violet-shadow: 0 20px 50px #0B071629;
-    --violet-gloss: linear-gradient(145deg, #EDE9FE12, transparent 48%);
-    --violet-highlight: #EDE9FE47;
-    --violet-edge: #A78BFA55;
-    --violet-glow: #7C3AED20;
+    --coral-950: #351016;
+    --coral-800: #8A222B;
+    --coral-600: #A52E36;
+    --coral-500: #C73E44;
+    --coral-300: #FF806A;
+    --coral-100: #FFE5DE;
+    --coral-shadow: 0 20px 50px #14060A29;
+    --coral-gloss: linear-gradient(145deg, #FFE5DE12, transparent 48%);
+    --coral-highlight: #FFE5DE47;
+    --coral-edge: #FF806A55;
+    --coral-glow: #C73E4420;
 }
 :root[data-theme] {
     --neutral-alpha-weak: color-mix(in srgb, var(--palette-secondary) 10%, transparent);
@@ -91,9 +91,9 @@
     --brand-border-weak: var(--palette-border);
     --brand-border-medium: var(--palette-accent);
     --brand-border-strong: var(--palette-accent-hover);
-    --brand-alpha-weak: #7C3AED16;
-    --brand-alpha-medium: #7C3AED33;
-    --brand-alpha-strong: #7C3AED66;
+    --brand-alpha-weak: #C73E4416;
+    --brand-alpha-medium: #C73E4433;
+    --brand-alpha-strong: #C73E4466;
     --accent-background-weak: var(--palette-background);
     --accent-background-medium: var(--palette-card);
     --accent-background-strong: var(--palette-raised);
@@ -110,7 +110,7 @@
     --accent-alpha-strong: var(--brand-alpha-strong);
 }
 body {
-    background: radial-gradient(ellipse at 80% 0%, var(--violet-glow), transparent 40rem), var(--palette-background);
+    background: radial-gradient(ellipse at 80% 0%, var(--coral-glow), transparent 40rem), var(--palette-background);
     color: var(--palette-text);
 }
 ::selection { background: var(--palette-accent); color: var(--palette-on-accent); }

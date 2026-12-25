@@ -1,21 +1,21 @@
 /*
  * Shared colourful finish: gradients, gloss and motion.
  * .vivid        full gradient card. The one site colour is set below
- * .vivid-hero   dark violet banner with lighter glows
- * .vivid-panel  normal card with a soft violet tint, for longer text
+ * .vivid-hero   dark wine banner with lighter glows
+ * .vivid-panel  normal card with a soft coral tint, for longer text
  * .vivid-tile   glossy icon tile      .vivid-pill  small rounded label or link
  * .vivid-art    large faint icon      .vivid-text  gradient text
  * .vivid-reveal rises into place while scrolling
  */
 :root {
-  --from: #7C3AED; --to: #3B1A8F;
-  --vivid-action: linear-gradient(120deg, #7C3AED, #4C1D95);
-  /* Banner: deep violet with two lighter glows */
-  --vivid-banner: linear-gradient(120deg, #1E1240, #4C1D95);
-  --vivid-banner-glow: radial-gradient(circle at 80% 22%, #8B5CF699, transparent 42%), radial-gradient(circle at 55% 100%, #6D28D9B3, transparent 45%);
+  --from: #C73E44; --to: #5E1620;
+  --vivid-action: linear-gradient(120deg, #CC4147, #8A222B);
+  /* Banner: deep wine with two lighter glows */
+  --vivid-banner: linear-gradient(120deg, #351016, #7E212A);
+  --vivid-banner-glow: radial-gradient(circle at 80% 22%, #E2545499, transparent 42%), radial-gradient(circle at 55% 100%, #A52E36B3, transparent 45%);
 }
-:root[data-theme='dark'] { --vivid-text: linear-gradient(100deg, #A78BFA, #EDE9FE 55%, #A78BFA); --glow-a: #7C3AED4D; --glow-b: #5B21B666; }
-:root[data-theme='light'] { --vivid-text: linear-gradient(100deg, #4C1D95, #7C3AED 55%, #4C1D95); --glow-a: #C4B5FDB3; --glow-b: #DDD6FE; }
+:root[data-theme='dark'] { --vivid-text: linear-gradient(100deg, #FF806A, #FFB29D 50%, #FF806A); --glow-a: #E2545447; --glow-b: #A52E3659; }
+:root[data-theme='light'] { --vivid-text: linear-gradient(100deg, #7E212A, #C73E44 55%, #8A222B); --glow-a: #FFB29D99; --glow-b: #FFCFC2; }
 
 /* Soft colour behind every page */
 body { isolation: isolate; }
@@ -36,11 +36,11 @@ body::before {
 }
 .vivid.vivid { border: 0; background: linear-gradient(145deg, var(--from), var(--to)); box-shadow: 0 12px 26px #0004, inset 0 1px 1px #FFFFFF73; }
 .vivid-hero.vivid-hero { border: 1px solid #FFFFFF26; background: var(--vivid-banner); box-shadow: 0 16px 36px #0004, inset 0 1px 1px #FFFFFF59; }
-.vivid-hero { --muted: #EDE9FE; --palette-secondary: #EDE9FE; --neutral-on-background-weak: #EDE9FE; }
+.vivid-hero { --muted: #FFE5DE; --palette-secondary: #FFE5DE; --neutral-on-background-weak: #FFE5DE; }
 .vivid-hero::before { content: ''; position: absolute; inset: -20%; z-index: -1; pointer-events: none; background: var(--vivid-banner-glow); }
 .vivid.vivid a, .vivid-hero.vivid-hero a { color: #FFF; }
 .vivid li::marker { color: #FFF; }
-.vivid-hero.vivid-hero .vivid-button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 40px; font-weight: 600; color: #1E1B4B; text-decoration: none; background: linear-gradient(160deg, #FFF, #EDE9FE); box-shadow: inset 0 1px 1px #FFF, 0 10px 22px #0004; }
+.vivid-hero.vivid-hero .vivid-button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 40px; font-weight: 600; color: #351016; text-decoration: none; background: linear-gradient(160deg, #FFF, #FFE5DE); box-shadow: inset 0 1px 1px #FFF, 0 10px 22px #0004; }
 /* Band of light that crosses a card */
 .vivid::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(105deg, transparent 35%, #FFFFFF2E 50%, transparent 65%); transform: translateX(-100%); }
 
@@ -83,11 +83,11 @@ a.vivid-pill { min-height: 44px; padding: 0 18px; font-size: 14px; box-shadow: i
   position: relative; isolation: isolate;
   &::after { content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; opacity: 0; pointer-events: none; }
 }
-.to-white::after { background: linear-gradient(180deg, #FFF 45%, #E9DDFF); box-shadow: inset 0 0 0 1px #C4B5FD, inset 0 -3px 6px #A78BFA59, 0 12px 26px #6D28D959; }
-.to-color::after { background: linear-gradient(180deg, #FFFFFF40, transparent 50%), var(--vivid-action); box-shadow: inset 0 1px 1px #FFFFFF99, 0 12px 26px #6D28D966; }
+.to-white::after { background: linear-gradient(180deg, #FFF 45%, #FFE5DE); box-shadow: inset 0 0 0 1px #FFB29D, inset 0 -3px 6px #FF806A59, 0 12px 26px #A52E3659; }
+.to-color::after { background: linear-gradient(180deg, #FFFFFF40, transparent 50%), var(--vivid-action); box-shadow: inset 0 1px 1px #FFFFFF99, 0 12px 26px #A52E3666; }
 @mixin swapped {
   &::after { opacity: 1; }
-  &.to-white, &.to-white svg { color: #4C1D95 !important; }
+  &.to-white, &.to-white svg { color: #8A222B !important; }
   &.to-color, &.to-color svg { color: #FFF !important; }
 }
 .to-white, .to-color {

@@ -125,7 +125,7 @@
 .auto span { position: relative; z-index: 1; }
 .auto::before { content: ''; position: absolute; inset: 0; background: #0000004D; transform-origin: right; animation: wait var(--wait) linear forwards; }
 .feedback:hover + .auto::before { animation-play-state: paused; }
-@media (hover: hover) { .auto:hover::before { background: #7C3AED40; } }
+@media (hover: hover) { .auto:hover::before { background: #E2545440; } }
 
 .finish { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px 0; text-align: center; overflow: hidden; }
 .finish .next { align-self: center; margin-top: 10px; }

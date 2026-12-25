@@ -3,9 +3,9 @@
 .nav { grid-column: 2; display: flex; align-items: center; gap: 7px; }
 .nav a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 13px; font-size: 12px; text-decoration: none; color: var(--palette-secondary); border-radius: 50px; transition: background .2s; }
 .nav a:hover { color: var(--palette-text); background: var(--neutral-alpha-weak); }
-.nav a.active,.nav a.active:hover { color: #FFF; background: var(--vivid-action); box-shadow: inset 0 1px 1px #FFFFFF8C,0 6px 14px #6D28D94D; }
+.nav a.active,.nav a.active:hover { color: #FFF; background: var(--vivid-action); box-shadow: inset 0 1px 1px #FFFFFF8C,0 6px 14px #A52E364D; }
 .utilities { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 14px; }
-.contact { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex-shrink: 0; font-size: 24px; color: #25D366; border: 1px solid var(--palette-border); border-radius: 40px; text-decoration: none; background: var(--violet-gloss),var(--palette-card); box-shadow: inset 0 1px 0 var(--violet-highlight); }
+.contact { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex-shrink: 0; font-size: 24px; color: #25D366; border: 1px solid var(--palette-border); border-radius: 40px; text-decoration: none; background: var(--coral-gloss),var(--palette-card); box-shadow: inset 0 1px 0 var(--coral-highlight); }
 .skip { position: absolute; top: -100px; left: 20px; padding: 12px; background: var(--palette-card); color: var(--palette-text); }
 .skip:focus { top: 10px; z-index: 20; }
 :global([data-theme='light']) .contact { color: #128C4B; }
