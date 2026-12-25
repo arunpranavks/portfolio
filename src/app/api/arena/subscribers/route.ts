@@ -18,6 +18,6 @@ export async function GET() {
 export async function POST() {
   if (!(await isAdmin())) return fail("Your sign-in ended. Sign in again.", 401);
   if (!mailReady()) return fail("Set GMAIL_USER and GMAIL_APP_PASSWORD first.", 503);
-  const { sent } = await sendDaily([sender()], indiaDate());
+  const { sent } = await sendDaily([{ email: sender(), name: "" }], indiaDate());
   return sent ? NextResponse.json({ ok: true }) : fail("Gmail refused the email. Check the address and the app password.", 502);
 }

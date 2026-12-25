@@ -36,6 +36,7 @@ const nextConfig = {
   // Files the share image reads while running. Vercel only ships what is listed or imported
   outputFileTracingIncludes: {
     "/og": ["./src/app/og/fonts/*", "./public/images/arunpranav-ks.jpeg"],
+    "/mail-header": ["./src/app/og/fonts/*"],
   },
   images: {
     unoptimized: true,

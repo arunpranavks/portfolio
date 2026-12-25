@@ -35,6 +35,7 @@ export function Subscribe() {
         <p>A short wish or quote each morning. Unsubscribe any time.</p>
       </div>
       <form onSubmit={submit}>
+        <input className={styles.name} type="text" name="name" placeholder="Your name" aria-label="Your name" autoComplete="given-name" maxLength={40} required />
         <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" aria-describedby="subscribe-message"
           aria-invalid={state === "error"} autoComplete="email" maxLength={254} required />
         {/* Hidden from people. Bots fill it in and are ignored */}

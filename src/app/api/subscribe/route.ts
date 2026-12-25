@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { mailReady, sendConfirmation } from "@/lib/mail";
-import { cleanEmail, reserveConfirmation } from "@/lib/subscribers";
+import { cleanEmail, cleanName, reserveConfirmation } from "@/lib/subscribers";
 import { indiaDate } from "@/lib/today";
 
 export const maxDuration = 30;
@@ -22,7 +22,7 @@ export async function POST(request: Request) {
     if (place.state === "full") return reply("No more sign-ups are possible today. Please try again tomorrow.", 503);
     if (place.state === "send") {
       try {
-        await sendConfirmation(email);
+        await sendConfirmation({ email, name: cleanName(body.name) });
       } catch (error) {
         await place.cancel();
         throw error;

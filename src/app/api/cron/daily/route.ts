@@ -19,9 +19,9 @@ export async function GET(request: Request) {
   if (!mailReady()) return NextResponse.json({ error: "Gmail is not set up" }, { status: 503 });
 
   const date = indiaDate();
-  const emails = (await listSubscribers()).slice(0, MAX_SUBSCRIBERS);
-  if (!emails.length) return NextResponse.json({ date, sent: 0 });
+  const people = (await listSubscribers()).slice(0, MAX_SUBSCRIBERS);
+  if (!people.length) return NextResponse.json({ date, sent: 0 });
   if (!(await startDay(date))) return NextResponse.json({ date, skipped: "already sent" });
-  const result = await sendDaily(emails, date);
+  const result = await sendDaily(people, date);
   return NextResponse.json({ date, ...result }, { status: result.sent ? 200 : 502 });
 }

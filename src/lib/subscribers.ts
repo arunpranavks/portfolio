@@ -44,17 +44,27 @@ export function cleanEmail(input: unknown) {
   return email.length <= 254 && /^[a-z0-9._%+'-]{1,64}@([a-z0-9-]+\.)+[a-z]{2,}$/.test(email) ? email : null;
 }
 
+/** A name as people write it: letters, spaces and . \' - only. Empty when nothing usable was given. */
+export const cleanName = (input: unknown) =>
+  typeof input === "string" ? input.slice(0, 200).replace(/[^\p{L}\p{M} .'’-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 40).trim() : "";
+
+export type Subscriber = { email: string; name: string };
+const toSubscriber = (value: { email?: unknown; name?: unknown } | null): Subscriber | null => {
+  const email = cleanEmail(value?.email);
+  return email ? { email, name: cleanName(value?.name) } : null;
+};
+
 type Action = "confirm" | "leave";
 const DAY = 86_400_000;
 
 /** Secret link text for one address and one action. Confirm links last two days, leave links never end. */
-export const makeToken = (email: string, action: Action) =>
-  seal({ email, action, ...(action === "confirm" ? { until: Date.now() + 2 * DAY } : {}) });
+export const makeToken = (person: Subscriber, action: Action) =>
+  seal({ ...(action === "confirm" ? person : { email: person.email }), action, ...(action === "confirm" ? { until: Date.now() + 2 * DAY } : {}) });
 
-export function readToken(token: unknown, action: Action): string | null {
+export function readToken(token: unknown, action: Action): Subscriber | null {
   const value = typeof token === "string" && token.length < 1000 ? open(token) : null;
   if (value?.action !== action || (value.until && value.until < Date.now())) return null;
-  return cleanEmail(value.email);
+  return toSubscriber(value);
 }
 
 async function files(prefix: string) {
@@ -70,17 +80,17 @@ async function files(prefix: string) {
 
 const save = (name: string) => put(name, "1", { access: "public", contentType: "text/plain" });
 
-export async function listSubscribers() {
-  const emails = (await files(FOLDER)).map(({ pathname }) => open(pathname.split("~")[1]?.replace(/\.txt$/, "") ?? "")?.email);
-  return [...new Set(emails.map(cleanEmail).filter((email): email is string => !!email))];
+export async function listSubscribers(): Promise<Subscriber[]> {
+  const people = (await files(FOLDER)).map(({ pathname }) => toSubscriber(open(pathname.split("~")[1]?.replace(/\.txt$/, "") ?? "")));
+  return [...new Map(people.filter((person) => person !== null).map((person) => [person.email, person])).values()];
 }
 
 /** "full" when there is no room. Adding the same address twice changes nothing. */
-export async function addSubscriber(email: string): Promise<"added" | "full"> {
+export async function addSubscriber({ email, name }: Subscriber): Promise<"added" | "full"> {
   const all = await files(FOLDER);
   if (all.some((file) => file.pathname.startsWith(`${FOLDER}${idOf(email)}~`))) return "added";
   if (all.length >= MAX_SUBSCRIBERS) return "full";
-  await save(`${FOLDER}${idOf(email)}~${seal({ email })}.txt`);
+  await save(`${FOLDER}${idOf(email)}~${seal({ email, name })}.txt`);
   return "added";
 }
 
