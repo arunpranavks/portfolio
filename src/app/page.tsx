@@ -5,7 +5,7 @@ import { Projects } from "@/components/work/Projects";
 
 import { baseURL, routes } from "@/app/resources";
 import { home, about, person, contact } from "@/app/resources/content";
-import { ContactCard } from "@/components";
+import { ContactCard, Pipeline } from "@/components";
 import { Posts } from "@/components/blog/Posts";
 import { Meta, Schema } from "@/once-ui/modules";
 
@@ -49,6 +49,9 @@ export default function Home() {
             <Heading wrap="balance" variant="display-strong-l">
               {home.headline}
             </Heading>
+          </Flex>
+          <Flex fillWidth paddingY="16">
+            <Pipeline />
           </Flex>
           <Flex paddingTop="12" horizontal="start">
             <Button

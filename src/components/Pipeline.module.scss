@@ -1,0 +1,71 @@
+/* The default state is the finished pipeline. Motion is opt-in, plays once and ends in that same state. */
+.pipeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+    max-width: 32rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.stage {
+    --step: 350ms;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--static-space-8);
+    margin: 0;
+    padding: 0;
+    font-size: 0.875rem;
+    line-height: 1.3;
+    text-align: center;
+
+    /* Line from the previous stage */
+    &:not(:first-child)::before {
+        content: "";
+        position: absolute;
+        top: 23px;
+        right: calc(50% + 24px);
+        width: calc(100% - 48px);
+        height: 2px;
+        background: var(--palette-accent);
+        transform-origin: left;
+    }
+}
+
+.icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--palette-accent);
+    border-radius: 50%;
+    background: var(--palette-card);
+    color: var(--palette-accent);
+    font-size: 1.25rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .icon {
+        animation: light 300ms ease-out calc(var(--i) * var(--step) + 200ms) backwards;
+    }
+
+    .stage:not(:first-child)::before {
+        animation: connect 300ms ease-out calc(var(--i) * var(--step)) backwards;
+    }
+}
+
+@keyframes light {
+    from {
+        opacity: 0.35;
+        transform: scale(0.9);
+    }
+}
+
+@keyframes connect {
+    from {
+        transform: scaleX(0);
+    }
+}
