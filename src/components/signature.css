@@ -1,0 +1,4 @@
+.signature{display:inline-block;font-family:var(--font-name),Georgia,serif;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;font-size:min(1em,7.5vw);color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(100deg,#0E7490,#4338CA)}
+:root[data-theme="dark"] .signature{background-image:linear-gradient(100deg,#67E8F9,#fff 50%,#A5B4FC)}

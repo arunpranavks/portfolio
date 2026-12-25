@@ -59,21 +59,28 @@ export function Festival() {
   if (!key) return null;
   const [title, message, color, picture] = wishes[key];
   return (
-    <dialog ref={ref} className="fest" aria-labelledby="fest-title" style={{ background: color }} onClose={() => setKey(null)}>
+    <dialog ref={ref} className="fest" aria-labelledby="fest-title" style={{ ["--c" as string]: color }} onClose={() => setKey(null)}>
       <style>{`
-        .fest{border:0;border-radius:24px;padding:24px;width:min(400px,100%);color:#fff;text-align:center;box-sizing:border-box}
-        .fest::backdrop{background:rgba(0,0,0,.6)}
-        .fest svg{width:100%;height:auto}
-        .fest button{min-height:44px;padding:0 32px;border:0;border-radius:999px;background:#fff;color:#111;font-size:16px;cursor:pointer}
-        @media (max-width:480px){.fest{margin:auto 0 0;max-width:100%;border-radius:24px 24px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
-        @media (prefers-reduced-motion:no-preference){.fest[open]{animation:rise .35s ease-out}.flame{animation:glow 1.2s ease-in-out infinite alternate}}
-        @keyframes rise{from{transform:translateY(24px);opacity:0}}
+        .fest{width:min(640px,calc(100% - 32px));max-height:92dvh;overflow:auto;box-sizing:border-box;padding:40px;text-align:center;color:#fff;
+          border:1px solid rgba(255,255,255,.28);border-radius:32px;
+          background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,0) 38%),radial-gradient(120% 90% at 100% 100%,rgba(255,190,90,.35),transparent 60%),var(--c);
+          box-shadow:0 40px 100px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.45)}
+        .fest::backdrop{background:rgba(5,8,15,.7);backdrop-filter:blur(10px)}
+        .fest svg{width:100%;max-height:36dvh;filter:drop-shadow(0 12px 24px rgba(0,0,0,.35))}
+        .fest h2{font-family:var(--font-name),Georgia,serif;font-size:clamp(30px,6vw,48px);margin:16px 0 8px}
+        .fest p{font-size:clamp(16px,2.4vw,19px);margin:0 0 16px}
+        .fest .fest-shine{display:block;font-size:clamp(22px,4vw,30px);background-image:linear-gradient(100deg,#FFE9B0,#fff 50%,#FFD27A)}
+        .fest button{min-height:48px;padding:0 40px;border:0;border-radius:999px;color:#161616;font-size:16px;font-weight:600;cursor:pointer;
+          background:linear-gradient(180deg,#fff,#E9E4DA);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+        @media (max-width:600px){.fest{width:100%;max-width:100%;margin:auto 0 0;padding:28px 20px calc(24px + env(safe-area-inset-bottom));border-radius:32px 32px 0 0}.fest button{width:100%}}
+        @media (prefers-reduced-motion:no-preference){.fest[open]{animation:rise .45s cubic-bezier(.2,.8,.2,1)}.flame{animation:glow 1.2s ease-in-out infinite alternate}}
+        @keyframes rise{from{transform:translateY(32px) scale(.96);opacity:0}}
         @keyframes glow{to{opacity:.7}}
       `}</style>
       <svg viewBox="0 0 320 170" aria-hidden="true">{art[picture]}{star(45, 35)}{star(275, 45, 1.3)}</svg>
       <h2 id="fest-title">{title}</h2>
       <p>{message}</p>
-      <p>— Arunpranav KS</p>
+      <p className="signature fest-shine">Arunpranav KS</p>
       <button type="button" onClick={() => ref.current?.close()}>Continue to site</button>
     </dialog>
   );

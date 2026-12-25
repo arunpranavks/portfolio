@@ -1,7 +1,7 @@
 import { Logo } from "@/once-ui/components";
 <meta name="google-site-verification" content="_poozRdGX4_mfdi1Z9rYWlfNKVu3TFnHlcYL3pDfON8" />
 const person = {
-  firstName: "ARUNPRANAV",
+  firstName: "Arunpranav",
   lastName: "KS",
   get name() {
     return `${this.firstName} ${this.lastName}`;
@@ -49,9 +49,9 @@ const home = {
   path: "/",
   image: "/images/arun.JPG",
   label: "Home",
-  title: `${person.name}'s Portfolio`,
-  description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>Zero-trust, full-speed  securing AWS in real time.</>,
+  title: `${person.name} | DevSecOps Engineer`,
+  description: `${person.name} is a DevSecOps engineer working on AWS security, Kubernetes and CI/CD. Projects, experience and blog.`,
+  headline: <><span className="signature">Arunpranav KS</span><br />Zero-trust, full-speed  securing AWS in real time.</>,
 featured:{
   href:"",
   title:""

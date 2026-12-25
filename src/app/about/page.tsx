@@ -154,7 +154,7 @@ export default function About() {
               </Button>
             )}
             <Heading className={styles.textAlign} variant="display-strong-xl">
-              {person.name}
+              <span className="signature">{person.name}</span>
             </Heading>
             <Text
               className={styles.textAlign}

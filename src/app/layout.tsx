@@ -3,6 +3,8 @@ import "@/once-ui/styles/index.scss";
 import "@/once-ui/tokens/index.scss";
 
 import classNames from "classnames";
+import { Playfair_Display } from "next/font/google";
+import "@/components/signature.css";
 
 import { Footer, Header, RouteGuard } from "@/components";
 import { baseURL, effects, style, font, home } from "@/app/resources";
@@ -12,14 +14,30 @@ import { opacity, SpacingToken } from "@/once-ui/types";
 import { Meta } from "@/once-ui/modules";
 
 export async function generateMetadata() {
-  return Meta.generate({
-    title: home.title,
-    description: home.description,
-    baseURL: baseURL,
-    path: home.path,
-    image: home.image,
-  });
+  return {
+    ...Meta.generate({ title: home.title, description: home.description, baseURL, path: home.path, image: home.image }),
+    metadataBase: new URL(baseURL),
+    verification: { google: "_poozRdGX4_mfdi1Z9rYWlfNKVu3TFnHlcYL3pDfON8" },
+  };
 }
+
+const nameFont = Playfair_Display({ subsets: ["latin"], weight: "700", variable: "--font-name" });
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Arunpranav KS",
+  alternateName: ["Arunpranav", "arunpranavks"],
+  jobTitle: "DevSecOps Engineer",
+  url: baseURL,
+  image: `${baseURL}/images/arunsuit.jpg`,
+  alumniOf: "Bannari Amman Institute of Technology",
+  sameAs: [
+    "https://www.linkedin.com/in/arunpranav-ks",
+    "https://github.com/arunpranav0803",
+    "https://x.com/arunpranav0803",
+  ],
+};
 
 interface RootLayoutProps {
   children: React.ReactNode;
@@ -45,9 +63,11 @@ export default async function RootLayout({ children }: RootLayoutProps) {
         font.secondary.variable,
         font.tertiary.variable,
         font.code.variable,
+        nameFont.variable,
       )}
     >
       <head>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
         <script
           dangerouslySetInnerHTML={{
             __html: `

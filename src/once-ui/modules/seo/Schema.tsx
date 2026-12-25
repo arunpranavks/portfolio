@@ -69,7 +69,7 @@ export function Schema({
     url,
   };
   
-  schema.sameAs = Object.values(social).filter(Boolean)
+  schema.sameAs = social.map((s) => s.link).filter((l) => l.startsWith("http"))
 
   if (as === "website") {
     schema.name = title;

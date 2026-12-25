@@ -76,7 +76,9 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
     }
   };
 
-  if (loading) {
+  const guarded = pathname in protectedRoutes;
+
+  if (guarded && loading) {
     return (
       <Flex fillWidth paddingY="128" horizontal="center">
         <Spinner />
@@ -84,11 +86,15 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
     );
   }
 
-  if (!isRouteEnabled) {
+  const enabled = pathname in routes
+    ? routes[pathname as keyof typeof routes]
+    : ["/blog", "/work"].some((r) => pathname.startsWith(r));
+
+  if (!enabled) {
 		return <NotFound />;
 	}
 
-  if (isPasswordRequired && !isAuthenticated) {
+  if (guarded && !isAuthenticated) {
     return (
       <Column paddingY="128" maxWidth={24} gap="24" center>
         <Heading align="center" wrap="balance">
