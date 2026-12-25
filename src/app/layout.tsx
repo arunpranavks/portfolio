@@ -86,7 +86,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
             __html: `
               (function() {
                 try {
-                  const theme = localStorage.getItem('theme') || 'dark';
+                  const theme = localStorage.getItem('theme') || 'light';
                   const root = document.documentElement;
                   if (theme === 'system') {
                     const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -95,7 +95,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
                     root.setAttribute('data-theme', theme);
                   }
                 } catch (e) {
-                  document.documentElement.setAttribute('data-theme', 'dark');
+                  document.documentElement.setAttribute('data-theme', 'light');
                 }
               })();
             `,

@@ -15,17 +15,17 @@ type ThemeProviderState = {
 };
 
 const initialState: ThemeProviderState = {
-  theme: "dark",
-  resolvedTheme: 'dark',
+  theme: "light",
+  resolvedTheme: 'light',
   setTheme: () => null,
 };
 
 const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
-  // Default to the dark coral palette; preserve saved preferences.
-  const [theme, setTheme] = useState<Theme>("dark");
-  const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>('dark');
+  // Default to the light coral palette; preserve saved preferences.
+  const [theme, setTheme] = useState<Theme>("light");
+  const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>('light');
   const [mounted, setMounted] = useState(false);
 
   // Initialize theme from localStorage on mount
