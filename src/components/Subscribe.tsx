@@ -1,9 +1,11 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { FormEvent, useState } from "react";
 import styles from "./Subscribe.module.scss";
 
 export function Subscribe() {
+  const pathname = usePathname();
   const [message, setMessage] = useState("");
   const [state, setState] = useState<"idle" | "busy" | "error" | "done">("idle");
 
@@ -27,6 +29,9 @@ export function Subscribe() {
       setMessage("No connection. Please try again.");
     }
   }
+
+  // No sign-up form right below "You are subscribed"
+  if (pathname?.startsWith("/subscribe/")) return null;
 
   return (
     <section className={`${styles.box} vivid-panel`} aria-labelledby="subscribe-title">

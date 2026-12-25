@@ -1,31 +1,47 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "@/components/Subscribe.module.scss";
 
-/** One button, because email programs open links by themselves and that must not count as a click */
-export default function Action({ action, token, title, text, button }: { action: "confirm" | "leave"; token: string; title: string; text: string; button: string }) {
-  const [message, setMessage] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [done, setDone] = useState(false);
+type Props = {
+  action: "confirm" | "leave";
+  token: string;
+  title: string;
+  doneTitle: string;
+  text: string;
+  button: string;
+  /** Do it as soon as the page opens. It runs in the browser, so programs that only fetch the link change nothing */
+  auto?: boolean;
+};
 
-  async function go() {
-    setBusy(true);
+export default function Action({ action, token, title, doneTitle, text, button, auto = false }: Props) {
+  const [message, setMessage] = useState("");
+  const [state, setState] = useState<"idle" | "busy" | "done" | "invalid">(auto ? "busy" : "idle");
+  const started = useRef(false);
+
+  const go = useCallback(async () => {
+    setState("busy");
     setMessage("");
     const res = await fetch(`/api/subscribe/${action}?t=${encodeURIComponent(token)}`, { method: "POST" }).catch(() => null);
     const data = await res?.json().catch(() => ({}));
-    setDone(!!res?.ok);
+    setState(res?.ok ? "done" : res?.status === 400 ? "invalid" : "idle");
     setMessage(data?.message ?? "No connection. Please try again.");
-    setBusy(false);
-  }
+  }, [action, token]);
 
+  useEffect(() => {
+    if (!auto || started.current) return;
+    started.current = true;
+    go();
+  }, [auto, go]);
+
+  const over = state === "done" || state === "invalid";
   return (
     <div className={`${styles.action} vivid-panel`}>
-      <h1>{title}</h1>
-      {!done && <p>{text}</p>}
+      <h1>{state === "done" ? doneTitle : title}</h1>
+      {!over && <p>{text}</p>}
       <p role="status" className={styles.result}>{message}</p>
-      {done ? <Link href="/">Go to the home page</Link> : <button onClick={go} disabled={busy}>{busy ? "Please wait…" : button}</button>}
+      {over ? <Link href="/">Go to the home page</Link> : <button onClick={go} disabled={state === "busy"}>{state === "busy" ? "Please wait…" : button}</button>}
     </div>
   );
 }

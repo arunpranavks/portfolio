@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ t?: string | string[] }> }) {
   const { t } = await searchParams;
-  return <Action action="leave" token={typeof t === "string" ? t : ""} title="Unsubscribe" text="You will stop getting the daily note. You can subscribe again whenever you like." button="Unsubscribe" />;
+  return <Action action="leave" doneTitle="You are unsubscribed" token={typeof t === "string" ? t : ""} title="Unsubscribe" text="You will stop getting the daily note. You can subscribe again whenever you like." button="Unsubscribe" />;
 }
