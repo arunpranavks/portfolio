@@ -7,7 +7,8 @@ export default async function sitemap() {
     lastModified: post.metadata.publishedAt,
   }));
 
-  const works = getPosts(["src", "app", "work", "projects"]).map((post) => ({
+  // Cards that only link elsewhere have no page content to index
+  const works = getPosts(["src", "app", "work", "projects"]).filter((post) => post.content.trim()).map((post) => ({
     url: `${baseURL}/work/${post.slug}`,
     lastModified: post.metadata.publishedAt,
   }));
