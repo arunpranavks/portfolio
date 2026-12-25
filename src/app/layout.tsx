@@ -49,7 +49,7 @@ const personSchema = {
   address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
   url: baseURL,
   image: [person.avatar, home.image, ...gallery.images.filter((i) => i.alt.includes(person.name)).map((i) => i.src)].map((src) => `${baseURL}${src}`),
-  sameAs: social.map((item) => item.link).filter((link) => link.startsWith("http")),
+  sameAs: [...social.map((item) => item.link), about.badges.link.href].filter((link) => link.startsWith("http")),
 };
 
 interface RootLayoutProps {

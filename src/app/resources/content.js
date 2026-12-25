@@ -198,6 +198,18 @@ const about = {
     title: "Exploring",
     items: portfolio.focus.map((title) => ({ title, description: "" })),
   },
+  // Course badges, kept apart from the certifications below
+  badges: {
+    display: true,
+    title: "Badges and Training",
+    link: { href: "https://www.credly.com/users/arunpranavks", label: "View my badges on Credly" },
+    items: [
+      { title: "Ethical Hacker", description: "Cisco · 18 Aug 2025" },
+      { title: "AWS Educate Introduction to Generative AI", description: "AWS · 27 Aug 2025" },
+      { title: "AWS Educate Introduction to Cloud 101", description: "AWS · 30 Aug 2025" },
+      { title: "AWS Educate Machine Learning Foundations", description: "AWS · 30 Aug 2025" },
+    ],
+  },
   certifications: {
     display: true,
     title: "Certifications",
@@ -215,28 +227,12 @@ const about = {
         description: "Simplilearn · Issued August 2025",
       },
       {
-        title: "Ethical Hacker",
-        description: "Cisco · Issued August 2025",
-      },
-      {
         title: "DevOps Engineer",
         description: "JSpiders · Issued December 2024",
       },
       {
         title: "AWS DevOps",
         description: "JSpiders · Issued December 2024",
-      },
-      {
-        title: "AWS Educate Introduction to Cloud 101",
-        description: "Amazon Web Services (AWS) · Issued August 2025",
-      },
-      {
-        title: "AWS Educate Machine Learning Foundations",
-        description: "Amazon Web Services (AWS) · Issued August 2025",
-      },
-      {
-        title: "AWS Educate Introduction to Generative AI",
-        description: "Amazon Web Services (AWS) · Issued August 2025",
       },
       {
         title: "Introduction to Generative AI",

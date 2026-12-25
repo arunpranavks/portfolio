@@ -16,7 +16,7 @@ import TableOfContents from "@/components/about/TableOfContents";
 import styles from "@/components/about/about.module.scss";
 import { person, about, social } from "@/app/resources/content";
 import React from "react";
-import { PiBriefcaseFill, PiCertificateFill, PiCompassFill, PiGraduationCapFill } from "react-icons/pi";
+import { PiBriefcaseFill, PiCertificateFill, PiCompassFill, PiGraduationCapFill, PiMedalFill } from "react-icons/pi";
 import { Meta, Schema } from "@/once-ui/modules";
 
 export async function generateMetadata() {
@@ -46,7 +46,7 @@ export default function About() {
       display: about.studies.display,
       items: about.studies.institutions.map((institution) => institution.name),
     },
-    ...[about.certifications, about.exploring].map(({ title, display, items }) => ({
+    ...[about.certifications, about.badges, about.exploring].map(({ title, display, items }) => ({
       title,
       display,
       items: items.map((item) => item.title),
@@ -258,7 +258,11 @@ export default function About() {
             </>
           )}
 
-          {[{ ...about.certifications, icon: PiCertificateFill }, { ...about.exploring, icon: PiCompassFill }]
+          {[
+            { ...about.certifications, icon: PiCertificateFill, link: null },
+            { ...about.badges, icon: PiMedalFill },
+            { ...about.exploring, icon: PiCompassFill, link: null },
+          ]
             .filter((section) => section.display)
             .map(({ icon: SectionIcon, ...section }) => (
               <React.Fragment key={section.title}>
@@ -275,6 +279,11 @@ export default function About() {
                     </div>
                   ))}
                 </div>
+                {section.link && (
+                  <a className={`${styles.sectionLink} vivid-pill`} href={section.link.href} target="_blank" rel="noopener noreferrer">
+                    {section.link.label}
+                  </a>
+                )}
               </React.Fragment>
             ))}
 

@@ -47,6 +47,8 @@
 .jobTop p, .card p { margin: 6px 0 12px; font-size: 15px; line-height: 1.6; }
 .jobList.jobList { padding: 24px 24px 28px 42px; margin: 0; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 14px; width: 100%; margin-bottom: 40px; }
+/* Sits close under its cards */
+.sectionLink { margin: -24px 0 40px; }
 .card { width: 100%; padding: 22px; border-radius: 24px; }
 .card h3 { margin-top: 14px; }
 .cards .card h3 { font-size: 17px; }
