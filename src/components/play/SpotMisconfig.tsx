@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { SiKubernetes } from "react-icons/si";
 import { AwsLogo } from "../portfolio/AwsLogo";
-import { Feedback, Finish, Hearts, Steps, type GameProps } from "./GameFrame";
+import { AutoNext, Feedback, Finish, Hearts, Steps, type GameProps } from "./GameFrame";
 import styles from "./play.module.scss";
 import { useFocusOnChange } from "./useFocusOnChange";
 
@@ -132,7 +132,7 @@ export function SpotMisconfig({ onScore }: GameProps) {
       <Feedback good={solved}>
         {solved ? `✓ Found it! +${left * 10} points. ${why}` : left === 0 ? `✗ Out of lives. Line ${risky + 1} is the risky one. ${why}` : wrong.length > 0 && `✗ Not that line. ${hint}`}
       </Feedback>
-      {over && <button type="button" className={styles.next} onClick={next}>{round + 1 < rounds.length ? "Next round" : "See my score"}</button>}
+      {over && <AutoNext seconds={solved ? 5 : 7} onNext={next}>{round + 1 < rounds.length ? "Next round" : "See my score"}</AutoNext>}
     </>
   );
 }

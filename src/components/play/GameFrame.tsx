@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from "react";
+import type { CSSProperties, ReactNode, Ref } from "react";
 import { PiHeartBold, PiHeartFill, PiTrophyFill } from "react-icons/pi";
 import styles from "./play.module.scss";
 
@@ -38,4 +38,13 @@ export function Finish({ title, text, points, max, onAgain, focusRef }: { title:
 
 export function Feedback({ good, children }: { good?: boolean; children?: ReactNode }) {
   return <p className={styles.feedback} role="status" data-good={good}>{children}</p>;
+}
+
+/** Moves on by itself when its bar is full. A tap skips the wait, and pointing at the explanation pauses it. */
+export function AutoNext({ seconds, onNext, children }: { seconds: number; onNext: () => void; children: ReactNode }) {
+  return (
+    <button type="button" className={`${styles.next} ${styles.auto}`} style={{ "--wait": `${seconds}s` } as CSSProperties} onClick={onNext} onAnimationEnd={onNext}>
+      <span>{children}</span>
+    </button>
+  );
 }

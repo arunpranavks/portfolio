@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { PiArrowFatLinesLeftFill, PiFingerprintFill, PiFireFill, PiKeyFill, PiLockKeyFill, PiPackageFill } from "react-icons/pi";
-import { Feedback, Finish, Steps, type GameProps } from "./GameFrame";
+import { AutoNext, Feedback, Finish, Steps, type GameProps } from "./GameFrame";
 import styles from "./play.module.scss";
 import { useFocusOnChange } from "./useFocusOnChange";
 
@@ -95,7 +95,7 @@ export function Quiz({ onScore }: GameProps) {
         })}
       </ul>
       <Feedback good={correct}>{picked !== null && `${correct ? "✓ Correct! +10 points." : "✗ Not quite."} ${why}`}</Feedback>
-      {picked !== null && <button type="button" className={styles.next} onClick={next}>{index + 1 < questions.length ? "Next question" : "See my score"}</button>}
+      {picked !== null && <AutoNext seconds={correct ? 4 : 7} onNext={next}>{index + 1 < questions.length ? "Next question" : "See my score"}</AutoNext>}
     </>
   );
 }
