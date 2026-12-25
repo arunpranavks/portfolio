@@ -1,17 +1,4 @@
 /* Site palette. Loaded last so it overrides the Once UI defaults. Change colours here only. */
-:root[data-theme="dark"] {
-    --palette-background:     #14060A;
-    --palette-card:           #210A0F;
-    --palette-raised:         #351016;
-    --palette-border:         #7A2A32;
-    --palette-text:           #FFE5DE;
-    --palette-secondary:      #E8B5A8;
-    --palette-accent:         #FF806A;
-    --palette-accent-hover:   #FFE5DE;
-    --palette-on-accent:      #14060A;
-    color-scheme: dark;
-}
-
 :root[data-theme="light"] {
     --palette-background:     #FFFFFF;
     --palette-card:           #FFFFFF;
@@ -22,10 +9,9 @@
     --palette-accent:         #A52E36;
     --palette-accent-hover:   #351016;
     --palette-on-accent:      #FFFFFF;
-    color-scheme: light;
+    color-scheme: only light; /* Phones must not darken the page by themselves */
 }
 
-:root[data-theme="dark"],
 :root[data-theme="light"] {
     --page-background:              var(--palette-background);
     --surface-background:           var(--palette-card);

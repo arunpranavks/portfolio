@@ -43,7 +43,7 @@ const font = {
 };
 
 const style = {
-  theme: "light", // theme is not necessary when using ThemeProvider (default)
+  theme: "light", // The only theme, set in layout.tsx
   neutral: "gray", // sand | gray | slate
   brand: "red", // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan
   accent: "red", // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan
@@ -98,8 +98,7 @@ const effects = {
 
 const display = {
   location: true,
-  time: true,
-  themeSwitcher: true
+  time: true
 };
 
 export { routes, protectedRoutes, effects, style, display, baseURL, font };

@@ -62,7 +62,7 @@
 .prompt:focus, .finishTitle:focus { outline: none; }
 .help { margin-top: -12px !important; font-size: 14px; color: var(--palette-secondary); }
 
-/* Leak Hunter: code editor, dark in both themes */
+/* Leak Hunter: code editor, always dark, like a real editor */
 .editor { overflow: hidden; border: 1px solid #FFFFFF26; border-radius: 18px; color: #E2E8F0; background: #0B1020; box-shadow: 0 14px 30px #0004; }
 .editorTop { display: flex; align-items: center; gap: 16px; padding: 10px 16px; background: #171E33; }
 .dots { display: flex; gap: 7px; }

@@ -10,7 +10,7 @@ import "@/app/vivid.scss";
 import { Footer, Header, RouteGuard } from "@/components";
 import { about, baseURL, effects, style, font, gallery, home, person, social } from "@/app/resources";
 
-import { Background, Column, Flex, ThemeProvider, ToastProvider } from "@/once-ui/components";
+import { Background, Column, Flex, ToastProvider } from "@/once-ui/components";
 import { opacity, SpacingToken } from "@/once-ui/types";
 import { Meta } from "@/once-ui/modules";
 
@@ -63,6 +63,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
       as="html"
       lang="en"
       background="page"
+      data-theme="light"
       data-neutral={style.neutral}
       data-brand={style.brand}
       data-accent={style.accent}
@@ -80,28 +81,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
     >
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  const theme = localStorage.getItem('theme') || 'light';
-                  const root = document.documentElement;
-                  if (theme === 'system') {
-                    const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                    root.setAttribute('data-theme', isDark ? 'dark' : 'light');
-                  } else {
-                    root.setAttribute('data-theme', theme);
-                  }
-                } catch (e) {
-                  document.documentElement.setAttribute('data-theme', 'light');
-                }
-              })();
-            `,
-          }}
-        />
       </head>
-      <ThemeProvider>
         <ToastProvider>
           <Column style={{ minHeight: "100vh" }} as="body" fillWidth margin="0" padding="0">
             <Background
@@ -161,7 +141,6 @@ export default async function RootLayout({ children }: RootLayoutProps) {
             <Footer />
           </Column>
         </ToastProvider>
-      </ThemeProvider>
     </Flex>
   );
 }

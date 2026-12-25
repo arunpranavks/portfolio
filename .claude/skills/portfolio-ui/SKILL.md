@@ -17,7 +17,7 @@ Public routes must be listed in `routes`, or they show "not found".
 ## Workflow
 1. Read the files involved and say what you will change and why.
 2. Make one focused change on a branch. Reuse Once UI components.
-3. Run `npm run build`. Check 320, 390, 768 and 1366 px in dark and light.
+3. Run `npm run build`. Check 320, 390, 768 and 1366 px. The site is light only.
 4. Report what you verified and what you could not. Don't push to main unasked.
 
 ## Design system — White & Sunset Coral
@@ -29,8 +29,7 @@ burgundy panels. Keep the page open, with space between sections and subtle bord
 Reference palette: #351016, #A52E36, #E25454, #FF806A, #FFB29D, #FFE5DE.
 Use the lighter coral shades for decorative highlights, not small text on white.
 Use accessible burgundy-to-rose gradients selectively on display text and names;
-body text remains a solid readable color. Dark mode uses charcoal-wine gradients
-and blush text, with restrained glows.
+body text remains a solid readable color.
 
 Source of truth: `src/once-ui/tokens/palette.scss` for colors and `src/app/vivid.scss`
 for shared gradient surfaces, headings and interaction finishes. Use these tokens
@@ -50,7 +49,7 @@ Technology logos retain recognizable brand colors on glossy light tiles; origina
 photos and semantic success/error colors remain intact.
 
 Preserve factual content and user edits. API monitoring remains in development;
-never invent metrics or project URLs. Save theme preferences and keep both themes usable.
+never invent metrics or project URLs. The site has one theme, light; do not add a dark mode.
 
 ## UX rules
 - Name is always "Arunpranav KS". One plain hero sentence, then projects.

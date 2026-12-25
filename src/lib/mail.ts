@@ -28,24 +28,19 @@ const connect = () => {
 const esc = (text: string) => text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
 // Email programs ignore most modern CSS, so this uses tables and inline styles.
-// Apple Mail and some others use the dark colours below. Gmail ignores them and darkens the page by itself,
-// but leaves pictures alone, so the header is a picture.
+// The emails are always light. Gmail may still darken them by itself, but it leaves pictures alone, so the header is a picture.
 const page = ({ header, alt, preview, body, footer }: { header: string; alt: string; preview: string; body: string; footer: string }) => `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">
-<style>@media (prefers-color-scheme: dark) {
-  .back { background: #0B0305 !important; } .card { background: #180609 !important; border-color: #4A1A22 !important; }
-  .text { color: #FFF6F3 !important; } .soft { color: #D9B5B0 !important; } .accent { color: #FF9A8A !important; } .line { border-color: #4A1A22 !important; }
-}</style></head>
-<body class="back" style="margin:0;padding:0;background:#F7F1F0;">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"></head>
+<body style="margin:0;padding:0;background:#F7F1F0;">
 <div style="display:none;max-height:0;overflow:hidden;">${esc(preview)}</div>
-<table role="presentation" class="back" width="100%" cellpadding="0" cellspacing="0" style="background:#F7F1F0;"><tr><td align="center" style="padding:24px 8px;">
-<table role="presentation" class="card" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;border:1px solid #EAD9DC;border-radius:16px;border-collapse:separate;overflow:hidden;font-family:Helvetica,Arial,sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F7F1F0;"><tr><td align="center" style="padding:24px 8px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;border:1px solid #EAD9DC;border-radius:16px;border-collapse:separate;overflow:hidden;font-family:Helvetica,Arial,sans-serif;">
 <tr><td bgcolor="#5A0F1A" style="border-radius:15px 15px 0 0;font-size:20px;line-height:1.3;font-weight:bold;color:#FFFFFF;"><img src="${esc(`${baseURL}/mail-header?v=2&${header}`)}" width="560" alt="${esc(alt)}" style="display:block;width:100%;height:auto;border:0;border-radius:15px 15px 0 0;"></td></tr>
-<tr><td class="text" style="padding:28px 24px;color:#1F0A0E;">${body}</td></tr>
-<tr><td class="soft line" style="padding:20px 24px;border-top:1px solid #EAD9DC;font-size:12px;line-height:1.8;color:#7A3B40;">${footer}</td></tr>
+<tr><td style="padding:28px 24px;color:#1F0A0E;">${body}</td></tr>
+<tr><td style="padding:20px 24px;border-top:1px solid #EAD9DC;font-size:12px;line-height:1.8;color:#7A3B40;">${footer}</td></tr>
 </table></td></tr></table></body></html>`;
 
-const link = (href: string, text: string) => `<a class="accent" href="${esc(href)}" style="color:#A52E36;">${text}</a>`;
+const link = (href: string, text: string) => `<a href="${esc(href)}" style="color:#A52E36;">${text}</a>`;
 const signature = `<p style="margin:32px 0 0;font-size:15px;line-height:1.6;">Regards,<br><strong>${esc(person.name)}</strong></p>`;
 // Older subscribers gave no name. The site owner's own address needs none
 const helloText = ({ email, name }: Subscriber) => `Hi ${name || (email === sender().toLowerCase() ? "Arunpranav" : "there")},`;
@@ -97,7 +92,7 @@ export async function sendConfirmation(reader: Subscriber) {
         preview: "One tap to confirm your email address.",
         body: `<p style="margin:0 0 16px;font-size:16px;line-height:1.6;">Hello,</p><p style="margin:0 0 24px;font-size:16px;line-height:1.6;">Thank you for your interest in my daily note: a short wish or quote each morning. Please confirm that this is your email address.</p>
 <table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="#A52E36" style="border-radius:24px;"><a href="${esc(url)}" style="display:inline-block;padding:14px 28px;font-size:16px;font-weight:bold;color:#FFFFFF;text-decoration:none;">Confirm subscription</a></td></tr></table>
-<p class="soft" style="margin:24px 0 0;font-size:14px;line-height:1.6;color:#7A3B40;">The link works for two days.</p>${signature}`,
+<p style="margin:24px 0 0;font-size:14px;line-height:1.6;color:#7A3B40;">The link works for two days.</p>${signature}`,
         footer: `If you did not ask for this, ignore this email and you will not hear from me again.<br>${link(baseURL, site)}`,
       }),
     });
@@ -133,9 +128,9 @@ async function dailyEmail(date: string) {
         alt: `${heading}. ${day}`,
         preview: wish ? message : quote[1],
         body: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;"><tr>
-<td class="text" valign="middle" style="color:#1F0A0E;">${hello(reader)}${content}</td>
+<td valign="middle" style="color:#1F0A0E;">${hello(reader)}${content}</td>
 <td width="120" valign="middle" align="right" style="padding-left:12px;"><img src="${baseURL}/images/mail/${pictureFor(wish)}.png" width="108" height="108" alt="" style="display:block;border:0;"></td></tr></table>
-${wish ? `<div class="accent" style="margin:0 0 10px;font-size:14px;font-weight:bold;color:#A52E36;">Quote of the Day</div>` : ""}${quoteHtml}${signature}`,
+${wish ? `<div style="margin:0 0 10px;font-size:14px;font-weight:bold;color:#A52E36;">Quote of the Day</div>` : ""}${quoteHtml}${signature}`,
         footer: `You receive this because you subscribed at ${link(baseURL, "Arunpranav’s website")}.<br>${link(leave, "Unsubscribe")}`,
       }),
     };

@@ -14,7 +14,6 @@
   --vivid-banner: linear-gradient(120deg, #351016, #7E212A);
   --vivid-banner-glow: radial-gradient(circle at 80% 22%, #E2545499, transparent 42%), radial-gradient(circle at 55% 100%, #A52E36B3, transparent 45%);
 }
-:root[data-theme='dark'] { --vivid-text: linear-gradient(100deg, #FF806A, #FFB29D 50%, #FF806A); --glow-a: #E2545447; --glow-b: #A52E3659; }
 :root[data-theme='light'] { --vivid-text: linear-gradient(100deg, #7E212A, #C73E44 55%, #8A222B); --glow-a: #FFB29D99; --glow-b: #FFCFC2; }
 
 /* Soft colour behind every page */
@@ -104,13 +103,6 @@ a.vivid-pill { min-height: 44px; padding: 0 18px; font-size: 14px; box-shadow: i
   --pill-background: #A52E3609;
   --vivid-text: linear-gradient(110deg,#351016 5%,#A52E36 55%,#B53D45 80%,#6F2538);
   --coral-glow: #FFB29D0C;
-}
-:root[data-theme='dark'] {
-  --glow-a: #E2545412; --glow-b: #A52E360A;
-  --surface-gradient: linear-gradient(135deg,#201519 35%,#2A171E 80%,#351A22);
-  --banner-gradient: linear-gradient(115deg,#1D1418 15%,#301923 72%,#45202C);
-  --surface-shine: #FFE5DE12;
-  --pill-background: #FF806A14;
 }
 body::before { background: radial-gradient(ellipse at 95% 5%,var(--glow-a),transparent 42%),radial-gradient(ellipse at 0% 65%,var(--glow-b),transparent 38%); }
 :root { --font-name: var(--font-primary); --font-weight-body-strong: 600; }
