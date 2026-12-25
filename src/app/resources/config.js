@@ -7,6 +7,7 @@ const routes = {
   "/work": true,
   "/blog": true,
   "/gallery": true,
+  "/play": true,
   "/arena": true,
 };
 

@@ -308,4 +308,12 @@ const gallery = {
   ],
 };
 
-export { person, social, contact, home, about, blog, work, gallery };
+const play = {
+  path: "/play",
+  label: "Play",
+  heading: "Play",
+  title: `DevSecOps games – ${person.name}`,
+  description: "Three short DevSecOps games. No sign-up, and nothing you do here is stored.",
+};
+
+export { person, social, contact, home, about, blog, work, gallery, play };

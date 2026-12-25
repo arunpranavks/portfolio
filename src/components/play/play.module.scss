@@ -1,0 +1,121 @@
+.game {
+    display: flex;
+    flex-direction: column;
+    gap: var(--static-space-16);
+    width: 100%;
+    min-width: 0;
+    padding: var(--static-space-24);
+    border: 1px solid var(--palette-border);
+    border-radius: 16px;
+    background: var(--palette-card);
+
+    h2,
+    p {
+        margin: 0;
+    }
+}
+
+.progress {
+    color: var(--palette-secondary);
+}
+
+.prompt {
+    font-weight: 600;
+
+    /* Receives focus from script when the question changes */
+    &:focus {
+        outline: none;
+    }
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--static-space-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        margin: 0;
+        padding: 0;
+    }
+}
+
+.option,
+.line {
+    width: 100%;
+    min-height: 44px;
+    padding: var(--static-space-8) var(--static-space-12);
+    border: 2px solid var(--palette-border);
+    border-radius: 8px;
+    background: var(--palette-background);
+    color: var(--palette-text);
+    font: inherit;
+    text-align: left;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+
+    &:hover {
+        border-color: var(--palette-secondary);
+    }
+
+    &[aria-disabled="true"] {
+        cursor: default;
+    }
+
+    &[data-state="right"] {
+        border-color: var(--palette-accent);
+    }
+
+    &[data-state="wrong"] {
+        border-color: var(--palette-secondary);
+        border-style: dashed;
+    }
+}
+
+.code {
+    gap: 0;
+    padding: var(--static-space-4);
+    border: 1px solid var(--palette-border);
+    border-radius: 8px;
+    background: var(--palette-background);
+}
+
+.line {
+    border-color: transparent;
+    font-family: var(--font-family-code);
+    font-size: 0.875rem;
+    white-space: pre-wrap;
+}
+
+.feedback {
+    min-height: 3rem;
+    line-height: 1.5;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--static-space-8);
+}
+
+.built {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--static-space-8);
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: center;
+        margin: 0;
+        padding: var(--static-space-8) var(--static-space-12);
+        border: 2px solid var(--palette-accent);
+        border-radius: 8px;
+        line-height: 1.3;
+    }
+}

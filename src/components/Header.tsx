@@ -7,7 +7,7 @@ import { Fade, Flex, Line, ToggleButton } from "@/once-ui/components";
 import styles from "@/components/Header.module.scss";
 
 import { routes, display } from "@/app/resources";
-import { person, about, blog, work, gallery } from "@/app/resources/content";
+import { person, about, blog, work, gallery, play } from "@/app/resources/content";
 import { ThemeToggle } from "./ThemeToggle";
 
 type TimeDisplayProps = {
@@ -148,6 +148,24 @@ export const Header = () => {
                     href="/gallery"
                     aria-label={gallery.label}
                     selected={pathname.startsWith("/gallery")}
+                  />
+                </>
+              )}
+              {routes["/play"] && (
+                <>
+                  <ToggleButton
+                    className="s-flex-hide"
+                    prefixIcon="play"
+                    href="/play"
+                    label={play.label}
+                    selected={pathname === "/play"}
+                  />
+                  <ToggleButton
+                    className="s-flex-show"
+                    prefixIcon="play"
+                    href="/play"
+                    aria-label={play.label}
+                    selected={pathname === "/play"}
                   />
                 </>
               )}

@@ -17,4 +17,5 @@ export {
   blog,
   work,
   gallery,
+  play,
 } from "@/app/resources/content";
