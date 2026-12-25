@@ -61,7 +61,7 @@ export default function About() {
         image={`${baseURL}/og?title=${encodeURIComponent(about.title)}`}
         author={{
           name: person.name,
-          url: `arunpranavks.vercel.app`,
+          url: baseURL,
           image: `${baseURL}${person.avatar}`,
         }}
       />
@@ -74,7 +74,7 @@ export default function About() {
   image={`${baseURL}/images/arunsuit.jpg`}
   author={{
     name: "Arunpranav KS",
-    url: "arunpranavks.vercel.app",
+    url: baseURL,
     image: `${baseURL}/images/arunsuit.jpg`,
   }}
 />
@@ -88,7 +88,7 @@ export default function About() {
   image={`${baseURL}${person.avatar}`}
   author={{
     name: person.name,
-    url: "arunpranavks.vercel.app",
+    url: baseURL,
     image: `${baseURL}${person.avatar}`,
   }}
 />

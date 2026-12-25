@@ -1,5 +1,3 @@
-import { Logo } from "@/once-ui/components";
-<meta name="google-site-verification" content="_poozRdGX4_mfdi1Z9rYWlfNKVu3TFnHlcYL3pDfON8" />
 const person = {
   firstName: "Arunpranav",
   lastName: "KS",
@@ -331,7 +329,7 @@ const gallery = {
     // },
     {
       src: "/images/gallery/1755711924796.jpg",
-      alt: "Arunpranavks",
+      alt: "Arunpranav KS receiving a trophy on stage at an awards event",
       orientation: "horizontal",
     },
     // {
@@ -341,17 +339,17 @@ const gallery = {
     // },
     {
       src: "/images/gallery/full.JPG",
-      alt: "arunpranavks",
+      alt: "Portrait of Arunpranav KS in a dark suit",
       orientation: "vertical",
     },
     {
       src: "/images/gallery/1755711886703.jpg",
-      alt: "arunpranavks",
+      alt: "Traditional drummers performing outdoors",
       orientation: "horizontal",
     },
     {
       src: "/images/gallery/1755711922135.jpg",
-      alt: "arunpranavks",
+      alt: "Large group photo on stage at an awards event",
       orientation: "horizontal",
     },
     // {
@@ -369,12 +367,12 @@ const gallery = {
     
     {
       src: "/images/gallery/IMG_1723.JPG",
-      alt: "arunpranavks",
+      alt: "Arunpranav KS smiling outdoors with trees behind",
       orientation: "vertical",
     },
     {
       src: "/images/gallery/1755711905843.jpg",
-      alt: "arunpranavks",
+      alt: "Three dancers in light-up costumes performing in the dark",
       orientation: "horizontal",
     },
     

@@ -17,20 +17,6 @@ export interface SchemaProps {
     image?: string;
   };
 }
-<Script
-  id="schema-website"
-  type="application/ld+json"
-  dangerouslySetInnerHTML={{
-    __html: JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      name: "arunpranavks",
-      url: "arunpranavks.vercel.app"
-    }),
-  }}
-/>
-
-
 const schemaTypeMap = {
   website: "WebSite",
   article: "Article",
@@ -56,7 +42,9 @@ export function Schema({
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
 
   const imageUrl = image
-    ? `${normalizedBaseURL}${image.startsWith("/") ? image : `/${image}`}`
+    ? /^https?:\/\//.test(image)
+      ? image
+      : `${normalizedBaseURL}${image.startsWith("/") ? image : `/${image}`}`
     : `${normalizedBaseURL}/og?title=${encodeURIComponent(title)}`;
 
   const url = `${normalizedBaseURL}${normalizedPath}`;
