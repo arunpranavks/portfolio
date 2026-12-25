@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { FiAlertCircle, FiCheck, FiMail } from "react-icons/fi";
+import { Arrows } from "@/components/Arrows";
 import styles from "@/components/Subscribe.module.scss";
 
 type Props = {
@@ -36,12 +38,15 @@ export default function Action({ action, token, title, doneTitle, text, button, 
   }, [auto, go]);
 
   const over = state === "done" || state === "invalid";
+  const Icon = state === "done" ? FiCheck : state === "invalid" ? FiAlertCircle : FiMail;
   return (
     <div className={`${styles.action} vivid-panel`}>
+      <div className={styles.band}><Arrows /></div>
+      <span className={styles.badge} aria-hidden="true"><Icon /></span>
       <h1>{state === "done" ? doneTitle : title}</h1>
       {!over && <p>{text}</p>}
       <p role="status" className={styles.result}>{message}</p>
-      {over ? <Link href="/">Go to the home page</Link> : <button onClick={go} disabled={state === "busy"}>{state === "busy" ? "Please wait…" : button}</button>}
+      {over ? <div className={styles.links}><Link href="/">Go to the home page</Link><Link href="/blog" className={styles.second}>Read the blog</Link></div> : <button onClick={go} disabled={state === "busy"}>{state === "busy" ? "Please wait…" : button}</button>}
     </div>
   );
 }

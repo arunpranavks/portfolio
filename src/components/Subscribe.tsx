@@ -2,6 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { FiMail } from "react-icons/fi";
+import { Arrows } from "./Arrows";
 import styles from "./Subscribe.module.scss";
 
 export function Subscribe() {
@@ -34,7 +36,9 @@ export function Subscribe() {
   if (pathname?.startsWith("/subscribe/")) return null;
 
   return (
-    <section className={`${styles.box} vivid-panel`} aria-labelledby="subscribe-title">
+    <section className={styles.box} aria-labelledby="subscribe-title">
+      <Arrows />
+      <span className={styles.icon} aria-hidden="true"><FiMail /></span>
       <div>
         <h2 id="subscribe-title">A daily note in your inbox</h2>
         <p>A short wish or quote each morning. Unsubscribe any time.</p>
