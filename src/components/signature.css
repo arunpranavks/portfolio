@@ -1,7 +1,6 @@
 .signature{display:inline-block;font-family:var(--font-name),Georgia,serif;font-weight:700;
   text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;font-size:min(1em,7.5vw);color:transparent;-webkit-background-clip:text;background-clip:text;
-  background-image:linear-gradient(100deg,var(--emerald-800),var(--emerald-600))}
-:root[data-theme="dark"] .signature{background-image:linear-gradient(100deg,var(--emerald-300),var(--emerald-100) 50%,var(--emerald-500))}
+  background-image:var(--vivid-text)}
 /* Page title: sized from its own column, so the name always fits on one line */
 .signature-fit{container-type:inline-size;width:100%}
 .signature-fit .signature{font-size:min(1em,8.8cqi)}
