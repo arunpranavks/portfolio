@@ -1,12 +1,12 @@
 /* A glass pipe. Its liquid follows the scroll position and lights each capsule of tools as it arrives. */
 .scene {
   --u: calc(100cqi / 480);
-  --pipe-edge: #FFFFFF4D; --label: #DDF5EA; --shade: #00000073; --waiting: color-mix(in srgb, #FFF 58%, var(--page-background));
+  --pipe-edge: #FFFFFF4D; --label: #EDE9FE; --shade: #00000073; --waiting: color-mix(in srgb, #FFF 58%, var(--page-background));
   position: relative; container-type: inline-size; width: 100%; max-width: 560px; aspect-ratio: 480 / 490; margin: 36px auto 0;
   view-timeline: --hero block;
 }
 :global([data-theme='light']) .scene {
-  --pipe-edge: #1C4A3759; --label: #0F2A20; --shade: #1C4A3733;
+  --pipe-edge: #4C1D9559; --label: #1A1033; --shade: #4C1D9533;
 }
 
 .track { position: absolute; inset: 0 0 auto; width: 100%; height: auto; overflow: visible; }
@@ -23,7 +23,7 @@
 }
 .capsule {
   display: flex; align-items: center; gap: calc(18 * var(--u)); height: calc(74 * var(--u)); padding: 0 calc(24 * var(--u));
-  border-radius: 100px; background: #FFF linear-gradient(transparent, #1C4A3712); box-shadow: 0 calc(10 * var(--u)) calc(24 * var(--u)) var(--shade);
+  border-radius: 100px; background: #FFF linear-gradient(transparent, #4C1D9512); box-shadow: 0 calc(10 * var(--u)) calc(24 * var(--u)) var(--shade);
 }
 .reverse { flex-direction: row-reverse; }
 .capsule span { display: grid; width: calc(38 * var(--u)); height: calc(38 * var(--u)); }

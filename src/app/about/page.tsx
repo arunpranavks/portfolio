@@ -29,8 +29,6 @@ export async function generateMetadata() {
   });
 }
 
-const tones = ["violet", "teal", "rose", "blue", "orange", "pink"];
-
 export default function About() {
   const structure = [
     {
@@ -153,7 +151,7 @@ export default function About() {
                     item.link && (
                         <React.Fragment key={item.name}>
                             <Button
-                                className="s-flex-hide"
+                                className="s-flex-hide to-color"
                                 key={item.name}
                                 href={item.link}
                                 prefixIcon={item.icon}
@@ -162,7 +160,7 @@ export default function About() {
                                 variant="secondary"
                             />
                             <IconButton
-                                className="s-flex-show"
+                                className="s-flex-show to-color"
                                 size="l"
                                 key={`${item.name}-icon`}
                                 href={item.link}
@@ -189,7 +187,7 @@ export default function About() {
               </Heading>
               <Column fillWidth gap="l" marginBottom="40">
                 {about.work.experiences.map((experience, index) => (
-                  <article key={`${experience.company}-${experience.role}-${index}`} data-tone={tones[index % tones.length]} className={`${styles.job} vivid-panel vivid-reveal`}>
+                  <article key={`${experience.company}-${experience.role}-${index}`} className={`${styles.job} vivid-panel vivid-reveal`}>
                     <div className={`${styles.jobTop} vivid`}>
                       <PiBriefcaseFill className="vivid-art" aria-hidden="true" />
                       <span className="vivid-tile" aria-hidden="true"><PiBriefcaseFill /></span>
@@ -249,7 +247,7 @@ export default function About() {
               </Heading>
               <Column fillWidth gap="l" marginBottom="40">
                 {about.studies.institutions.map((institution, index) => (
-                  <div key={`${institution.name}-${index}`} data-tone={index % 2 ? "blue" : "pink"} className={`${styles.card} vivid vivid-lift vivid-reveal`}>
+                  <div key={`${institution.name}-${index}`} className={`${styles.card} vivid vivid-lift vivid-reveal`}>
                     <PiGraduationCapFill className="vivid-art" aria-hidden="true" />
                     <span className="vivid-tile" aria-hidden="true"><PiGraduationCapFill /></span>
                     <h3 id={institution.name}>{institution.name}</h3>
@@ -268,8 +266,8 @@ export default function About() {
                   <span className="vivid-text">{section.title}</span>
                 </Heading>
                 <div className={styles.cards}>
-                  {section.items.map((item, index) => (
-                    <div key={item.title} data-tone={tones[index % tones.length]} className={`${styles.card} vivid vivid-lift vivid-reveal`}>
+                  {section.items.map((item) => (
+                    <div key={item.title} className={`${styles.card} vivid vivid-lift vivid-reveal`}>
                       <SectionIcon className="vivid-art" aria-hidden="true" />
                       <span className="vivid-tile" aria-hidden="true"><SectionIcon /></span>
                       <h3 id={item.title}>{item.title}</h3>

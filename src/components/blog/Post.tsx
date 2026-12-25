@@ -23,7 +23,6 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
                 position="relative"
                 transition="micro-medium"
                 direction={direction}
-                data-tone={thumbnail && direction === "column" ? "violet" : "teal"}
                 className={`${styles.card} vivid vivid-lift vivid-reveal`}
                 mobileDirection="column"
                 fillWidth>

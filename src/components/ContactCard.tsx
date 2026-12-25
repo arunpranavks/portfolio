@@ -20,7 +20,7 @@ export const ContactCard = () => (
     <Text wrap="balance" onBackground="neutral-weak">
       {contact.description}
     </Text>
-    <a className="vivid-button" href={`mailto:${person.email}`}>
+    <a className="vivid-button to-color" href={`mailto:${person.email}`}>
       <PiEnvelopeSimpleFill aria-hidden="true" size={20} /> {contact.button}
     </a>
   </Column>

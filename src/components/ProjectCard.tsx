@@ -7,7 +7,7 @@ import styles from "./ProjectCard.module.scss";
 
 interface ProjectCardProps {
   href: string;
-  /** Position in the list, which picks the colour and icon */
+  /** Position in the list, which picks the icon */
   index: number;
   images: string[];
   title: string;
@@ -18,14 +18,14 @@ interface ProjectCardProps {
   linkLabel?: string;
 }
 
-const looks = [
-  ["blue", PiPulseBold],
-  ["violet", PiShieldCheckFill],
-  ["rose", PiGitBranchBold],
-  ["teal", PiCloudCheckFill],
-  ["orange", PiStackFill],
-  ["pink", PiRocketLaunchFill],
-] as const;
+const icons = [
+  PiPulseBold,
+  PiShieldCheckFill,
+  PiGitBranchBold,
+  PiCloudCheckFill,
+  PiStackFill,
+  PiRocketLaunchFill,
+];
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
   href,
@@ -38,9 +38,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   link,
   linkLabel = "View project",
 }) => {
-  const [tone, Icon] = looks[index % looks.length];
+  const Icon = icons[index % icons.length];
   return (
-    <article data-tone={tone} data-wide={images.length > 0} className={`${styles.card} vivid vivid-reveal`}>
+    <article data-wide={images.length > 0} className={`${styles.card} vivid vivid-reveal`}>
       <Icon className="vivid-art" aria-hidden="true" />
       {images.length > 0 && (
         <div className={styles.media}>
@@ -59,8 +59,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         <h2>{title}</h2>
         {description?.trim() && <p>{description}</p>}
         <div className={styles.links}>
-          {content?.trim() && <Link className="vivid-pill" href={href} aria-label={`Read case study: ${title}`}>Read case study <PiArrowRightBold aria-hidden="true" /></Link>}
-          {link && <Link className="vivid-pill" href={link}>{linkLabel} {link.startsWith("/") ? <PiArrowRightBold aria-hidden="true" /> : <PiArrowUpRightBold aria-hidden="true" />}</Link>}
+          {content?.trim() && <Link className="vivid-pill to-white" href={href} aria-label={`Read case study: ${title}`}>Read case study <PiArrowRightBold aria-hidden="true" /></Link>}
+          {link && <Link className="vivid-pill to-white" href={link}>{linkLabel} {link.startsWith("/") ? <PiArrowRightBold aria-hidden="true" /> : <PiArrowUpRightBold aria-hidden="true" />}</Link>}
         </div>
       </div>
     </article>

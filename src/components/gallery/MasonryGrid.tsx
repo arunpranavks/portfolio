@@ -5,8 +5,6 @@ import { SmartImage } from "@/once-ui/components";
 import styles from "./Gallery.module.scss";
 import { gallery } from "@/app/resources/content";
 
-const tones = ["violet", "teal", "rose", "blue", "orange", "pink"];
-
 export default function MasonryGrid() {
   const breakpointColumnsObj = {
     default: 2,
@@ -20,7 +18,7 @@ export default function MasonryGrid() {
       columnClassName={styles.masonryGridColumn}
     >
       {gallery.images.map((image, index) => (
-        <figure key={image.src} data-tone={tones[index % tones.length]} className={`${styles.gridItem} vivid vivid-lift vivid-reveal`}>
+        <figure key={image.src} className={`${styles.gridItem} vivid vivid-lift vivid-reveal`}>
           <SmartImage
             priority={index < 2}
             sizes="(max-width: 560px) 100vw, 50vw"

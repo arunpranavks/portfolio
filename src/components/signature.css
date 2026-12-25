@@ -1,5 +1,5 @@
-.signature{display:inline-block;font-family:var(--font-name),Georgia,serif;font-weight:700;
-  text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;font-size:min(1em,7.5vw);color:transparent;-webkit-background-clip:text;background-clip:text;
+.signature{display:inline-block;font-family:var(--font-name),var(--font-primary),sans-serif;font-weight:800;
+  text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap;font-size:min(1em,7.5vw);color:transparent;-webkit-background-clip:text;background-clip:text;
   background-image:var(--vivid-text)}
 /* Page title: sized from its own column, so the name always fits on one line */
 .signature-fit{container-type:inline-size;width:100%}

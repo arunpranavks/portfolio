@@ -48,6 +48,7 @@ export const Footer = () => {
                   icon={item.icon}
                   tooltip={item.name}
                   size="s"
+                  className="to-color"
                   variant="ghost"
                 />
               ),

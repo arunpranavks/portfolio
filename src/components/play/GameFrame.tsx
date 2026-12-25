@@ -31,7 +31,7 @@ export function Finish({ title, text, points, max, onAgain, focusRef }: { title:
       <p className={styles.finishTitle} ref={focusRef} tabIndex={-1}>{title}</p>
       <p className={styles.points}><strong>{points}</strong> of {max} points</p>
       <p>{text}</p>
-      <button type="button" className={styles.next} onClick={onAgain}>Play again</button>
+      <button type="button" className={`${styles.next} to-white`} onClick={onAgain}>Play again</button>
     </div>
   );
 }
@@ -43,7 +43,7 @@ export function Feedback({ good, children }: { good?: boolean; children?: ReactN
 /** Moves on by itself when its bar is full. A tap skips the wait, and pointing at the explanation pauses it. */
 export function AutoNext({ seconds, onNext, children }: { seconds: number; onNext: () => void; children: ReactNode }) {
   return (
-    <button type="button" className={`${styles.next} ${styles.auto}`} style={{ "--wait": `${seconds}s` } as CSSProperties} onClick={onNext} onAnimationEnd={onNext}>
+    <button type="button" className={`${styles.next} ${styles.auto} to-white`} style={{ "--wait": `${seconds}s` } as CSSProperties} onClick={onNext} onAnimationEnd={onNext}>
       <span>{children}</span>
     </button>
   );

@@ -51,9 +51,9 @@ function Track({ id, d, bottom, className }: { id: string; d: string; bottom: nu
     <svg className={`${s.track} ${className}`} viewBox="0 0 480 640" aria-hidden="true">
       <defs>
         <linearGradient id={`${id}-colour`} gradientUnits="userSpaceOnUse" x1="0" y1={top} x2="0" y2={bottom}>
-          <stop offset="0" stopColor="#3FB4F5" />
-          <stop offset="0.5" stopColor="#2FBFA5" />
-          <stop offset="1" stopColor="#2FAE6E" />
+          <stop offset="0" stopColor="#C4B5FD" />
+          <stop offset="0.5" stopColor="#8B5CF6" />
+          <stop offset="1" stopColor="#6D28D9" />
         </linearGradient>
         <filter id={`${id}-soft`} filterUnits="userSpaceOnUse" x="-640" y="-40" width="1200" height="760"><feGaussianBlur stdDeviation="9" /></filter>
       </defs>
