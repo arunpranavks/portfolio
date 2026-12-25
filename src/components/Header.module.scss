@@ -1,17 +1,19 @@
-/* A floating bar. The page stays clickable on both sides of it */
-.header { position: sticky; top: 0; z-index: 10; display: flex; justify-content: center; width: 100%; padding: 16px 24px 8px; pointer-events: none; > * { pointer-events: auto; } }
-.nav {
-  display: flex; align-items: center; gap: 4px; padding: 6px; border: 1px solid #FFFFFF; border-radius: 40px;
-  background: color-mix(in srgb, var(--palette-card) 78%, transparent); backdrop-filter: blur(20px) saturate(160%);
-  box-shadow: 0 0 0 1px #35101614, 0 12px 32px -8px #35101630, 0 2px 6px #3510160D;
+/* A flat bar with a thin gradient line on top. Links are plain gradient text, and the current page is underlined */
+.header {
+  --line: linear-gradient(90deg, #8A222B, #E25454);
+  position: sticky; top: 0; z-index: 10; display: flex; justify-content: center; width: 100%; padding: 0 24px;
+  border-top: 5px solid; border-image: linear-gradient(90deg, #5E1620, #A52E36 50%, #FF806A) 1;
 }
-.nav a {
-  min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 20px;
-  font-size: 15px; font-weight: 500; letter-spacing: -.01em; text-decoration: none; border-radius: 40px; transition: background .2s, color .2s;
-}
-.header .nav a:not(.active) { color: var(--palette-text); &:hover { color: var(--palette-accent); background: var(--pill-background); } }
-.header .nav a.active { color: #FFF; font-weight: 600; background: var(--vivid-action); box-shadow: inset 0 1px 1px #FFFFFF59, 0 4px 12px #A52E3640; }
+/* On its own layer: blur on the header itself would trap the floating WhatsApp button */
+.header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #FFFFFFEB; backdrop-filter: blur(16px); box-shadow: 0 1px 0 var(--palette-border); }
+.nav { display: flex; align-items: center; gap: clamp(20px, 3.4vw, 44px); }
+.nav a { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 64px; font-size: 16px; font-weight: 500; text-decoration: none; }
+.navLabel { color: transparent; background: linear-gradient(100deg, #351016, #7E212A) text; }
+.nav a:is(:hover, .active) .navLabel { background-image: linear-gradient(100deg, #8A222B, #CF3F47); }
+.nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 14px; height: 2px; border-radius: 2px; background: var(--line); transform: scaleX(0); transition: transform .25s; }
+.nav a:is(:hover, .active)::after { transform: none; }
 .navIcon { display: none; }
+@media (forced-colors: active) { .navLabel { color: LinkText; background: none; } }
 
 /* WhatsApp's own green and white, floating on every page */
 .header .contact {
@@ -23,16 +25,21 @@
 .skip { position: absolute; top: -100px; left: 20px; padding: 12px; background: var(--palette-card); color: var(--palette-text); }
 .skip:focus { top: 10px; z-index: 20; }
 .header a:focus-visible { outline: 2px solid var(--palette-accent); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .nav a, .header .contact { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .nav a::after, .header .contact { transition: none; } }
 
 /*
  * Phones: nothing at the top, so the page is never covered.
  * The menu is a bar at the bottom, and WhatsApp floats above it.
  */
 @media (max-width: 768px) {
-  .header { position: static; padding: 0; }
-  .nav { position: fixed; z-index: 10; bottom: calc(12px + env(safe-area-inset-bottom)); gap: 0; padding: 4px; background: color-mix(in srgb, var(--palette-card) 96%, transparent); }
-  .nav a { width: min(44px, calc((100vw - 26px) / 6)); height: 44px; padding: 0; }
+  .header { position: static; padding: 0; border: 0; &::before { display: none; } }
+  .nav {
+    position: fixed; z-index: 10; inset: auto 0 0; justify-content: space-around; gap: 0; padding: 0 8px env(safe-area-inset-bottom);
+    border-top: 3px solid; border-image: linear-gradient(90deg, #5E1620, #A52E36 50%, #FF806A) 1; background: #FFF; box-shadow: 0 -6px 20px #35101614;
+  }
+  .nav a { min-height: 56px; }
+  .header .nav a { color: var(--palette-text); &.active { color: var(--palette-accent); } }
+  .nav a::after { left: 10px; right: 10px; bottom: 8px; }
   .navIcon { display: inline-flex; }
   .navLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .header .contact { right: calc(16px + env(safe-area-inset-right)); bottom: calc(80px + env(safe-area-inset-bottom)); }
