@@ -58,6 +58,15 @@ export default async function Blog({
     })) || [];
 
   return (
+    <Column fillWidth horizontal="center" gap="l">
+      <Column fillWidth maxWidth="m" gap="16">
+        <Button className="to-color" data-border="rounded" href="/blog" weight="default" variant="tertiary" size="s" prefixIcon="chevronLeft">
+          Posts
+        </Button>
+        <div className="vivid-hero vivid-banner">
+          <Heading as="h1" variant="display-strong-s" wrap="pretty">{post.metadata.title}</Heading>
+        </div>
+      </Column>
     <Row fillWidth>
       <Row maxWidth={12} hide="m"/>
       <Row fillWidth horizontal="center">
@@ -77,12 +86,6 @@ export default async function Blog({
               image: `${baseURL}${person.avatar}`,
             }}
           />
-          <Button className="to-color" data-border="rounded" href="/blog" weight="default" variant="tertiary" size="s" prefixIcon="chevronLeft">
-            Posts
-          </Button>
-          <div className="vivid-hero vivid-banner">
-            <Heading as="h1" variant="display-strong-s">{post.metadata.title}</Heading>
-          </div>
           <Row gap="12" vertical="center">
             {avatars.length > 0 && <AvatarGroup size="s" avatars={avatars} />}
             <Text variant="body-default-s" onBackground="neutral-weak">
@@ -110,5 +113,6 @@ export default async function Blog({
       <HeadingNav fitHeight/>
     </Column>
     </Row>
+    </Column>
   );
 }

@@ -75,12 +75,12 @@ export default async function Project({
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Column maxWidth="xs" gap="16">
+      <Column fillWidth gap="16">
         <Button className="to-color" data-border="rounded" href="/work" variant="tertiary" weight="default" size="s" prefixIcon="chevronLeft">
           Projects
         </Button>
         <div className="vivid-hero vivid-banner">
-          <Heading as="h1" variant="display-strong-s">{post.metadata.title}</Heading>
+          <Heading as="h1" variant="display-strong-s" wrap="pretty">{post.metadata.title}</Heading>
         </div>
       </Column>
       {post.metadata.images.length > 0 && (

@@ -46,7 +46,7 @@
 .skillGroup p { font-size: 13px; color: var(--muted,var(--neutral-on-background-weak)); line-height: 1.9; margin: 24px 0 0; }
 .skillRow { display: flex; flex-wrap: wrap; gap: 22px; }
 .stackDetails .skillGroups { padding-bottom: 28px; }
-.projects { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; width: 100%; }
+.projects { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 20px; width: 100%; }
 .project h3 { font-size: 24px; line-height: 1.2; letter-spacing: -.04em; margin: 27px 0 18px; max-width: 340px; font-weight: 550; }
 .project p,.project li { font-size: 16px; line-height: 1.8; color: var(--muted,var(--neutral-on-background-weak)); }
 .project ul { margin: 12px 0 24px; padding-left: 16px; }
@@ -188,8 +188,7 @@
 
 .projects .caseStudy { margin-top: 24px; }
 
-/* Home page projects: image and tool icons, details on request */
-.compact { align-items: start; }
+/* Projects: image and tool icons, details on request */
 .more {
   margin-top: 22px;
   summary {

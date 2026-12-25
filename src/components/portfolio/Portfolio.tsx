@@ -9,22 +9,20 @@ import { HeroScene } from "./HeroScene";
 import { Skills, StackLogos } from "./Skills";
 import s from "./Portfolio.module.scss";
 
-/** compact: image and tool icons only, with the details behind "Read more" (home page) */
-export function ProjectCollection({ compact = false }: { compact?: boolean }) {
-  return <div className={`${s.projects} ${compact ? s.compact : ""}`}>{data.projects.map((project, i) => {
-    const details = <>
+/** Picture and tool icons only, with the details behind "Read more" (home and Work pages) */
+export function ProjectCollection() {
+  return <div className={s.projects}>{data.projects.map((project, i) => <article key={project.number} className={`${s.project} vivid vivid-lift vivid-reveal`}>
+    <Image className={s.cover} src={project.image} alt={`${project.title} | Project by ${person.name}`} width={1600} height={900} sizes="(max-width: 760px) 100vw, 560px" />
+    <StackLogos stack={project.stack} />
+    <details className={s.more}>
+      <summary><span className={s.closed}>Read more</span><span className={s.opened}>Show less</span><span className={s.srOnly}> about {project.title}</span></summary>
       <h3>{project.title}</h3>
       {i === 0 && <p>A centralized platform concept for development and production API environments. Traffic protection and rate-limiting integrations are planned.</p>}
       <ul>{project.points.map(point => <li key={point}>{point}</li>)}</ul>
       <div className={s.tags}>{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
       <Link className={`${s.caseStudy} vivid-pill to-white`} href={`/work/${project.caseStudy}`} aria-label={`Read case study: ${project.title}`}>Read case study <PiArrowRightBold aria-hidden="true" /></Link>
-    </>;
-    return <article key={project.number} className={`${s.project} vivid vivid-lift vivid-reveal`}>
-      <Image className={s.cover} src={project.image} alt={compact ? `${project.title} | Project by ${person.name}` : ""} width={1600} height={900} sizes="(max-width: 760px) 100vw, 560px" />
-      <StackLogos stack={project.stack} />
-      {compact ? <details className={s.more}><summary><span className={s.closed}>Read more</span><span className={s.opened}>Show less</span><span className={s.srOnly}> about {project.title}</span></summary>{details}</details> : details}
-    </article>;
-  })}</div>;
+    </details>
+  </article>)}</div>;
 }
 export default function Portfolio() {
   return <main className={s.portfolio}>
@@ -39,7 +37,7 @@ export default function Portfolio() {
       <HeroScene />
     </section>
     <section className={s.section} id="expertise"><div className={s.sectionHeading}><div><p className={s.eyebrow}>THE TOOLKIT</p><h2>Powerful tools.<br /><span>Purposeful engineering.</span></h2></div><p>From the first commit to production.<br />A connected stack for secure, scalable systems.</p></div><Skills compact /><details className={s.stackDetails}><summary>Explore the complete technology stack <span>+</span></summary><Skills /></details></section>
-    <section className={s.section} id="work"><div className={s.sectionHeading}><div><p className={s.eyebrow}>SELECTED WORK & ENGINEERING</p><h2>Complex systems.<br /><span>Considered solutions.</span></h2></div><Link className={s.textLink} href="/work">More case studies <FiArrowUpRight /></Link></div><ProjectCollection compact /></section>
+    <section className={s.section} id="work"><div className={s.sectionHeading}><div><p className={s.eyebrow}>SELECTED WORK & ENGINEERING</p><h2>Complex systems.<br /><span>Considered solutions.</span></h2></div><Link className={s.textLink} href="/work">More case studies <FiArrowUpRight /></Link></div><ProjectCollection /></section>
     <section className={`${s.section} ${s.architecture}`}><p className={s.eyebrow}>THE ENGINEERING APPROACH</p><h2>Security isn’t a step.<br /><span>It’s part of the system.</span></h2><p>A secure, automated, and observable delivery workflow, from source control to incident response.</p><div className={s.flow}>{([
       [PiCodeBold, "Source & build", "GitHub / Bitbucket → Jenkins", "CI/CD pipeline automation"],
       [PiShieldCheckFill, "Verify & protect", "Snyk · Trivy · SonarQube", "Scan code & dependencies → Docker build → Amazon ECR"],

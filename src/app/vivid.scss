@@ -111,6 +111,7 @@ body::before { background: radial-gradient(ellipse at 95% 5%,var(--glow-a),trans
 body { -webkit-font-smoothing: antialiased; }
 button,input,textarea,select { font-family: var(--font-primary),sans-serif; }
 h1,h2 { text-wrap: balance; }
+.vivid-banner.vivid-banner h1 { font-size: clamp(26px, 3.4vw, 40px); line-height: 1.2; }
 p { text-wrap: pretty; }
 .vivid-text,.signature { background-size: 180% 100%; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
