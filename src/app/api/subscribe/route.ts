@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
-import { mailReady, sendConfirmation } from "@/lib/mail";
+import { mailReady, sendAlready, sendConfirmation } from "@/lib/mail";
 import { cleanEmail, cleanName, reserveConfirmation } from "@/lib/subscribers";
 import { indiaDate } from "@/lib/today";
 
 export const maxDuration = 30;
 
 const reply = (message: string, status = 200) => NextResponse.json({ message }, { status });
-// Same answer for new and existing addresses, so the form does not reveal who is subscribed
-const DONE = "Please check your inbox and confirm. Look in Spam too. If you have already confirmed, you are all set.";
+// Same answer for new and existing addresses, so the form does not reveal who is subscribed. The email tells them
+const DONE = "We have sent you an email. Open it to finish. Look in Spam too.";
 
 export async function POST(request: Request) {
   if (request.headers.get("sec-fetch-site") === "cross-site") return reply("Please use the form on the site.", 403);
@@ -20,13 +20,13 @@ export async function POST(request: Request) {
   try {
     const place = await reserveConfirmation(email, indiaDate());
     if (place.state === "full") return reply("No more sign-ups are possible today. Please try again tomorrow.", 503);
-    if (place.state === "send") {
-      try {
-        await sendConfirmation({ email, name: cleanName(body.name) });
-      } catch (error) {
-        await place.cancel();
-        throw error;
-      }
+    if (place.state === "enough") return reply("This address already got several emails today. Please look in Spam, or try again tomorrow.", 429);
+    try {
+      const reader = { email, name: cleanName(body.name) };
+      await (place.subscribed ? sendAlready(reader) : sendConfirmation(reader));
+    } catch (error) {
+      await place.cancel();
+      throw error;
     }
     return reply(DONE);
   } catch (error) {

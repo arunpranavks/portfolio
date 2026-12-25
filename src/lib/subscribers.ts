@@ -10,6 +10,7 @@ const SENT = "daily-sent/";
 /** Gmail is not a bulk mail service, and all emails must go out within one minute */
 export const MAX_SUBSCRIBERS = 100;
 const MAX_CONFIRMATIONS_A_DAY = 40;
+const MAX_PER_ADDRESS_A_DAY = 3;
 
 const key = (use: string) => {
   const secret = process.env.ARENA_SECRET;
@@ -80,9 +81,19 @@ async function files(prefix: string) {
 
 const save = (name: string) => put(name, "1", { access: "public", contentType: "text/plain" });
 
-export async function listSubscribers(): Promise<Subscriber[]> {
-  const people = (await files(FOLDER)).map(({ pathname }) => toSubscriber(open(pathname.split("~")[1]?.replace(/\.txt$/, "") ?? "")));
-  return [...new Map(people.filter((person) => person !== null).map((person) => [person.email, person])).values()];
+/** Newest first. `since` is the moment the person confirmed */
+export async function listSubscribers(): Promise<(Subscriber & { since: string })[]> {
+  const people = (await files(FOLDER)).flatMap(({ pathname, uploadedAt }) => {
+    const person = toSubscriber(open(pathname.split("~")[1]?.replace(/\.txt$/, "") ?? ""));
+    return person ? [{ ...person, since: new Date(uploadedAt).toISOString() }] : [];
+  });
+  return [...new Map(people.map((person) => [person.email, person])).values()].sort((a, b) => b.since.localeCompare(a.since));
+}
+
+/** The date (YYYY-MM-DD) of the last daily send, or null */
+export async function lastDay() {
+  const dates = (await files(SENT)).map(({ pathname }) => pathname.slice(SENT.length, SENT.length + 10));
+  return dates.sort().at(-1) ?? null;
 }
 
 /** "full" when there is no room. Adding the same address twice changes nothing. */
@@ -94,23 +105,25 @@ export async function addSubscriber({ email, name }: Subscriber): Promise<"added
   return "added";
 }
 
+/** False when the address was not on the list */
 export async function removeSubscriber(email: string) {
   const mine = await files(`${FOLDER}${idOf(email)}~`);
   if (mine.length) await del(mine.map((file) => file.url));
+  return mine.length > 0;
 }
 
 /**
- * Whether a confirmation email may go out now. Each address gets one a day at most,
- * so the form cannot be used to flood somebody's inbox.
+ * Whether an answer to the form may go out now. Each address gets a few a day at most,
+ * so the form cannot be used to flood somebody's inbox. `subscribed` people get a short "you are on the list".
  */
 export async function reserveConfirmation(email: string, date: string) {
   const [today, subscribers] = await Promise.all([files(`${PENDING}${date}/`), files(FOLDER)]);
-  if (subscribers.some((file) => file.pathname.startsWith(`${FOLDER}${idOf(email)}~`))) return { state: "known" as const };
-  if (subscribers.length >= MAX_SUBSCRIBERS || today.length >= MAX_CONFIRMATIONS_A_DAY) return { state: "full" as const };
-  const name = `${PENDING}${date}/${idOf(email)}.txt`;
-  if (today.some((file) => file.pathname === name)) return { state: "known" as const };
-  const { url } = await save(name);
-  return { state: "send" as const, cancel: () => del(url).catch(() => {}) };
+  const subscribed = subscribers.some((file) => file.pathname.startsWith(`${FOLDER}${idOf(email)}~`));
+  const before = today.filter((file) => file.pathname.startsWith(`${PENDING}${date}/${idOf(email)}`)).length;
+  if (before >= MAX_PER_ADDRESS_A_DAY) return { state: "enough" as const };
+  if ((!subscribed && subscribers.length >= MAX_SUBSCRIBERS) || today.length >= MAX_CONFIRMATIONS_A_DAY) return { state: "full" as const };
+  const { url } = await save(`${PENDING}${date}/${idOf(email)}-${before + 1}.txt`);
+  return { state: "send" as const, subscribed, cancel: () => del(url).catch(() => {}) };
 }
 
 /** False if this day's email already went out, so nobody gets it twice */

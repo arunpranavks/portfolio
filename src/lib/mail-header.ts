@@ -3,6 +3,7 @@ export const headerTitles = {
   wish: "A Note for Today",
   quote: "A Note for Today",
   confirm: "Confirm your subscription",
+  already: "You are already subscribed",
 } as const;
 
 export type Header = keyof typeof headerTitles;

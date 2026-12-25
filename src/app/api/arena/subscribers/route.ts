@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAdmin } from "@/lib/arena";
 import { mailReady, sendDaily, sender } from "@/lib/mail";
-import { MAX_SUBSCRIBERS, listSubscribers } from "@/lib/subscribers";
+import { MAX_SUBSCRIBERS, lastDay, listSubscribers } from "@/lib/subscribers";
 import { indiaDate } from "@/lib/today";
 
 export const dynamic = "force-dynamic";
@@ -10,8 +10,11 @@ const fail = (error: string, status: number) => NextResponse.json({ error }, { s
 
 export async function GET() {
   if (!(await isAdmin())) return fail("Your sign-in ended. Sign in again.", 401);
-  const count = await listSubscribers().then((all) => all.length, () => null);
-  return NextResponse.json({ count, max: MAX_SUBSCRIBERS, ready: mailReady(), schedule: !!process.env.CRON_SECRET });
+  const [people, last] = await Promise.all([listSubscribers(), lastDay()]).catch(() => [null, null]);
+  return NextResponse.json(
+    { people, last, max: MAX_SUBSCRIBERS, ready: mailReady(), schedule: !!process.env.CRON_SECRET },
+    { headers: { "Cache-Control": "private, no-store" } }, // Real addresses
+  );
 }
 
 /** Sends today's email to the site owner only */

@@ -49,6 +49,29 @@ const hello = (person: Subscriber) => `<p style="margin:0 0 16px;font-size:16px;
 
 const site = baseURL.replace("https://", "");
 
+/** For someone who fills in the form again. Without this they would wait for an email that never comes */
+export async function sendAlready(reader: Subscriber) {
+  const leave = `${baseURL}/subscribe/leave?t=${makeToken(reader, "leave")}`;
+  const transport = connect();
+  try {
+    await transport.sendMail({
+      from: { name: person.name, address: sender() },
+      to: { name: "", address: reader.email },
+      subject: "You are already subscribed",
+      text: `Hello,\n\nThis address is already on the list for the daily note from ${person.name}. There is nothing more to do. The next note arrives in the morning, India time.\n\nRegards,\n${person.name}\n${baseURL}\n\nUnsubscribe: ${leave}`,
+      html: page({
+        header: "kind=already",
+        alt: headerTitles.already,
+        preview: "There is nothing more to do.",
+        body: `<p style="margin:0 0 16px;font-size:16px;line-height:1.6;">Hello,</p><p style="margin:0;font-size:16px;line-height:1.6;">This address is already on the list for my daily note. There is nothing more to do. The next note arrives in the morning, India time.</p>${signature}`,
+        footer: `Somebody entered this address at ${link(baseURL, site)}.<br>${link(leave, "Unsubscribe")}`,
+      }),
+    });
+  } finally {
+    transport.close();
+  }
+}
+
 /** Leaves the name out: anyone can type any name next to somebody else's address */
 export async function sendConfirmation(reader: Subscriber) {
   const { email } = reader;

@@ -11,8 +11,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ act
     const person = readToken(new URL(request.url).searchParams.get("t"), action);
     if (!person) return reply(action === "confirm" ? "This link has expired. Please subscribe again." : "This link is not valid.", 400);
     if (action === "leave") {
-      await removeSubscriber(person.email);
-      return reply("You will not get any more daily notes.");
+      const removed = await removeSubscriber(person.email);
+      return reply(removed ? "You will not get any more daily notes." : "This address was not on the list, so there was nothing to remove.");
     }
     if ((await addSubscriber(person)) === "full") return reply("The list is full right now. Please try again later.", 503);
     return reply("Thank you! Your first daily note arrives in the morning, India time.");
