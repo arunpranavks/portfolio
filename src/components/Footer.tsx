@@ -1,7 +1,5 @@
 import { Flex, IconButton, SmartLink, Text } from "@/once-ui/components";
 import { person, social } from "@/app/resources/content";
-import { ThemeToggle } from "./ThemeToggle";
-import { display } from "@/app/resources";
 import styles from "./Footer.module.scss";
 
 export const Footer = () => {
@@ -53,14 +51,10 @@ export const Footer = () => {
                 />
               ),
           )}
-          {display.themeSwitcher && (
-            <Flex show="s">
-              <ThemeToggle />
-            </Flex>
-          )}
         </Flex>
       </Flex>
-      <Flex height="80" show="s"></Flex>
+      {/* Room for the bottom menu and the WhatsApp button */}
+      <Flex height="160" show="s"></Flex>
     </Flex>
   );
 };
