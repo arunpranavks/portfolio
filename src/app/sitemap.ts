@@ -12,7 +12,10 @@ export default async function sitemap() {
     lastModified: post.metadata.publishedAt,
   }));
 
-  const activeRoutes = Object.keys(routesConfig).filter((route) => routesConfig[route as keyof typeof routesConfig]);
+  // The admin page is reachable but must not be advertised to search engines
+  const activeRoutes = Object.keys(routesConfig).filter(
+    (route) => route !== "/arena" && routesConfig[route as keyof typeof routesConfig],
+  );
 
   const routes = activeRoutes.map((route) => ({
     url: `https://${baseURL}${route !== "/" ? route : ""}`,

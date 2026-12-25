@@ -7,6 +7,7 @@ const routes = {
   "/work": true,
   "/blog": true,
   "/gallery": true,
+  "/arena": true,
 };
 
 // Enable password protection on selected routes

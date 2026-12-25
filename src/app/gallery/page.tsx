@@ -1,8 +1,11 @@
+import Achievements from "@/components/gallery/Achievements";
 import { Flex } from "@/once-ui/components";
 import MasonryGrid from "@/components/gallery/MasonryGrid";
 import { baseURL } from "@/app/resources";
 import { gallery, person } from "@/app/resources/content";
 import { Meta, Schema } from "@/once-ui/modules";
+
+export const revalidate = 60;
 
 export async function generateMetadata() {
   return Meta.generate({
@@ -16,7 +19,7 @@ export async function generateMetadata() {
 
 export default function Gallery() {
   return (
-    <Flex maxWidth="l">
+    <Flex maxWidth="l" direction="column" gap="24">
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -30,6 +33,7 @@ export default function Gallery() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
+      <Achievements />
       <MasonryGrid />
     </Flex>
   );
