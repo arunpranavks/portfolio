@@ -1,0 +1,14 @@
+name: Festival dates reminder
+on:
+  schedule:
+    - cron: "30 3 1 12 *" # 1 December, 9:00 AM IST
+  workflow_dispatch:
+permissions:
+  issues: write
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh issue create --repo "$GITHUB_REPOSITORY" --title "Check next year's festival dates" --body "Most dates update from the holiday calendar. Add any Tamil Nadu dates that differ to 'moving' in src/components/festivals.ts, using the official holiday list."
+        env:
+          GH_TOKEN: ${{ github.token }}

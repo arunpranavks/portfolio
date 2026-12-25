@@ -1,40 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-
-// Fixed dates repeat every year (MM-DD). Moving dates need a new entry each year.
-const fixed: Record<string, string> = {
-  "01-01": "newyear", "01-26": "republic", "04-14": "puthandu", "08-15": "independence", "12-25": "christmas",
-};
-// 2027, Tamil Nadu holiday list
-const moving: Record<string, string> = {
-  "2027-01-15": "pongal", "2027-03-10": "eid", "2027-09-04": "vinayagar", "2027-10-08": "ayudha", "2027-10-28": "diwali",
-};
-
-const wishes = {
-  christmas: ["Merry Christmas", "Wishing you peace, joy and a warm celebration.", "#0B3D2E", "tree"],
-  newyear: ["Happy New Year", "Wishing you a healthy and successful year.", "#141B3D", "spark"],
-  pongal: ["Happy Pongal", "May your home overflow with joy and plenty.", "#5A2E0E", "pot"],
-  republic: ["Happy Republic Day", "Proud to celebrate our Constitution.", "#0F2557", "flag"],
-  eid: ["Eid Mubarak", "Wishing you and your family peace and happiness.", "#0C3B3B", "moon"],
-  puthandu: ["Happy Tamil New Year", "இனிய புத்தாண்டு நல்வாழ்த்துகள்", "#3B1F4A", "spark"],
-  independence: ["Happy Independence Day", "Jai Hind!", "#0F2557", "flag"],
-  vinayagar: ["Happy Vinayagar Chaturthi", "Wishing you wisdom and new beginnings.", "#4A1D1D", "lamp"],
-  ayudha: ["Happy Ayudha Pooja", "Here’s to the tools that help us build.", "#3D2A08", "lamp"],
-  diwali: ["Happy Diwali", "May your days be bright and safe.", "#2A1045", "lamp"],
-} as const;
-type Key = keyof typeof wishes;
+import { fixed, isKey, moving, observances, weekdayGreeting, wishes, type Key, type Picture } from "./festivals";
 
 const star = (x: number, y: number, s = 1) => (
   <path key={`${x}-${y}`} transform={`translate(${x} ${y}) scale(${s})`} fill="#FFD66B" d="M0-10 3-3 10 0 3 3 0 10-3 3-10 0-3-3Z" />
 );
 
-const art = {
+const art: Record<Picture, React.ReactNode> = {
   tree: <><path fill="#2FA36B" d="M160 30 205 85h-20l35 45H100l35-45h-20Z" /><rect x="150" y="130" width="20" height="18" fill="#8A5A3B" />{star(160, 28, 1.4)}<circle cx="145" cy="98" r="6" fill="#F25F5C" /><circle cx="180" cy="115" r="6" fill="#FFD66B" /></>,
   lamp: <><path fill="#C8642D" d="M100 110h120q-10 35-60 35t-60-35Z" /><path className="flame" fill="#FFC13B" d="M160 45q30 35 0 62-30-27 0-62Z" /></>,
   pot: <><path fill="#B5562B" d="M110 70h100l-8 12q25 25 8 50-20 18-50 18t-50-18q-17-25 8-50Z" /><path fill="#FFF6E5" d="M112 70q8-25 28-12 18-28 40 0 22-10 28 12Z" /></>,
   flag: <><rect x="105" y="30" width="4" height="120" fill="#ddd" /><rect x="109" y="35" width="105" height="22" fill="#FF9933" /><rect x="109" y="57" width="105" height="22" fill="#fff" /><rect x="109" y="79" width="105" height="22" fill="#138808" /><circle cx="161" cy="68" r="8" fill="none" stroke="#000080" strokeWidth="2" /></>,
   moon: <><path fill="#FFD66B" d="M175 35a60 60 0 1 0 35 100 50 50 0 0 1-35-100Z" />{star(215, 70, 1.2)}</>,
+  globe: <><circle cx="160" cy="90" r="52" fill="#3B82C4" /><path fill="#5CC08B" d="M125 62q22-20 42-8 4 16-14 20-4 18-20 14-16-8-8-26ZM172 92q22-8 32 6-4 26-26 34-14-20-6-40Z" /></>,
+  book: <><path fill="#FFF6E5" d="M160 60q-28-18-62-8v72q34-10 62 8 28-18 62-8V52q-34-10-62 8Z" /><path fill="none" stroke="#C8642D" strokeWidth="4" d="M160 60v72" /></>,
+  shield: <><path fill="#3FB6A8" d="M160 32q24 16 50 16 0 66-50 92-50-26-50-92 26 0 50-16Z" /><path fill="none" stroke="#fff" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" d="m138 86 16 16 30-34" /></>,
+  heart: <path fill="#F2789F" d="M160 138q-58-38-58-70 2-30 30-30 20 0 28 20 8-20 28-20 28 0 30 30 0 32-58 70Z" />,
   spark: <>{star(160, 80, 4)}{star(90, 50, 1.6)}{star(235, 120, 2)}</>,
 };
 
@@ -43,15 +25,41 @@ export function Festival() {
   const [key, setKey] = useState<Key | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
     const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+    // Preview with ?festival=kalam, ?festival=d09-15 or ?festival=d2028-10-17
     const preview = new URLSearchParams(location.search).get("festival");
-    const found = preview ?? moving[today] ?? fixed[today.slice(5)];
-    if (!found || !Object.hasOwn(wishes, found)) return;
-    try {
-      if (!preview && localStorage.getItem("festival") === today) return;
-      localStorage.setItem("festival", today);
-    } catch {}
-    setKey(found as Key);
+    const previewDate = preview?.match(/^d(\d{4}-)?(\d{2}-\d{2})$/);
+
+    const greetingFor = async (date: string) => {
+      const day = date.slice(5);
+      const known = moving[date] ?? fixed[day];
+      if (known) return known;
+      const { key: calendar }: { key?: unknown } = await fetch(`/api/today?date=${date}`)
+        .then((res) => (res.ok ? res.json() : {}))
+        .catch(() => ({}));
+      return isKey(calendar) ? calendar : (weekdayGreeting(date) ?? observances[day]);
+    };
+
+    const run = async () => {
+      if (preview && !previewDate) return isKey(preview) ? preview : undefined;
+      if (previewDate) return greetingFor(`${previewDate[1] ?? `${today.slice(0, 4)}-`}${previewDate[2]}`);
+      try {
+        if (localStorage.getItem("festival") === today) return;
+      } catch {}
+      return greetingFor(today);
+    };
+
+    run().then((found) => {
+      if (cancelled || !found) return;
+      if (!preview) {
+        try {
+          localStorage.setItem("festival", today);
+        } catch {}
+      }
+      setKey(found);
+    });
+    return () => { cancelled = true; };
   }, []);
 
   useEffect(() => { if (key) ref.current?.showModal(); }, [key]);
