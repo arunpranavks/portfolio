@@ -16,6 +16,7 @@ import TableOfContents from "@/components/about/TableOfContents";
 import styles from "@/components/about/about.module.scss";
 import { person, about, social } from "@/app/resources/content";
 import React from "react";
+import { PiBriefcaseFill, PiCertificateFill, PiCompassFill, PiGraduationCapFill } from "react-icons/pi";
 import { Meta, Schema } from "@/once-ui/modules";
 
 export async function generateMetadata() {
@@ -27,6 +28,8 @@ export async function generateMetadata() {
     path: about.path,
   });
 }
+
+const tones = ["violet", "teal", "rose", "blue", "orange", "pink"];
 
 export default function About() {
   const structure = [
@@ -182,23 +185,21 @@ export default function About() {
           {about.work.display && (
             <>
               <Heading as="h2" id={about.work.title} variant="display-strong-s" marginBottom="m">
-                {about.work.title}
+                <span className="vivid-text">{about.work.title}</span>
               </Heading>
               <Column fillWidth gap="l" marginBottom="40">
                 {about.work.experiences.map((experience, index) => (
-                  <Column key={`${experience.company}-${experience.role}-${index}`} fillWidth>
-                    <Flex fillWidth wrap gap="4" horizontal="space-between" vertical="end" marginBottom="4">
-                      <Text id={`${experience.company} ${experience.role}`} variant="heading-strong-l">
-                        {experience.company}
-                      </Text>
-                      <Text variant="heading-default-xs" onBackground="neutral-weak">
-                        {experience.timeframe}
-                      </Text>
-                    </Flex>
-                    <Text variant="body-default-s" onBackground="brand-weak" marginBottom="m">
-                      {experience.role}
-                    </Text>
-                    <Column as="ul" gap="16">
+                  <article key={`${experience.company}-${experience.role}-${index}`} data-tone={tones[index % tones.length]} className={`${styles.job} vivid-panel vivid-reveal`}>
+                    <div className={`${styles.jobTop} vivid`}>
+                      <PiBriefcaseFill className="vivid-art" aria-hidden="true" />
+                      <span className="vivid-tile" aria-hidden="true"><PiBriefcaseFill /></span>
+                      <div>
+                        <h3 id={`${experience.company} ${experience.role}`}>{experience.role}</h3>
+                        <p>{experience.company}</p>
+                        <span className="vivid-pill">{experience.timeframe}</span>
+                      </div>
+                    </div>
+                    <Column as="ul" gap="16" className={styles.jobList}>
                       {experience.achievements.map((achievement: JSX.Element, index: number) => (
                         <Text
                           as="li"
@@ -235,7 +236,7 @@ export default function About() {
                         ))}
                       </Flex>
                     )}
-                  </Column>
+                  </article>
                 ))}
               </Column>
             </>
@@ -244,42 +245,38 @@ export default function About() {
           {about.studies.display && (
             <>
               <Heading as="h2" id={about.studies.title} variant="display-strong-s" marginBottom="m">
-                {about.studies.title}
+                <span className="vivid-text">{about.studies.title}</span>
               </Heading>
               <Column fillWidth gap="l" marginBottom="40">
                 {about.studies.institutions.map((institution, index) => (
-                  <Column key={`${institution.name}-${index}`} fillWidth gap="4">
-                    <Text id={institution.name} variant="heading-strong-l">
-                      {institution.name}
-                    </Text>
-                    <Text variant="heading-default-xs" onBackground="neutral-weak">
-                      {institution.description}
-                    </Text>
-                  </Column>
+                  <div key={`${institution.name}-${index}`} data-tone={index % 2 ? "blue" : "pink"} className={`${styles.card} vivid vivid-lift vivid-reveal`}>
+                    <PiGraduationCapFill className="vivid-art" aria-hidden="true" />
+                    <span className="vivid-tile" aria-hidden="true"><PiGraduationCapFill /></span>
+                    <h3 id={institution.name}>{institution.name}</h3>
+                    <p>{institution.description}</p>
+                  </div>
                 ))}
               </Column>
             </>
           )}
 
-          {[about.certifications, about.exploring]
+          {[{ ...about.certifications, icon: PiCertificateFill }, { ...about.exploring, icon: PiCompassFill }]
             .filter((section) => section.display)
-            .map((section) => (
+            .map(({ icon: SectionIcon, ...section }) => (
               <React.Fragment key={section.title}>
                 <Heading as="h2" id={section.title} variant="display-strong-s" marginBottom="m">
-                  {section.title}
+                  <span className="vivid-text">{section.title}</span>
                 </Heading>
-                <Column fillWidth gap="l" marginBottom="40">
-                  {section.items.map((item) => (
-                    <Column key={item.title} fillWidth gap="4">
-                      <Text id={item.title} variant="heading-strong-l">
-                        {item.title}
-                      </Text>
-                      <Text variant="body-default-m" onBackground="neutral-weak">
-                        {item.description}
-                      </Text>
-                    </Column>
+                <div className={styles.cards}>
+                  {section.items.map((item, index) => (
+                    <div key={item.title} data-tone={tones[index % tones.length]} className={`${styles.card} vivid vivid-lift vivid-reveal`}>
+                      <SectionIcon className="vivid-art" aria-hidden="true" />
+                      <span className="vivid-tile" aria-hidden="true"><SectionIcon /></span>
+                      <h3 id={item.title}>{item.title}</h3>
+                      {item.description && <p>{item.description}</p>}
+                    </div>
                   ))}
-                </Column>
+                </div>
               </React.Fragment>
             ))}
 
@@ -291,7 +288,7 @@ export default function About() {
                 variant="display-strong-s"
                 marginBottom="40"
               >
-                {about.technical.title}
+                <span className="vivid-text">{about.technical.title}</span>
               </Heading>
               <Column fillWidth gap="l">
                 <Skills />

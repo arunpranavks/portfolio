@@ -74,7 +74,7 @@ export function Festival() {
         if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dismiss();
       }}
     >
-      <div className={styles.surface}>
+      <div className={`${styles.surface} vivid-hero`}>
         <header className={styles.header}>
           <button className={styles.close} type="button" aria-label="Dismiss greeting" onClick={dismiss}><FiX aria-hidden="true" /></button>
         </header>

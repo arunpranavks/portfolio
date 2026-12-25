@@ -79,7 +79,9 @@ export default async function Project({
         <Button data-border="rounded" href="/work" variant="tertiary" weight="default" size="s" prefixIcon="chevronLeft">
           Projects
         </Button>
-        <Heading variant="display-strong-s">{post.metadata.title}</Heading>
+        <div className="vivid-hero vivid-banner">
+          <Heading as="h1" variant="display-strong-s">{post.metadata.title}</Heading>
+        </div>
       </Column>
       {post.metadata.images.length > 0 && (
         <SmartImage

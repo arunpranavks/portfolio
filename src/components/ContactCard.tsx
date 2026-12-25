@@ -1,4 +1,5 @@
-import { Button, Column, Heading, Text } from "@/once-ui/components";
+import { PiEnvelopeSimpleFill } from "react-icons/pi";
+import { Column, Heading, Text } from "@/once-ui/components";
 import { contact, person } from "@/app/resources/content";
 
 export const ContactCard = () => (
@@ -6,13 +7,12 @@ export const ContactCard = () => (
     as="section"
     fillWidth
     padding="xl"
-    radius="l"
+    style={{ borderRadius: 28 }}
     marginBottom="m"
     gap="16"
     horizontal="center"
     align="center"
-    background="surface"
-    border="neutral-alpha-weak"
+    className="vivid-hero vivid-reveal"
   >
     <Heading as="h2" variant="display-strong-xs">
       {contact.title}
@@ -20,8 +20,8 @@ export const ContactCard = () => (
     <Text wrap="balance" onBackground="neutral-weak">
       {contact.description}
     </Text>
-    <Button href={`mailto:${person.email}`} prefixIcon="email" size="l">
-      {contact.button}
-    </Button>
+    <a className="vivid-button" href={`mailto:${person.email}`}>
+      <PiEnvelopeSimpleFill aria-hidden="true" size={20} /> {contact.button}
+    </a>
   </Column>
 );

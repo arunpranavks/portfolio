@@ -31,11 +31,11 @@ export default function Work() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Heading as="h1" variant="display-strong-s" marginBottom="l" paddingX="l">
-        {work.heading}
+      <Heading as="h1" variant="display-strong-s" marginBottom="l">
+        <span className="vivid-text">{work.heading}</span>
       </Heading>
       <ProjectCollection />
-      <Heading as="h2" variant="display-strong-xs" marginTop="xl" marginBottom="l">More case studies</Heading>
+      <Heading as="h2" variant="display-strong-xs" marginTop="xl" marginBottom="l"><span className="vivid-text">More case studies</span></Heading>
       <Projects />
     </Column>
   );

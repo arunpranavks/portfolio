@@ -6,6 +6,7 @@ import classNames from "classnames";
 import { Playfair_Display } from "next/font/google";
 import "@/components/signature.css";
 import "@/app/touch.scss";
+import "@/app/vivid.scss";
 
 import { Footer, Header, RouteGuard } from "@/components";
 import { about, baseURL, effects, style, font, home, person, social } from "@/app/resources";

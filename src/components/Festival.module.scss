@@ -5,18 +5,20 @@
   margin: auto;
   padding: 0;
   overflow: auto;
-  color: var(--palette-text);
-  background: var(--palette-card);
-  border: 1px solid var(--palette-border);
+  color: #FFF;
+  background: #1E1B4B;
+  border: 1px solid #FFFFFF33;
   border-radius: 24px;
   font-family: var(--font-primary), sans-serif;
   box-shadow: 0 32px 100px #0008, inset 0 1px 0 var(--emerald-highlight);
 
   &::backdrop { background: #020b08a6; backdrop-filter: blur(6px); }
   button { font: inherit; cursor: pointer; }
-  button:focus-visible { outline: 2px solid var(--palette-accent); outline-offset: 4px; }
+  button:focus-visible { outline: 2px solid #FFF; outline-offset: 4px; }
 }
-.surface { position: relative; isolation: isolate; background: radial-gradient(ellipse at 95% 30%, var(--emerald-glow), transparent 65%), var(--emerald-gloss); }
+/* Same banner as the pages; the light band and rings pick up its colours */
+.dialog .surface { border: 0; background: radial-gradient(circle at 92% 12%, #DB2777B3, transparent 48%), radial-gradient(circle at 55% 115%, #0891B2B3, transparent 50%), linear-gradient(120deg, #1E1B4B, #4C1D95); }
+.surface { --emerald-300: #F9A8D4; --emerald-edge: #F9A8D466; --emerald-glow: #DB277766; --emerald-highlight: #FFFFFF66; }
 .surface::before { content: ''; position: absolute; inset: 0 12% auto; height: 1px; background: linear-gradient(90deg,transparent,var(--emerald-300),transparent); }
 .header { display: flex; align-items: center; justify-content: flex-end; padding: 16px 16px 0; }
 .close { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; padding: 0; border: 1px solid transparent; border-radius: 50%; color: var(--palette-secondary); background: transparent; }

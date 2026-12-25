@@ -1,6 +1,7 @@
 "use client";
 
-import { Column, Flex, Heading, SmartImage, SmartLink, Tag, Text } from '@/once-ui/components';
+import { Column, Flex, Heading, SmartImage, SmartLink, Text } from '@/once-ui/components';
+import { PiArticleFill } from 'react-icons/pi';
 import styles from './Posts.module.scss';
 import { formatDate } from '@/app/utils/formatDate';
 
@@ -15,15 +16,15 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
         <SmartLink
             fillWidth
             unstyled
-            style={{ borderRadius: 'var(--radius-l)' }}
+            style={{ borderRadius: 28 }}
             key={post.slug}
             href={`/blog/${post.slug}`}>
             <Flex
                 position="relative"
                 transition="micro-medium"
                 direction={direction}
-                radius="l"
-                className={styles.hover}
+                data-tone={thumbnail && direction === "column" ? "violet" : "teal"}
+                className={`${styles.card} vivid vivid-lift vivid-reveal`}
                 mobileDirection="column"
                 fillWidth>
                 {post.metadata.image && thumbnail && (
@@ -39,6 +40,7 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
                         aspectRatio="16 / 9"
                     />
                 )}
+                <PiArticleFill className="vivid-art" aria-hidden="true" />
                 <Column
                     position="relative"
                     fillWidth gap="4"
@@ -56,10 +58,7 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
                         {formatDate(post.metadata.publishedAt, false)}
                     </Text>
                     { post.metadata.tag &&
-                        <Tag
-                            className="mt-12"
-                            label={post.metadata.tag}
-                            variant="neutral" />
+                        <span className="vivid-pill mt-12">{post.metadata.tag}</span>
                     }
                 </Column>
             </Flex>

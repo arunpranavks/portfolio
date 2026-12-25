@@ -1,6 +1,6 @@
 import { getPosts } from "@/app/utils/utils";
-import { Column } from "@/once-ui/components";
 import { ProjectCard } from "@/components";
+import styles from "./Projects.module.scss";
 
 interface ProjectsProps {
   range?: [number, number?];
@@ -22,10 +22,10 @@ export function Projects({ range }: ProjectsProps) {
     : sortedProjects;
 
   return (
-    <Column fillWidth gap="xl" marginBottom="40" paddingX="l">
+    <div className={styles.grid}>
       {displayedProjects.map((post, index) => (
         <ProjectCard
-          priority={index < 2}
+          index={index}
           key={post.slug}
           href={`/work/${post.slug}`}
           images={post.metadata.images}
@@ -37,6 +37,6 @@ export function Projects({ range }: ProjectsProps) {
           linkLabel={post.metadata.linkLabel}
         />
       ))}
-    </Column>
+    </div>
   );
 }

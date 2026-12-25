@@ -34,7 +34,7 @@ export default function Gallery() {
         }}
       />
       <Heading as="h1" variant="display-strong-s">
-        {gallery.heading}
+        <span className="vivid-text">{gallery.heading}</span>
       </Heading>
       <Achievements />
       <MasonryGrid />

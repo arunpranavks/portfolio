@@ -39,3 +39,15 @@
         justify-content: flex-start;
     }
 }
+
+/* Colourful cards */
+.job { width: 100%; overflow: hidden; }
+.jobTop { display: flex; align-items: flex-start; gap: 16px; padding: 24px; }
+.jobTop h3, .card h3 { margin: 0; font-size: 20px; line-height: 1.3; letter-spacing: -.02em; font-weight: 650; text-wrap: balance; }
+.jobTop p, .card p { margin: 6px 0 12px; font-size: 15px; line-height: 1.6; }
+.jobList.jobList { padding: 24px 24px 28px 42px; margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 14px; width: 100%; margin-bottom: 40px; }
+.card { width: 100%; padding: 22px; border-radius: 24px; }
+.card h3 { margin-top: 14px; }
+.cards .card h3 { font-size: 17px; }
+.card p { margin-bottom: 0; }

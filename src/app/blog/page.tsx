@@ -32,7 +32,7 @@ export default function Blog() {
         }}
       />
       <Heading as="h1" marginBottom="l" variant="display-strong-s">
-        {blog.heading}
+        <span className="vivid-text">{blog.heading}</span>
       </Heading>
       <Column
 				fillWidth flex={1}>

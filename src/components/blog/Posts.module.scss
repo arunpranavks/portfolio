@@ -1,12 +1,2 @@
-.hover {
-    border: 1px solid var(--static-transparent);
-
-    &:hover {
-        border: 1px solid var(--neutral-alpha-medium);
-    }
-}
-
-.image {
-    transition: var(--transition-micro-medium);
-    transform: scale(1);
-}
+.card { padding: 12px; border-radius: 28px; }
+.image { border-radius: 20px; }
