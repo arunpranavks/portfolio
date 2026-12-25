@@ -2,12 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { FiX } from "react-icons/fi";
+import { headerTitles, longDate } from "@/lib/mail-header";
+import { Arrows } from "./Arrows";
 import { fixed, isKey, moving, wishFor, wishes, type Wish } from "./festivals";
+import { pictureFor } from "./pictures";
 import styles from "./Festival.module.scss";
+
+/** Ordinary days have a quote only */
+type Note = { date: string; wish?: Wish; quote: Wish };
 
 export function Festival() {
   const ref = useRef<HTMLDialogElement>(null);
-  const [wish, setWish] = useState<Wish | null>(null);
+  const [note, setNote] = useState<Note | null>(null);
 
   useEffect(() => {
     if (/^\/(arena|subscribe)/.test(location.pathname)) return; // Not over the admin panel or a confirmation
@@ -23,23 +29,28 @@ export function Festival() {
       return quotes[(Date.parse(`${date}T00:00:00Z`) / 86_400_000) % quotes.length];
     };
 
-    const greetingFor = async (date: string): Promise<Wish> => {
+    const wishOn = async (date: string) => {
       // The calendar is only needed when the date is not in our own lists
       const known = moving[date] ?? fixed[date.slice(5)];
       const { key }: { key?: unknown } = known ? {} : await fetch(`/api/today?date=${date}`)
         .then((res) => (res.ok ? res.json() : {}))
         .catch(() => ({}));
-      return wishFor(date, key) ?? quoteFor(date);
+      return wishFor(date, key);
     };
 
+    const noteFor = async (date: string, wish?: Wish): Promise<Note> => ({ date, wish, quote: await quoteFor(date) });
+
     const run = async () => {
-      if (preview === "quote") return quoteFor(today);
-      if (preview && !previewDate) return isKey(preview) ? wishes[preview] : undefined;
-      if (previewDate) return greetingFor(`${previewDate[1] ?? `${today.slice(0, 4)}-`}${previewDate[2]}`);
+      if (preview === "quote") return noteFor(today);
+      if (preview && !previewDate) return isKey(preview) ? noteFor(today, wishes[preview]) : undefined;
+      if (previewDate) {
+        const date = `${previewDate[1] ?? `${today.slice(0, 4)}-`}${previewDate[2]}`;
+        return noteFor(date, await wishOn(date));
+      }
       try {
         if (localStorage.getItem("festival") === today) return;
       } catch {}
-      return greetingFor(today);
+      return noteFor(today, await wishOn(today));
     };
 
     run().then((found) => {
@@ -49,15 +60,16 @@ export function Festival() {
           localStorage.setItem("festival", today);
         } catch {}
       }
-      setWish(found);
+      setNote(found);
     }).catch(() => {}); // The popup is optional
     return () => { cancelled = true; };
   }, []);
 
-  useEffect(() => { if (wish) ref.current?.showModal(); }, [wish]);
+  useEffect(() => { if (note) ref.current?.showModal(); }, [note]);
 
-  if (!wish) return null;
-  const [title, message] = wish;
+  if (!note) return null;
+  const { date, wish, quote } = note;
+  const [title, message] = wish ?? quote;
   const dismiss = () => ref.current?.close();
 
   return (
@@ -66,24 +78,30 @@ export function Festival() {
       className={styles.dialog}
       aria-labelledby="fest-title"
       aria-describedby="fest-message"
-      onClose={() => setWish(null)}
+      onClose={() => setNote(null)}
       onClick={(event) => {
         if (event.target !== event.currentTarget) return;
         const bounds = event.currentTarget.getBoundingClientRect();
         if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dismiss();
       }}
     >
-      <div className={`${styles.surface} vivid-hero`}>
-        <header className={styles.header}>
-          <button className={styles.close} type="button" aria-label="Dismiss greeting" onClick={dismiss}><FiX aria-hidden="true" /></button>
-        </header>
-        <div className={styles.content}>
-          <div className={styles.sculpture} aria-hidden="true"><i /><i /><i /><span /></div>
-          <p className={styles.eyebrow}><span /> A NOTE FOR TODAY</p>
-          <h2 id="fest-title">{title}</h2>
-          <p id="fest-message" className={styles.message}>{message}</p>
-          <div className={styles.signature}><span>A personal note from</span><strong>ARUNPRANAV KS</strong></div>
+      <header className={styles.header}>
+        <Arrows />
+        <p><strong>{headerTitles[wish ? "wish" : "quote"]}</strong>{longDate(date)}</p>
+        <button className={styles.close} type="button" aria-label="Dismiss greeting" onClick={dismiss}><FiX aria-hidden="true" /></button>
+      </header>
+      <div className={styles.content}>
+        <div className={styles.main}>
+          <div>
+            <h2 id="fest-title">{title}</h2>
+            {wish && <p id="fest-message">{message}</p>}
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- small picture, shown on request */}
+          <img src={`/images/mail/${pictureFor(wish)}.png`} alt="" width={240} height={240} />
         </div>
+        {wish && <p className={styles.label}>Quote of the Day</p>}
+        <p id={wish ? undefined : "fest-message"} className={styles.quote}>{quote[1]}</p>
+        <p className={styles.signature}>A personal note from <strong>ARUNPRANAV KS</strong></p>
       </div>
     </dialog>
   );
