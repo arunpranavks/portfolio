@@ -31,6 +31,10 @@ const nextConfig = {
   async redirects() {
     return moved.map(([source, destination]) => ({ source, destination, permanent: true }));
   },
+  // Files the share image reads while running. Vercel only ships what is listed or imported
+  outputFileTracingIncludes: {
+    "/og": ["./src/app/og/fonts/*", "./public/images/arunpranav-ks.jpg"],
+  },
   images: {
     unoptimized: true,
   },
