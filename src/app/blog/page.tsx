@@ -5,6 +5,8 @@ import { baseURL } from "@/app/resources";
 import { blog, person, contact } from "@/app/resources/content";
 import { Meta, Schema } from "@/once-ui/modules";
 
+export const revalidate = 3600; // New Medium posts show within about an hour
+
 export async function generateMetadata() {
   return Meta.generate({
     title: blog.title,
@@ -37,8 +39,7 @@ export default function Blog() {
       <Column
 				fillWidth flex={1}>
 				<Posts range={[1,1]} thumbnail direction="column"/>
-				<Posts range={[2,2]} thumbnail/>
-				{/* <Posts range={[4]} columns="2"/> */}
+				<Posts range={[2]} thumbnail/>
 			</Column>
       {contact.display && <ContactCard />}
     </Column>

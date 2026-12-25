@@ -5,6 +5,7 @@ import { FiArrowDown, FiArrowUp, FiEye, FiEyeOff, FiMenu, FiTrash2 } from "react
 import type { GalleryItem } from "@/lib/gallery";
 import styles from "./Arena.module.scss";
 import DailyEmail from "./DailyEmail";
+import Medium from "./Medium";
 
 const API = "/api/arena/photos";
 
@@ -255,6 +256,8 @@ export default function Arena() {
       </form>
 
       <DailyEmail />
+
+      <Medium />
 
       <section>
         <h2>Gallery photos ({shown.length})</h2>

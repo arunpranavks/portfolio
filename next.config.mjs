@@ -37,6 +37,9 @@ const nextConfig = {
   outputFileTracingIncludes: {
     "/og": ["./src/app/og/fonts/*", "./public/images/arunpranav-ks.jpeg"],
     "/mail-header": ["./src/app/og/fonts/*"],
+    "/blog": ["./src/app/blog/posts/*", "./src/app/work/projects/*"],
+    "/sitemap.xml": ["./src/app/blog/posts/*", "./src/app/work/projects/*"],
+    "/api/arena/medium": ["./src/app/work/projects/*"],
   },
   images: {
     unoptimized: true,

@@ -5,7 +5,11 @@ import styles from './Posts.module.scss';
 import { formatDate } from '@/app/utils/formatDate';
 
 interface PostProps {
-    post: any;
+    post: {
+        href: string;
+        onMedium: boolean;
+        metadata: { title: string; publishedAt: string; image?: string; tag?: string };
+    };
     thumbnail: boolean;
     direction?: "row" | "column";
 }
@@ -16,8 +20,7 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
             fillWidth
             unstyled
             style={{ borderRadius: 28 }}
-            key={post.slug}
-            href={`/blog/${post.slug}`}>
+            href={post.href}>
             <Flex
                 position="relative"
                 transition="micro-medium"
@@ -54,8 +57,8 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
                         onBackground="neutral-weak">
                         {formatDate(post.metadata.publishedAt, false)}
                     </Text>
-                    { post.metadata.tag &&
-                        <span className="vivid-pill mt-12">{post.metadata.tag}</span>
+                    {(post.onMedium || post.metadata.tag) &&
+                        <span className="vivid-pill mt-12">{post.onMedium ? 'Read on Medium' : post.metadata.tag}</span>
                     }
                 </Column>
             </Flex>
