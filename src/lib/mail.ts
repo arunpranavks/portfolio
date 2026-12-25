@@ -3,7 +3,7 @@ import { baseURL } from "@/app/resources";
 import { person } from "@/app/resources/content";
 import { kindOf, type Wish } from "@/components/festivals";
 import { pictureFor } from "@/components/pictures";
-import { longDate } from "./mail-header";
+import { headerTitles, longDate } from "./mail-header";
 import { noteFor } from "./today";
 import { makeToken, type Subscriber } from "./subscribers";
 
@@ -36,7 +36,7 @@ const page = ({ header, alt, preview, body, footer }: { header: string; alt: str
 <div style="display:none;max-height:0;overflow:hidden;">${esc(preview)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F7F1F0;"><tr><td align="center" style="padding:24px 8px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;border:1px solid #EAD9DC;border-radius:16px;border-collapse:separate;overflow:hidden;font-family:Helvetica,Arial,sans-serif;">
-<tr><td bgcolor="#5A0F1A" style="border-radius:15px 15px 0 0;font-size:20px;line-height:1.3;font-weight:bold;color:#FFFFFF;"><img src="${esc(`${baseURL}/mail-header?v=2&${header}`)}" width="560" alt="${esc(alt)}" style="display:block;width:100%;height:auto;border:0;border-radius:15px 15px 0 0;"></td></tr>
+<tr><td bgcolor="#5A0F1A" style="border-radius:15px 15px 0 0;font-size:20px;line-height:1.3;font-weight:bold;color:#FFFFFF;"><img src="${esc(`${baseURL}/mail-header?v=3&${header}`)}" width="560" alt="${esc(alt)}" style="display:block;width:100%;height:auto;border:0;border-radius:15px 15px 0 0;"></td></tr>
 <tr><td style="padding:28px 24px;color:#1F0A0E;">${body}</td></tr>
 <tr><td style="padding:20px 24px;border-top:1px solid #EAD9DC;font-size:12px;line-height:1.8;color:#7A3B40;">${footer}</td></tr>
 </table></td></tr></table></body></html>`;
@@ -85,7 +85,7 @@ async function dailyEmail(date: string) {
   const [wish, ...others] = list;
   const day = longDate(date)!;
   const [title, message] = wish ?? quote;
-  const heading = wish ? "Quote and Wish of the Day" : "Quote of the Day";
+  const heading = headerTitles[wish ? "wish" : "quote"];
   const quoteHtml = `<p style="margin:0;padding-left:16px;border-left:3px solid #C73E44;font-size:18px;line-height:1.6;">${wish ? `<strong>${esc(quote[0])}</strong><br>` : ""}${esc(quote[1])}</p>`;
   const content = `${wish ? kindHtml(wish) : ""}<h1 style="margin:0${wish ? " 0 8px" : ""};font-size:22px;line-height:1.3;">${esc(title)}</h1>${wish ? `<p style="margin:0;font-size:16px;line-height:1.6;">${esc(message)}</p>${detailHtml(wish)}` : ""}`;
   const also = others.length ? `${labelHtml("Also today")}${others.map(boxHtml).join("")}<div style="height:14px;"></div>` : "";

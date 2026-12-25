@@ -1,7 +1,7 @@
 /** The titles the email header picture can show */
 export const headerTitles = {
-  wish: "Quote and Wish of the Day",
-  quote: "Quote of the Day",
+  wish: "A Note for Today",
+  quote: "A Note for Today",
   confirm: "Confirm your subscription",
 } as const;
 
