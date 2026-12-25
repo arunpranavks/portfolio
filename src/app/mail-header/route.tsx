@@ -18,18 +18,25 @@ export async function GET(request: Request) {
   const picture = new ImageResponse(
     <div
       style={{
-        display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", height: "100%", padding: "0 64px", fontFamily: "Geist", color: "#FFFFFF",
-        backgroundColor: "#8E1D28", backgroundImage: "linear-gradient(105deg, #5A0F1A 0%, #8E1D28 50%, #C2323B 100%)",
+        position: "relative", display: "flex", flexDirection: "column", justifyContent: "center", width: "100%", height: "100%", padding: "0 64px", fontFamily: "Geist", color: "#FFFFFF",
+        backgroundColor: "#5A0F1A", backgroundImage: "linear-gradient(105deg, #4A0C16 0%, #6E1520 60%, #7E1A26 100%)",
       }}
     >
-      <div style={{ display: "flex", flexDirection: "column", fontSize: 58, fontWeight: 700, lineHeight: 1.15, letterSpacing: "-0.02em" }}>
-        {headerTitles[kind].map((line) => <div key={line} style={{ display: "flex" }}>{line}</div>)}
-      </div>
-      {date && (
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", fontSize: 34, lineHeight: 1.35, color: "#FFE1DA" }}>
-          {longDate(date)!.map((line) => <div key={line} style={{ display: "flex" }}>{line}</div>)}
-        </div>
-      )}
+      {/* Folded arrows: a light upper arm, a deeper lower arm, then two that fade out */}
+      <svg width="360" height="230" viewBox="0 0 360 230" style={{ position: "absolute", right: 0, top: 0 }}>
+        <defs>
+          <linearGradient id="down" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#E9959A" stopOpacity="0.75" /><stop offset="1" stopColor="#B23A46" stopOpacity="0.35" /></linearGradient>
+          <linearGradient id="up" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#B23A46" stopOpacity="0" /><stop offset="1" stopColor="#B23A46" stopOpacity="0.45" /></linearGradient>
+        </defs>
+        <path d="M20 0H112L204 115H112Z" fill="#F0A3A3" />
+        <path d="M112 115H204L112 230H20Z" fill="#C4505A" />
+        <path d="M132 30H200L268 115H222L154 30Z" fill="url(#down)" />
+        <path d="M222 115H268L176 230H130Z" fill="url(#up)" />
+        <path d="M212 0H262L354 115H304Z" fill="url(#down)" opacity="0.6" />
+        <path d="M304 115H354L262 230H212Z" fill="url(#up)" opacity="0.7" />
+      </svg>
+      <div style={{ display: "flex", fontSize: 56, fontWeight: 700, lineHeight: 1.15, letterSpacing: "-0.02em" }}>{headerTitles[kind]}</div>
+      {date && <div style={{ display: "flex", marginTop: 12, fontSize: 36, color: "#FFE1DA" }}>{longDate(date)}</div>}
     </div>,
     {
       width: 1120,
