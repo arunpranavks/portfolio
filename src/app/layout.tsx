@@ -3,7 +3,6 @@ import "@/once-ui/styles/index.scss";
 import "@/once-ui/tokens/index.scss";
 
 import classNames from "classnames";
-import { Unbounded } from "next/font/google";
 import "@/components/signature.css";
 import "@/app/touch.scss";
 import "@/app/vivid.scss";
@@ -31,7 +30,6 @@ export async function generateMetadata() {
   };
 }
 
-const nameFont = Unbounded({ subsets: ["latin"], weight: "800", variable: "--font-name" });
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -76,7 +74,6 @@ export default async function RootLayout({ children }: RootLayoutProps) {
         font.secondary.variable,
         font.tertiary.variable,
         font.code.variable,
-        nameFont.variable,
       )}
     >
       <head>

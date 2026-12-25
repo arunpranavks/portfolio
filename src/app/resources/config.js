@@ -17,18 +17,19 @@ const protectedRoutes = {
   "/work/Building a Secure CI/CD Pipeline: A DevSecOps Case Study": true,
 };
 
-import { Geist } from "next/font/google";
-import { Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
-const primaryFont = Geist({
+const primaryFont = localFont({
+  src: "../../../public/fonts/Geist-Latin.woff2",
   variable: "--font-primary",
-  subsets: ["latin"],
+  weight: "100 900",
   display: "swap",
 });
 
-const monoFont = Geist_Mono({
+const monoFont = localFont({
+  src: "../../../public/fonts/GeistMono-Latin.woff2",
   variable: "--font-code",
-  subsets: ["latin"],
+  weight: "100 900",
   display: "swap",
 });
 

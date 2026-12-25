@@ -177,3 +177,11 @@
 @keyframes shake { 25% { transform: translateX(-6px); } 60% { transform: translateX(5px); } }
 @keyframes pop { from { transform: scale(.9); } 60% { transform: scale(1.04); } }
 @keyframes fall { 0% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(330px) rotate(420deg); } }
+/* Match the site's white-first gradient surfaces, including the game picker. */
+.hero { background: var(--banner-gradient); color: var(--palette-text); border-color: var(--palette-border); }
+.hero p,.score,.score strong,.score > span:nth-child(2) { color: var(--palette-text); }
+.hero h1 { background: var(--vivid-text); background-clip: text; color: transparent; }
+.card,.game { background: var(--surface-gradient); color: var(--palette-text); border: 1px solid var(--palette-border); box-shadow: 0 8px 24px #35101608; }
+.cardScore { background: var(--pill-background); }
+.art > span,.meter i { background: var(--vivid-action); }
+@media (prefers-reduced-motion:reduce) { .card { transition:none; } .card:hover { transform:none; } }

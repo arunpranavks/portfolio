@@ -2,16 +2,16 @@
   --ink: var(--palette-text); --muted: var(--palette-secondary); --line: var(--palette-border); --card: var(--palette-card); --soft: var(--palette-raised);
   width: 100%; max-width: 1200px; color: var(--ink); font-family: var(--font-primary), sans-serif;
   h1,h2,h3,p { margin: 0; }
-  h2 { font-size: clamp(32px,4.4vw,53px); line-height: 1.12; letter-spacing: -.055em; font-weight: 600; }
+  h2 { font-size: clamp(32px,4.4vw,53px); line-height: 1.12; letter-spacing: -.04em; font-weight: 600; }
   h2 span { color: transparent; background: var(--vivid-text); background-clip: text; -webkit-background-clip: text; }
-  .contact h2 span { background-image: linear-gradient(100deg,#FFF,#FFB29D); }
+  .contact h2 span { background-image: var(--vivid-text); }
   a { text-decoration: none; }
 }
 .hero { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; min-height: 650px; gap: 10px; padding: 50px 12px 60px; }
 .eyebrow { font-size: 10px; font-weight: 650; letter-spacing: .17em; line-height: 1.7; color: var(--muted); display: flex; align-items: center; gap: 9px; }
 .eyebrow > span { width: 6px; height: 6px; border-radius: 50%; background: var(--palette-accent); box-shadow: 0 0 0 4px #C73E4412; }
 .name { margin-top: 24px !important; font-size: clamp(30px,3.2vw,42px); line-height: 1.2; }
-.hero h1 { font-size: clamp(42px,4.8vw,65px); font-weight: 650; line-height: 1.065; letter-spacing: -.065em; margin: 16px 0 26px; }
+.hero h1 { font-size: clamp(42px,4.8vw,65px); font-weight: 650; line-height: 1.065; letter-spacing: -.045em; margin: 16px 0 26px; }
 .hero h1 span { background: var(--vivid-text); background-clip: text; -webkit-background-clip: text; color: transparent; }
 .intro { font-size: 17px; letter-spacing: -.025em; line-height: 1.6; max-width: 420px; }
 .description { margin-top: 12px !important; font-size: 16px; color: var(--muted); max-width: 405px; line-height: 1.8; }
@@ -22,7 +22,7 @@
 .secondary { color: var(--ink); border: 1px solid var(--line); background: var(--card); box-shadow: inset 0 1px 0 #C73E4450; }
 .contact .actions .primary { color: #351016; background: linear-gradient(160deg,#FFF,#FFE5DE); }
 .contact .primary svg { color: #128C4B; }
-.contact .secondary { background: #0000004D; }
+.contact .secondary { background: var(--pill-background); }
 .portfolio a:focus-visible,.stackDetails summary:focus-visible { outline: 3px solid var(--palette-accent); outline-offset: 5px; }
 .section { padding: 90px 12px 0; scroll-margin-top: 100px; }
 .sectionHeading { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 38px; }
@@ -119,7 +119,7 @@
 .projects .project ul { margin: 8px 0 28px; }
 .projects .project li { line-height: 1.6; padding-block: 4px; }
 .projects .tags { margin-top: auto; padding-top: 22px; border-top: 1px solid var(--line,var(--neutral-border-medium)); }
-.projects .tags span { border: 0; border-radius: 40px; padding: 6px 12px; background: #0000004D; }
+.projects .tags span { border: 0; border-radius: 40px; padding: 6px 12px; background: var(--pill-background); }
 @media (max-width: 760px) { .projects .project { padding: 26px; border-radius: 24px; } .projects .project h3 { font-size: 24px; } }
 
 /* The road map runs under the text on wide screens, so the text stays at the top */
@@ -128,3 +128,16 @@
 /* Cover picture fills the top of the card, inside its rounded edge */
 .projects .cover { display: block; width: calc(100% + 48px); max-width: none; height: auto; margin: -24px -24px 24px; border-radius: 20px; }
 @media (max-width: 760px) { .projects .cover { width: calc(100% + 28px); margin: -14px -14px 20px; border-radius: 16px; } }
+
+/* Airy sections keep the page continuous instead of stacking solid color blocks. */
+.portfolio .contact .eyebrow { color: var(--palette-secondary); }
+.portfolio .contact h2 { color: var(--palette-text); }
+.portfolio .contact h2 span { background-image: var(--vivid-text); }
+.hero h1 span { background-size: 180% 100%; }
+.dock { background: var(--surface-gradient); border-color: var(--palette-border); box-shadow: 0 10px 30px #35101608; }
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  .hero h1 span { transition: background-position .35s; }
+  .hero h1:hover span { background-position: 100% 50%; }
+  .skillIcon { transition: transform .25s,box-shadow .25s; }
+  .skill:hover .skillIcon { box-shadow: 0 3px 0 #D8C9C9,0 14px 24px #A52E3622; }
+}
