@@ -1,0 +1,11 @@
+.mark {
+  display: inline-block;
+  width: 54px;
+  height: 30px;
+  flex: 0 0 auto;
+  color: var(--palette-accent);
+  vertical-align: middle;
+}
+@media (max-width: 600px) {
+  .mark { width: 48px; height: 28px; }
+}

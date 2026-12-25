@@ -1,27 +1,27 @@
 /* Site palette. Loaded last so it overrides the Once UI defaults. Change colours here only. */
 :root[data-theme="dark"] {
-    --palette-background:     #0D1117;
-    --palette-card:           #161B22;
-    --palette-raised:         #21262D;
-    --palette-border:         #30363D;
-    --palette-text:           #E6EDF3;
-    --palette-secondary:      #9DA7B3;
-    --palette-accent:         #22D3EE;
-    --palette-accent-hover:   #67E8F9;
-    --palette-on-accent:      #0D1117;
+    --palette-background:     #030E0B;
+    --palette-card:           #061711;
+    --palette-raised:         #071D16;
+    --palette-border:         #285B47;
+    --palette-text:           #D6F7E8;
+    --palette-secondary:      #A4C7B8;
+    --palette-accent:         #5EBE97;
+    --palette-accent-hover:   #D6F7E8;
+    --palette-on-accent:      #030E0B;
     color-scheme: dark;
 }
 
 :root[data-theme="light"] {
-    --palette-background:     #FFFFFF;
-    --palette-card:           #F6F8FA;
-    --palette-raised:         #EAEEF2;
-    --palette-border:         #D1D9E0;
-    --palette-text:           #1F2328;
-    --palette-secondary:      #59636E;
-    --palette-accent:         #0E7490;
-    --palette-accent-hover:   #155E75;
-    --palette-on-accent:      #FFFFFF;
+    --palette-background:     #D6F7E8;
+    --palette-card:           #F3FCF7;
+    --palette-raised:         #C3E8D8;
+    --palette-border:         #91B8A5;
+    --palette-text:           #071D16;
+    --palette-secondary:      #3D6252;
+    --palette-accent:         #0E3B2E;
+    --palette-accent-hover:   #071D16;
+    --palette-on-accent:      #F3FCF7;
     color-scheme: light;
 }
 
@@ -61,3 +61,56 @@
     outline: 2px solid var(--palette-accent);
     outline-offset: 2px;
 }
+
+/* Midnight Emerald: approved source palette and shared finish tokens. */
+:root {
+    --emerald-950: #071D16;
+    --emerald-800: #0E3B2E;
+    --emerald-600: #174D38;
+    --emerald-500: #2E7D5B;
+    --emerald-300: #5EBE97;
+    --emerald-100: #D6F7E8;
+    --emerald-shadow: 0 20px 50px #030E0B29;
+    --emerald-gloss: linear-gradient(145deg, #D6F7E812, transparent 48%);
+    --emerald-highlight: #D6F7E847;
+    --emerald-edge: #5EBE9755;
+    --emerald-glow: #2E7D5B20;
+}
+:root[data-theme] {
+    --neutral-alpha-weak: color-mix(in srgb, var(--palette-secondary) 10%, transparent);
+    --neutral-alpha-medium: color-mix(in srgb, var(--palette-secondary) 22%, transparent);
+    --neutral-alpha-strong: color-mix(in srgb, var(--palette-secondary) 40%, transparent);
+    --neutral-solid-weak: var(--palette-raised);
+    --neutral-solid-medium: var(--palette-secondary);
+    --neutral-solid-strong: var(--palette-text);
+    --neutral-on-solid-strong: var(--palette-background);
+    --neutral-on-solid-weak: var(--palette-background);
+    --brand-background-weak: var(--palette-background);
+    --brand-background-medium: var(--palette-card);
+    --brand-background-strong: var(--palette-raised);
+    --brand-border-weak: var(--palette-border);
+    --brand-border-medium: var(--palette-accent);
+    --brand-border-strong: var(--palette-accent-hover);
+    --brand-alpha-weak: #2E7D5B16;
+    --brand-alpha-medium: #2E7D5B33;
+    --brand-alpha-strong: #2E7D5B66;
+    --accent-background-weak: var(--palette-background);
+    --accent-background-medium: var(--palette-card);
+    --accent-background-strong: var(--palette-raised);
+    --accent-border-weak: var(--palette-border);
+    --accent-border-medium: var(--palette-accent);
+    --accent-border-strong: var(--palette-accent-hover);
+    --accent-solid-weak: var(--palette-accent);
+    --accent-solid-medium: var(--palette-accent);
+    --accent-solid-strong: var(--palette-accent-hover);
+    --accent-on-solid-strong: var(--palette-on-accent);
+    --accent-on-solid-weak: var(--palette-on-accent);
+    --accent-alpha-weak: var(--brand-alpha-weak);
+    --accent-alpha-medium: var(--brand-alpha-medium);
+    --accent-alpha-strong: var(--brand-alpha-strong);
+}
+body {
+    background: radial-gradient(ellipse at 80% 0%, var(--emerald-glow), transparent 40rem), var(--palette-background);
+    color: var(--palette-text);
+}
+::selection { background: var(--palette-accent); color: var(--palette-on-accent); }

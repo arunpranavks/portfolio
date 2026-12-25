@@ -25,3 +25,17 @@
         align-self: center;
     }
 }
+
+/* The side menu needs free space beside the photo */
+@media (max-width: 1199px) {
+    .toc.toc {
+        display: none;
+    }
+}
+
+/* Links line up with the text on laptops and stay centered on phones */
+@media (min-width: 769px) {
+    .links.links {
+        justify-content: flex-start;
+    }
+}

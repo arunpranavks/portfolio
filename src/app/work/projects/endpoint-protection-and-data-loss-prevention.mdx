@@ -1,0 +1,53 @@
+---
+title: "Endpoint Protection and DLP: A Security Operations Case Study"
+publishedAt: "2026-12-25"
+summary: "Using SentinelOne and ManageEngine Endpoint Central together to detect threats, keep devices patched and control how data leaves them."
+team:
+  - name: "ARUNPRANAV KS"
+    role: "DevSecOps Engineer"
+    avatar: "/images/arun.JPG"
+    linkedIn: "https://www.linkedin.com/in/arunpranavks/"
+---
+
+## Overview
+
+Laptops and servers are where people work, so they are also where many attacks begin. Protection needs two things: a tool that detects and stops bad behaviour, and a tool that keeps every device known, patched and correctly configured.
+
+## Two tools, two jobs
+
+- **SentinelOne** provides endpoint detection and response (EDR). It watches behaviour on the device, raises threats and can isolate a machine from the network.
+- **ManageEngine Endpoint Central** handles device management: inventory, patches, software, configuration and data loss prevention (DLP) policies.
+
+## Rolling out safely
+
+1. **Know the devices.** Compare the inventory with the list of protected machines. The gap is the first risk to close.
+2. **Start with a pilot.** Use a small group from different teams, and watch for conflicts with their software.
+3. **Observe before blocking.** Run new policies in a detect or audit mode where the tool allows it, then enforce.
+4. **Expand in stages.** Move group by group, with a clear contact for problems.
+
+## Responding to a threat
+
+1. Read the full chain of events, not only the file name.
+2. Isolate the device if the activity looks real.
+3. Remove the threat, then look for the same signs on other devices.
+4. Find the entry point and close it with a patch, a setting or training.
+5. Reconnect the device only after it has been checked.
+
+## Data loss prevention
+
+- Decide which data matters before writing rules.
+- Begin with clear cases such as removable storage and unapproved upload sites.
+- Give people an approved way to share files, or they will find their own.
+
+## Challenges and learnings
+
+- Every exclusion is a blind spot. Keep it narrow, with a reason and a review date.
+- A patch counts only after the device has restarted and reported back.
+- Devices that stop reporting need as much attention as devices with alerts.
+- People follow policies better when they know why they exist.
+
+*Examples are generic. Names, settings and rules from real environments are left out on purpose.*
+
+## Technologies used
+
+SentinelOne, ManageEngine Endpoint Central, Linux and a SIEM platform.

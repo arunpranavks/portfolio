@@ -1,0 +1,251 @@
+{
+  "projects": [
+    {
+      "number": "01",
+      "title": "API Monitoring & Observability Centre",
+      "points": [
+        "Multi-domain registration and monitoring.",
+        "API traffic and request analytics.",
+        "Response time and HTTP status monitoring.",
+        "Unusual traffic and repeated-request detection.",
+        "Application health dashboards and alerting.",
+        "Planned traffic protection and rate-limiting integrations."
+      ],
+      "stack": [
+        "AWS EC2",
+        "Docker Compose",
+        "Django",
+        "React",
+        "PostgreSQL",
+        "NGINX",
+        "Envoy",
+        "ClickStack ecosystem"
+      ]
+    },
+    {
+      "number": "02",
+      "title": "AWS Cloud & Kubernetes Infrastructure",
+      "points": [
+        "AWS infrastructure administration.",
+        "EC2, VPC, IAM, S3, RDS, and ECR.",
+        "EKS and Kubernetes workload management.",
+        "Production deployment and troubleshooting.",
+        "Cloud monitoring and security configuration."
+      ],
+      "stack": [
+        "AWS",
+        "Linux",
+        "Docker",
+        "Kubernetes",
+        "EKS"
+      ]
+    },
+    {
+      "number": "03",
+      "title": "CI/CD & GitOps Automation",
+      "points": [
+        "Jenkins pipeline management.",
+        "GitHub and Bitbucket integrations.",
+        "Docker image build and deployment.",
+        "Kubernetes application deployments.",
+        "Argo CD GitOps workflows."
+      ],
+      "stack": [
+        "Jenkins",
+        "Git",
+        "Docker",
+        "Kubernetes",
+        "Argo CD"
+      ]
+    },
+    {
+      "number": "04",
+      "title": "Centralized Security Monitoring",
+      "points": [
+        "SIEM monitoring.",
+        "AWS CloudTrail and Linux log collection.",
+        "Application, PostgreSQL, and Jenkins log monitoring.",
+        "Endpoint security with SentinelOne, and DLP and device management with ManageEngine Endpoint Central.",
+        "Security alert investigation and remediation."
+      ],
+      "stack": [
+        "SentinelOne",
+        "ManageEngine Endpoint Central",
+        "SIEM",
+        "AWS CloudTrail"
+      ]
+    },
+    {
+      "number": "05",
+      "title": "Infrastructure Observability",
+      "points": [
+        "Prometheus metrics collection.",
+        "Grafana dashboards.",
+        "Alertmanager notifications.",
+        "Blackbox endpoint monitoring.",
+        "Infrastructure health and performance monitoring."
+      ],
+      "stack": [
+        "Prometheus",
+        "Grafana",
+        "Alertmanager",
+        "Blackbox Exporter"
+      ]
+    },
+    {
+      "number": "06",
+      "title": "Enterprise Application Deployments",
+      "points": [
+        "Linux server administration.",
+        "Application deployment and troubleshooting.",
+        "NGINX reverse proxy and TLS configuration.",
+        "Container and Kubernetes operations.",
+        "Database and backup support."
+      ],
+      "stack": [
+        "Linux",
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "NGINX",
+        "PostgreSQL"
+      ]
+    }
+  ],
+  "responsibilities": [
+    {
+      "title": "AWS Cloud Infrastructure & Operations",
+      "points": [
+        "Designed, deployed, and managed AWS infrastructure including EC2, VPC, IAM, S3, RDS, ECR, EKS, CloudTrail, CloudFront, and Route 53.",
+        "Managed AWS networking, security groups, load balancers, IAM access controls, and infrastructure configurations.",
+        "Performed EKS cluster upgrades, infrastructure maintenance, capacity planning, and cloud resource optimization.",
+        "Implemented CloudWatch monitoring and automated notifications using SNS, Lambda, and SES.",
+        "Managed AWS security posture and remediated cloud misconfigurations through CSPM findings."
+      ]
+    },
+    {
+      "title": "DevOps, CI/CD & Kubernetes",
+      "points": [
+        "Built and maintained CI/CD pipelines using Jenkins, GitHub, and Bitbucket.",
+        "Managed Docker containerization, image lifecycle, and Amazon ECR registries.",
+        "Implemented GitOps-based application deployments using Argo CD.",
+        "Managed Kubernetes environments including Amazon EKS and kubeadm-based clusters.",
+        "Configured NGINX, TLS/SSL certificates, reverse proxy, and application deployment environments.",
+        "Managed PostgreSQL databases and production application infrastructure."
+      ]
+    },
+    {
+      "title": "Cloud Security & Infrastructure Protection",
+      "points": [
+        "Implemented endpoint security and protection using SentinelOne EDR.",
+        "Managed endpoint security, DLP, and device administration using ManageEngine Endpoint Central.",
+        "Implemented centralized security monitoring using a SIEM platform.",
+        "Integrated security logs from AWS CloudTrail, Linux, PostgreSQL, Jenkins, and application environments.",
+        "Performed vulnerability remediation, security hardening, access control reviews, and infrastructure security assessments.",
+        "Worked on security monitoring, incident investigation, root cause analysis, and remediation activities."
+      ]
+    },
+    {
+      "title": "Monitoring, Observability & Reliability",
+      "points": [
+        "Implemented infrastructure and application monitoring using Prometheus, Grafana, Alertmanager, and Blackbox Exporter.",
+        "Configured dashboards, service availability checks, performance monitoring, and alert notifications.",
+        "Monitored production infrastructure, application health, resource utilization, and service availability.",
+        "Performed incident analysis, troubleshooting, capacity planning, and infrastructure optimization.",
+        "Optimized cloud costs by identifying and managing unused infrastructure resources."
+      ]
+    },
+    {
+      "title": "Enterprise Client & Deployment Operations",
+      "points": [
+        "Supported on-premises enterprise deployments and infrastructure operations for enterprise clients.",
+        "Managed AWS-based SaaS infrastructure and operations for enterprise clients.",
+        "Supported production deployment, infrastructure security, monitoring, SSL configuration, backups, and vulnerability remediation across client environments."
+      ]
+    }
+  ],
+  "focus": [
+    "Advanced AWS architecture and cloud security.",
+    "Kubernetes administration and production operations.",
+    "DevSecOps automation and secure CI/CD.",
+    "GitOps and infrastructure as code.",
+    "API observability and traffic protection.",
+    "SIEM, monitoring, and incident response."
+  ],
+  "experience": [
+    {
+      "company": "Cytrusst Intelligence Private Limited",
+      "timeframe": "December 2024 - June 2025",
+      "role": "Security Analyst",
+      "points": [
+        "Managed SentinelOne EDR and data loss prevention (DLP) policies in ManageEngine Endpoint Central for endpoint protection.",
+        "Performed security monitoring and threat detection using a SIEM platform.",
+        "Investigated security incidents, performed root cause analysis (RCA), and supported remediation.",
+        "Conducted cloud security assessments and monitored AWS services including EC2, S3, CloudTrail, and CloudFront.",
+        "Configured and managed SSL/TLS certificates for secure application communication.",
+        "Built security dashboards and monitoring using Grafana.",
+        "Supported Docker-based application deployments and collaborated with DevOps teams.",
+        "Tracked vulnerabilities, incidents, and change requests using Jira.",
+        "Contributed to security compliance initiatives and infrastructure hardening."
+      ]
+    },
+    {
+      "company": "JSpiders Training & Development Center, Bangalore",
+      "timeframe": "June 2024 - December 2024",
+      "role": "DevOps Engineer · Apprenticeship",
+      "points": [
+        "Built CI/CD pipelines using Jenkins, Git, and GitHub.",
+        "Deployed and managed applications on AWS EC2.",
+        "Containerized and deployed applications with Docker.",
+        "Managed Linux servers and automated administrative tasks using shell scripting.",
+        "Configured Apache Tomcat and Apache HTTP Server for Java application deployments.",
+        "Built Java applications using Maven and automated deployment workflows.",
+        "Managed application artifacts and backups using Amazon S3.",
+        "Monitored infrastructure using Amazon CloudWatch.",
+        "Used Git and GitHub for version control and collaborative development.",
+        "Gained hands-on experience with DevOps best practices, deployment automation, and cloud infrastructure."
+      ]
+    },
+    {
+      "company": "JSpiders Training & Development Center, Bangalore",
+      "timeframe": "June 2024 - October 2024",
+      "role": "Java Full-Stack Developer · Apprenticeship",
+      "points": [
+        "Developed responsive web applications using Java, HTML5, CSS3, JavaScript, Bootstrap, and React.js.",
+        "Built backend applications using Core Java, JDBC, Servlets, and Hibernate.",
+        "Designed and managed relational databases using SQL.",
+        "Implemented CRUD operations and optimized database queries.",
+        "Used Git and GitHub for version control and collaborative development.",
+        "Applied object-oriented programming (OOP) principles and software development best practices.",
+        "Worked on end-to-end projects integrating frontend, backend, and database components.",
+        "Strengthened problem-solving, debugging, and application development skills."
+      ]
+    },
+    {
+      "company": "Futura Labs, Kozhikode",
+      "timeframe": "August 2023",
+      "role": "Flutter Developer · Internship",
+      "points": [
+        "Developed responsive cross-platform mobile applications using Flutter and Dart.",
+        "Built reusable UI components and responsive user interfaces.",
+        "Integrated REST APIs and handled JSON data.",
+        "Worked with state management and application navigation.",
+        "Debugged, tested, and optimized application performance.",
+        "Collaborated using Git and followed Agile development practices."
+      ]
+    },
+    {
+      "company": "National Small Industries Corporation Ltd (NSIC), Chennai",
+      "timeframe": "November 2022 - December 2022",
+      "role": "UI/UX Designer · Internship",
+      "points": [
+        "Designed user interfaces for web and mobile applications.",
+        "Created wireframes, mockups, and interactive prototypes.",
+        "Applied UI/UX design principles to improve usability and user experience.",
+        "Developed responsive layouts and design assets.",
+        "Collaborated with development teams to ensure accurate design implementation.",
+        "Participated in user research, usability testing, and design reviews."
+      ]
+    }
+  ]
+}

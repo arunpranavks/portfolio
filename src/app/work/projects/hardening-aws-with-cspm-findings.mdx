@@ -1,0 +1,64 @@
+---
+title: "Hardening AWS: A Cloud Security Case Study"
+publishedAt: "2026-12-25"
+summary: "Turning a long list of cloud security findings into ordered, tested fixes for IAM, networking, storage and logging in AWS."
+team:
+  - name: "ARUNPRANAV KS"
+    role: "DevSecOps Engineer"
+    avatar: "/images/arun.JPG"
+    linkedIn: "https://www.linkedin.com/in/arunpranavks/"
+---
+
+## Overview
+
+A cloud security posture management (CSPM) tool can report a large number of misconfigurations at once. The list alone does not make an account safer. What helps is a clear order, a safe way to fix each item and a way to stop it from coming back.
+
+## Deciding what comes first
+
+For each finding I ask three questions:
+
+1. Can it be reached from the internet?
+2. What could someone do with it: read data, change it or gain more access?
+3. Is the resource used in production?
+
+A public resource with sensitive access comes before an internal one with a missing tag.
+
+## Common fixes
+
+- **IAM:** remove unused access keys, require MFA and replace wide permissions with only what is used.
+- **Network:** close management ports to the internet and limit security groups to known sources.
+- **S3:** block public access, turn on encryption and review bucket policies.
+- **RDS:** keep databases in private subnets with encryption and tested backups.
+- **Logging:** record activity from every region with CloudTrail and protect the log bucket.
+
+Read-only checks give a quick first picture:
+
+```bash
+# Security groups with a rule open to everyone
+aws ec2 describe-security-groups \
+  --filters Name=ip-permission.cidr,Values=0.0.0.0/0 \
+  --query "SecurityGroups[].{Id:GroupId,Name:GroupName}"
+
+# Trails and whether they cover every region
+aws cloudtrail describe-trails \
+  --query "trailList[].{Name:Name,AllRegions:IsMultiRegionTrail}"
+```
+
+## Fixing without breaking
+
+1. Find the owner and check whether the access is in use.
+2. Make the change outside production where possible.
+3. Agree on a time, and write down how to undo it.
+4. Apply it, confirm the application works and scan again.
+
+## Challenges and learnings
+
+- Removing access is riskier than adding it. Check the activity logs before tightening a policy.
+- Some findings are accepted for a good reason. Record the reason, the owner and a review date.
+- Fixing the same finding twice means the template is wrong. Correct it in Terraform so new resources start out safe.
+
+*Examples are generic. Names, settings and rules from real environments are left out on purpose.*
+
+## Technologies used
+
+AWS IAM, VPC, S3, RDS, CloudTrail, CloudWatch, Terraform and a CSPM platform.

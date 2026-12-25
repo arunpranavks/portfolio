@@ -1,3 +1,4 @@
+import { ProjectCollection } from "@/components/portfolio/Portfolio";
 import { Column, Heading } from "@/once-ui/components";
 import { baseURL } from "@/app/resources";
 import { about, person, work } from "@/app/resources/content";
@@ -33,6 +34,8 @@ export default function Work() {
       <Heading as="h1" variant="display-strong-s" marginBottom="l" paddingX="l">
         {work.heading}
       </Heading>
+      <ProjectCollection />
+      <Heading as="h2" variant="display-strong-xs" marginTop="xl" marginBottom="l">More case studies</Heading>
       <Projects />
     </Column>
   );

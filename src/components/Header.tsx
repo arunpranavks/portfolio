@@ -1,14 +1,17 @@
 "use client";
 
+import Link from "next/link";
+import { BrandMark } from "./BrandMark";
+import { FaWhatsapp } from "react-icons/fa6";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { Fade, Flex, Line, ToggleButton } from "@/once-ui/components";
 import styles from "@/components/Header.module.scss";
 
 import { routes, display } from "@/app/resources";
-import { person, about, blog, work, gallery, play } from "@/app/resources/content";
+import { whatsapp, about, blog, work, gallery, play } from "@/app/resources/content";
 import { ThemeToggle } from "./ThemeToggle";
+import { Icon } from "@/once-ui/components";
 
 type TimeDisplayProps = {
   timeZone: string;
@@ -45,152 +48,13 @@ export default TimeDisplay;
 
 export const Header = () => {
   const pathname = usePathname() ?? "";
-
-  return (
-    <>
-      <Fade hide="s" fillWidth position="fixed" height="80" zIndex={9} />
-      <Fade show="s" fillWidth position="fixed" bottom="0" to="top" height="80" zIndex={9} />
-      <Flex
-        fitHeight
-        position="unset"
-        className={styles.position}
-        as="header"
-        zIndex={9}
-        fillWidth
-        padding="8"
-        horizontal="center"
-        data-border="rounded"
-      >
-        <Flex paddingLeft="12" fillWidth vertical="center" textVariant="body-default-s">
-          {display.location && <Flex hide="s">{person.city}</Flex>}
-        </Flex>
-        <Flex fillWidth horizontal="center">
-          <Flex
-            background="surface"
-            border="neutral-alpha-medium"
-            radius="m-4"
-            shadow="l"
-            padding="4"
-            horizontal="center"
-            zIndex={1}
-          >
-            <Flex as="nav" aria-label="Main" className={styles.nav} vertical="center" textVariant="body-default-s">
-              {routes["/"] && (
-                <ToggleButton prefixIcon="home" href="/" aria-label="Home" selected={pathname === "/"} />
-              )}
-              <Flex hide="s"><Line background="neutral-alpha-medium" vert minHeight="24" /></Flex>
-              {routes["/about"] && (
-                <>
-                  <ToggleButton
-                    className="s-flex-hide"
-                    prefixIcon="person"
-                    href="/about"
-                    label={about.label}
-                    selected={pathname === "/about"}
-                  />
-                  <ToggleButton
-                    className="s-flex-show"
-                    prefixIcon="person"
-                    href="/about"
-                    aria-label={about.label}
-                    selected={pathname === "/about"}
-                  />
-                </>
-              )}
-              {routes["/work"] && (
-                <>
-                  <ToggleButton
-                    className="s-flex-hide"
-                    prefixIcon="grid"
-                    href="/work"
-                    label={work.label}
-                    selected={pathname.startsWith("/work")}
-                  />
-                  <ToggleButton
-                    className="s-flex-show"
-                    prefixIcon="grid"
-                    href="/work"
-                    aria-label={work.label}
-                    selected={pathname.startsWith("/work")}
-                  />
-                </>
-              )}
-              {routes["/blog"] && (
-                <>
-                  <ToggleButton
-                    className="s-flex-hide"
-                    prefixIcon="book"
-                    href="/blog"
-                    label={blog.label}
-                    selected={pathname.startsWith("/blog")}
-                  />
-                  <ToggleButton
-                    className="s-flex-show"
-                    prefixIcon="book"
-                    href="/blog"
-                    aria-label={blog.label}
-                    selected={pathname.startsWith("/blog")}
-                  />
-                </>
-              )}
-              {routes["/gallery"] && (
-                <>
-                  <ToggleButton
-                    className="s-flex-hide"
-                    prefixIcon="gallery"
-                    href="/gallery"
-                    label={gallery.label}
-                    selected={pathname.startsWith("/gallery")}
-                  />
-                  <ToggleButton
-                    className="s-flex-show"
-                    prefixIcon="gallery"
-                    href="/gallery"
-                    aria-label={gallery.label}
-                    selected={pathname.startsWith("/gallery")}
-                  />
-                </>
-              )}
-              {routes["/play"] && (
-                <>
-                  <ToggleButton
-                    className="s-flex-hide"
-                    prefixIcon="play"
-                    href="/play"
-                    label={play.label}
-                    selected={pathname === "/play"}
-                  />
-                  <ToggleButton
-                    className="s-flex-show"
-                    prefixIcon="play"
-                    href="/play"
-                    aria-label={play.label}
-                    selected={pathname === "/play"}
-                  />
-                </>
-              )}
-              {display.themeSwitcher && (
-                // On phones the switch is in the footer, so every button fits at 44 px
-                <Flex hide="s" gap="4" vertical="center">
-                  <Line background="neutral-alpha-medium" vert minHeight="24" />
-                  <ThemeToggle />
-                </Flex>
-              )}
-            </Flex>
-          </Flex>
-        </Flex>
-        <Flex fillWidth horizontal="end" vertical="center">
-          <Flex
-            paddingRight="12"
-            horizontal="end"
-            vertical="center"
-            textVariant="body-default-s"
-            gap="20"
-          >
-            <Flex hide="s">{display.time && <TimeDisplay timeZone={person.location} />}</Flex>
-          </Flex>
-        </Flex>
-      </Flex>
-    </>
-  );
+  const items: [keyof typeof routes, string, string][] = [["/", "Home", "home"], ["/about", about.label, "person"], ["/work", work.label, "grid"], ["/blog", blog.label, "book"], ["/gallery", gallery.label, "gallery"], ["/play", play.label, "play"]];
+  return <header className={styles.header}>
+    <a className={styles.skip} href="#main-content">Skip to content</a>
+    <div className={styles.inner}>
+      <Link href="/" className={styles.brand} aria-label="ARUNPRANAV KS home"><BrandMark /><span>ARUNPRANAV <b>KS</b></span></Link>
+      <nav className={styles.nav} aria-label="Main navigation">{items.filter(([href]) => routes[href]).map(([href,label,icon]) => <Link key={href} href={href} className={(href === "/" ? pathname === "/" : pathname.startsWith(href)) ? styles.active : ""} aria-current={(href === "/" ? pathname === "/" : pathname.startsWith(href)) ? "page" : undefined}><span className={styles.navIcon} aria-hidden="true"><Icon name={icon} size="s" /></span><span className={styles.navLabel}>{label}</span></Link>)}</nav>
+      <div className={styles.utilities}>{display.themeSwitcher && <ThemeToggle />}<a className={styles.contact} href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Message me on WhatsApp" title="Message me on WhatsApp"><FaWhatsapp aria-hidden="true" /></a></div>
+    </div>
+  </header>;
 };

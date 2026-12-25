@@ -1,0 +1,52 @@
+---
+title: "Centralized Security Monitoring: An Incident Response Case Study"
+publishedAt: "2026-12-25"
+summary: "Bringing cloud, server, database and pipeline logs into one place, and turning them into alerts that someone can act on."
+team:
+  - name: "ARUNPRANAV KS"
+    role: "DevSecOps Engineer"
+    avatar: "/images/arun.JPG"
+    linkedIn: "https://www.linkedin.com/in/arunpranavks/"
+---
+
+## Overview
+
+During an incident, the hardest question is often a simple one: what happened first? If the answer is spread over servers, cloud accounts and databases, finding it takes too long. A SIEM brings those logs together with one timeline and one place to search.
+
+## What to collect
+
+- **AWS CloudTrail:** Who changed what in the cloud account?
+- **Linux authentication logs:** Who signed in, from where, and did they use sudo?
+- **PostgreSQL logs:** Were there failed logins or unusual access?
+- **Jenkins logs:** Who ran or changed a pipeline?
+- **Application logs:** What did users and services do at that time?
+
+## From log to alert
+
+1. **Collect** logs with correct time settings on every machine.
+2. **Parse** them, so user, address and action become searchable fields.
+3. **Detect** patterns that matter, such as many failed logins followed by a success.
+4. **Route** the alert to someone who can act, with enough detail to begin.
+
+A useful alert says what happened, where, why it matters and what to check first.
+
+## Handling an incident
+
+1. **Confirm** that the alert is real and note the time.
+2. **Contain** it: isolate the machine, disable the account or rotate the key.
+3. **Investigate** with the shared timeline and keep the evidence.
+4. **Recover** and watch closely for a repeat.
+5. **Learn** through a root cause analysis with actions, owners and dates.
+
+## Challenges and learnings
+
+- Collecting everything creates noise. Start with the questions you need to answer.
+- An alert that is always ignored should be tuned or removed.
+- Different clocks ruin a timeline. Time synchronisation is a security control.
+- A root cause analysis works best when it looks at the system and does not blame a person.
+
+*Examples are generic. Names, settings and rules from real environments are left out on purpose.*
+
+## Technologies used
+
+A SIEM platform, AWS CloudTrail, Linux, PostgreSQL, Jenkins and Grafana.

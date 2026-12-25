@@ -1,3 +1,4 @@
+import { Skills } from "@/components/portfolio/Skills";
 import {
   Avatar,
   Button,
@@ -72,6 +73,7 @@ export default function About() {
       />
       {about.tableOfContent.display && (
         <Column
+          className={styles.toc}
           left="0"
           style={{ top: "50%", transform: "translateY(-50%)" }}
           position="fixed"
@@ -130,7 +132,7 @@ export default function About() {
                 {about.getInTouch.label}
               </Button>
             )}
-            <Heading className={styles.textAlign} variant="display-strong-xl">
+            <Heading className={`${styles.textAlign} signature-fit`} variant="display-strong-xl">
               <span className="signature">{person.name}</span>
             </Heading>
             <Text
@@ -141,8 +143,9 @@ export default function About() {
               {person.role}
             </Text>
             {social.length > 0 && (
-              <Flex className={styles.blockAlign} paddingTop="20" paddingBottom="8" gap="8" wrap horizontal="center" fitWidth data-border="rounded">
-                {social.map(
+              <Flex className={`${styles.blockAlign} ${styles.links}`} paddingTop="20" paddingBottom="8" gap="8" wrap horizontal="center" fitWidth data-border="rounded">
+                {/* "Get in touch" above already opens an email */}
+                {social.filter((item) => !(about.getInTouch.display && item.icon === "email")).map(
                   (item) =>
                     item.link && (
                         <React.Fragment key={item.name}>
@@ -291,20 +294,7 @@ export default function About() {
                 {about.technical.title}
               </Heading>
               <Column fillWidth gap="l">
-                {about.technical.skills.map((skill) => (
-                  <Column key={skill.title} fillWidth gap="12">
-                    <Heading as="h3" variant="heading-strong-m">
-                      {skill.title}
-                    </Heading>
-                    <Flex as="ul" wrap gap="8" style={{ listStyle: "none", padding: 0 }}>
-                      {skill.tags.map((tag) => (
-                        <li key={tag} style={{ margin: 0, padding: 0, lineHeight: "normal" }}>
-                          <Tag size="l">{tag}</Tag>
-                        </li>
-                      ))}
-                    </Flex>
-                  </Column>
-                ))}
+                <Skills />
               </Column>
             </>
           )}

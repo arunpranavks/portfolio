@@ -26,7 +26,7 @@ export const Footer = () => {
       >
         <Text variant="body-default-s" onBackground="neutral-strong">
           <Text onBackground="neutral-weak">© {currentYear} </Text>
-          <Text paddingX="4"><span className="signature">Arunpranav KS</span></Text>
+          <Text paddingX="4"><span className="signature">ARUNPRANAV KS</span></Text>
           <Text onBackground="neutral-weak">
             {/* Usage of this template requires attribution. Please don't remove the link to Once UI. */}
             — Stay Connected {}
@@ -38,7 +38,7 @@ export const Footer = () => {
             </SmartLink>
           </Text>
         </Text>
-        <Flex gap="8">
+        <Flex gap="8" wrap horizontal="center">
           {social.map(
             (item) =>
               item.link && (

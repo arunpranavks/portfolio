@@ -25,7 +25,10 @@ export default function Arena() {
   const load = async () => {
     const res = await fetch("/api/arena/photos");
     if (res.ok) setPhotos(await res.json());
-    else if (res.status !== 401) setMessage("Could not load photos. Check the Vercel settings.");
+    else if (res.status !== 401) {
+      setPhotos((p) => p ?? []); // signed in, but storage is not reachable
+      setMessage("Signed in, but photos could not load. Check BLOB_READ_WRITE_TOKEN.");
+    }
   };
   useEffect(() => { load(); }, []);
 

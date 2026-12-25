@@ -1,0 +1,62 @@
+/* A glass pipe. Its liquid follows the scroll position and lights each capsule of tools as it arrives. */
+.scene {
+  --u: calc(100cqi / 480);
+  --pipe-edge: #FFFFFF4D; --label: #DDF5EA; --shade: #00000073; --waiting: color-mix(in srgb, #FFF 58%, var(--page-background));
+  position: relative; container-type: inline-size; width: 100%; max-width: 560px; aspect-ratio: 480 / 490; margin: 36px auto 0;
+  view-timeline: --hero block;
+}
+:global([data-theme='light']) .scene {
+  --pipe-edge: #1C4A3759; --label: #0F2A20; --shade: #1C4A3733;
+}
+
+.track { position: absolute; inset: 0 0 auto; width: 100%; height: auto; overflow: visible; }
+.shadow { stroke: var(--shade); stroke-width: 26; }
+.pipeEdge { stroke: var(--pipe-edge); stroke-width: 32; }
+.pipe { stroke: var(--page-background); stroke-width: 29; }
+.liquid { stroke-width: 21; stroke-dasharray: 1 2; }
+.sheen { stroke: #FFF; stroke-width: 3; opacity: .28; }
+
+.stop {
+  --x: var(--tx); --y: var(--ty); --at: var(--ta);
+  position: absolute; left: calc(var(--x) * var(--u)); top: calc((var(--y) - 37) * var(--u)); transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: calc(9 * var(--u));
+}
+.capsule {
+  display: flex; align-items: center; gap: calc(18 * var(--u)); height: calc(74 * var(--u)); padding: 0 calc(24 * var(--u));
+  border-radius: 100px; background: #FFF linear-gradient(transparent, #1C4A3712); box-shadow: 0 calc(10 * var(--u)) calc(24 * var(--u)) var(--shade);
+}
+.reverse { flex-direction: row-reverse; }
+.capsule span { display: grid; width: calc(38 * var(--u)); height: calc(38 * var(--u)); }
+.capsule svg { width: 100%; height: 100%; }
+.name { font-size: max(12px, calc(14 * var(--u))); line-height: 1; font-weight: 500; white-space: nowrap; color: var(--label); }
+
+.wide, .wideOnly { display: none; }
+@media (min-width: 761px) { .scene { margin-top: auto; margin-bottom: auto; } }
+@media (min-width: 1024px) {
+  .scene { aspect-ratio: 480 / 630; }
+  .tall { display: none; }
+  .wide { display: block; }
+  .wideOnly { display: flex; }
+  .stop { --x: var(--wx); --y: var(--wy); --at: var(--wa); }
+}
+
+/* Without scroll animation, or with reduced motion, the finished picture is shown */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .liquid { animation: fill linear both; animation-timeline: --hero; animation-range: cover 24% cover 70%; }
+    .capsule { animation: light linear both; animation-timeline: --hero; animation-range: cover calc(19% + var(--at) * 46%) cover calc(24% + var(--at) * 46%); }
+    .capsule span { animation: pop linear both; animation-timeline: --hero; animation-range: cover calc(20% + var(--at) * 46% + var(--i) * 1%) cover calc(24% + var(--at) * 46% + var(--i) * 1%); }
+
+    /* Beside the text the scene is on screen from the start, so it follows the page scroll instead */
+    @media (min-width: 761px) {
+      .scene { --range: 460px; }
+      .liquid { animation-timeline: scroll(root); animation-range: 0px var(--range); }
+      .capsule { animation-timeline: scroll(root); animation-range: calc(var(--at) * var(--range) - 34px) calc(var(--at) * var(--range)); }
+      .capsule span { animation-timeline: scroll(root); animation-range: calc(var(--at) * var(--range) - 26px + var(--i) * 7px) calc(var(--at) * var(--range) + var(--i) * 7px); }
+    }
+  }
+}
+@keyframes fill { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* Tools still ahead keep their colours, a little faded */
+@keyframes light { from { background-color: var(--waiting); } to { background-color: #FFF; } }
+@keyframes pop { from { transform: scale(.86); opacity: .62; } 70% { transform: scale(1.12); opacity: 1; } to { transform: none; opacity: 1; } }

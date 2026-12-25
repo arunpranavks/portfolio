@@ -17,3 +17,10 @@
         scroll-padding-bottom: 96px;
     }
 }
+
+/* Very narrow phones and folded screens: keep long headline words inside the page */
+@media (max-width: 319px) {
+    h1[class][class][class] {
+        font-size: 30px;
+    }
+}

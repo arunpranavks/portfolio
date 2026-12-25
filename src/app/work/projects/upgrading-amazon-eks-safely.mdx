@@ -1,0 +1,69 @@
+---
+title: "Upgrading Amazon EKS Safely: An Operations Case Study"
+publishedAt: "2026-12-25"
+summary: "A step-by-step approach to Amazon EKS upgrades: check first, upgrade in order, and keep workloads available while nodes are replaced."
+team:
+  - name: "ARUNPRANAV KS"
+    role: "DevSecOps Engineer"
+    avatar: "/images/arun.JPG"
+    linkedIn: "https://www.linkedin.com/in/arunpranavks/"
+---
+
+## Overview
+
+Kubernetes versions have a limited support period, so upgrades are regular work, not a one-time project. The risk is rarely the control plane. It is usually an old API, an add-on or a workload that cannot handle losing a node.
+
+## 1. Check before touching anything
+
+- Read the release notes for removed APIs.
+- Review the upgrade insights that EKS provides for the cluster.
+- Confirm that add-ons support the target version.
+- Look for workloads with one replica, no readiness probe or no disruption budget.
+
+```bash
+kubectl get nodes -o wide
+kubectl get pdb --all-namespaces
+kubectl get deployments --all-namespaces
+kubectl get --raw /metrics | grep apiserver_requested_deprecated_apis
+```
+
+## 2. Rehearse
+
+Run the same steps in a non-production cluster. Write down each command, what a good result looks like and when to stop.
+
+## 3. Upgrade in order
+
+1. The control plane, one minor version at a time.
+2. Add-ons: VPC CNI, CoreDNS and kube-proxy.
+3. Worker nodes, replaced in small groups.
+
+A disruption budget keeps enough copies running while nodes are drained:
+
+```yaml
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: sample-api
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: sample-api
+```
+
+## 4. Confirm
+
+Check node versions, pod health, ingress, DNS, storage and dashboards. Watch error rates and response times before calling the change complete.
+
+## Challenges and learnings
+
+- Plan as if the control plane upgrade cannot be undone. Preparation matters more than a rollback plan.
+- A disruption budget that allows no disruption at all can block a node drain. With a single replica, `minAvailable: 1` does exactly that.
+- Small groups of nodes take longer, but a problem affects less.
+- The checklist from one upgrade is the best starting point for the next.
+
+*Examples are generic. Names, settings and rules from real environments are left out on purpose.*
+
+## Technologies used
+
+Amazon EKS, Kubernetes, kubectl, Amazon CloudWatch, Prometheus and Grafana.

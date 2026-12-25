@@ -85,7 +85,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
             __html: `
               (function() {
                 try {
-                  const theme = localStorage.getItem('theme') || 'system';
+                  const theme = localStorage.getItem('theme') || 'dark';
                   const root = document.documentElement;
                   if (theme === 'system') {
                     const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -155,7 +155,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
               horizontal="center"
               flex={1}
             >
-              <Flex horizontal="center" fillWidth minHeight="0">
+              <Flex id="main-content" horizontal="center" fillWidth minHeight="0">
                 <RouteGuard>{children}</RouteGuard><Festival />
               </Flex>
             </Flex>

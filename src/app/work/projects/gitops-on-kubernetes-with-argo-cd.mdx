@@ -1,0 +1,68 @@
+---
+title: "GitOps on Kubernetes: A Delivery Case Study"
+publishedAt: "2026-12-25"
+summary: "How Jenkins, Amazon ECR and Argo CD work together so that Git, not a person with cluster access, decides what runs in Kubernetes."
+team:
+  - name: "ARUNPRANAV KS"
+    role: "DevSecOps Engineer"
+    avatar: "/images/arun.JPG"
+    linkedIn: "https://www.linkedin.com/in/arunpranavks/"
+---
+
+## Overview
+
+When a pipeline deploys straight to a cluster, it needs powerful cluster credentials, and manual changes slowly make the cluster different from what anyone wrote down. GitOps turns this around: the cluster pulls its desired state from Git.
+
+## How it works
+
+1. A pull request is reviewed and merged.
+2. Jenkins runs the tests, builds the Docker image and scans it.
+3. The image is pushed to Amazon ECR with a tag that is never reused.
+4. Jenkins updates the image tag in a separate deployment repository.
+5. Argo CD notices the change and brings the cluster in line with Git.
+
+```yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sample-api
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://git.example.com/platform/deployments.git
+    targetRevision: main
+    path: apps/sample-api
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: sample-api
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+```
+
+## Key decisions
+
+- **Separate repositories.** Application code and deployment files have different reviewers and a different history.
+- **Fixed image tags.** A tag such as `latest` hides what is really running. A commit-based tag shows it.
+- **Self-heal on.** A manual change in the cluster is put back to match Git, so the fix has to go through review.
+- **No secrets in Git.** Manifests refer to secrets, and the values stay in a secret store.
+
+## Security benefits
+
+- Jenkins can push images but has no admin access to the cluster.
+- Every production change has an author, a reviewer and a time.
+- A rollback is a Git revert, which goes through the same path as any other change.
+
+## Challenges and learnings
+
+- Automatic pruning deletes what is missing from Git. Test it on a small application first.
+- Values changed by the cluster itself, such as replica counts from an autoscaler, show up as drift unless they are left out of the comparison.
+- A green sync only means the files were applied. Health checks and readiness probes show whether the application works.
+
+*Examples are generic. Names, settings and rules from real environments are left out on purpose.*
+
+## Technologies used
+
+Jenkins, Git, Docker, Amazon ECR, Trivy, Kubernetes and Argo CD.
